@@ -13,7 +13,7 @@ export const adsEnabled = true;
 export const adsenseClientId: string = '';
 
 /** URL de Web App de Google Apps Script para capturar leads de alertas de tasas */
-export const rateAlertWebhookUrl: string = '';
+export const rateAlertWebhookUrl: string = 'https://script.google.com/macros/s/AKfycbzVPPsghxsoTQ1kbz2pmGL2tpfuPvTUgbCwnXcE3yJ-qRqTXrOYSWpjkWzaC9m-tqlaxQ/exec';
 
 /** URL pública de Google Sheets publicado como CSV para sobrescribir affiliates en vivo */
 export const affiliatesSheetCsvUrl: string = '';
