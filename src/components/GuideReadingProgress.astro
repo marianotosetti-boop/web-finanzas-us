@@ -1,0 +1,33 @@
+---
+/**
+ * Barra fija superior de progreso de lectura (3px) — FocoFinanciero US
+ */
+---
+
+<div
+  id="guide-reading-progress"
+  aria-hidden="true"
+  class="no-print fixed top-0 left-0 z-50 h-[3px] w-0 bg-indigo-600 transition-[width] duration-75 ease-out"
+></div>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('guide-reading-progress');
+    if (!bar) return;
+
+    const updateProgress = () => {
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) {
+        bar.style.width = '0%';
+        return;
+      }
+      const pct = Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100));
+      bar.style.width = pct.toFixed(1) + '%';
+    };
+
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress, { passive: true });
+    updateProgress();
+  })();
+</script>

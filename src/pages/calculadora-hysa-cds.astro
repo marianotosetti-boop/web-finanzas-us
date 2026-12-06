@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import HysaCdsCalculator from '../components/calculators/HysaCdsCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Calculadora de Cuentas de Alto Rendimiento (HYSA) y CDs en EE. UU.';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Calcula cuánto crecen tus ahorros en USD en una High-Yield Savings Account (HYSA) o Certificate of Deposit (CD) frente al 0.45% APY del banco tradicional.';
+
+const examples: WorkedExample[] = [
+  {
+    title: '$15,000 USD iniciales + $400/mes a 24 meses en HYSA (4.50% APY)',
+    scenario: 'Comparativa frente al 0.45% APY promedio nacional reportado por la FDIC.',
+    steps: [
+      'Capital aportado en 24 meses: $15,000 + ($400 × 23) = $24,200 USD.',
+      'En HYSA al 4.50% APY acumulas ~$1,760 USD en intereses compuestos (~$25,960 USD totales).',
+      'En banco tradicional al 0.45% APY ganarías apenas ~$175 USD en el mismo periodo.',
+    ],
+    resultSummary: 'La cuenta HYSA genera más de $1,580 USD adicionales sin riesgo adicional dentro del límite FDIC.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué es el APY y en qué se diferencia de la tasa de interés nominal?',
+    answer:
+      'APY (Annual Percentage Yield) incluye el efecto del interés compuesto durante el año, reflejando el retorno anual efectivo real de tu dinero en dólares.',
+  },
+  {
+    question: '¿Están aseguradas las cuentas HYSA online en Estados Unidos?',
+    answer:
+      'Sí, siempre que el banco sea miembro de la FDIC (o NCUA en cooperativas de crédito), tus depósitos están asegurados hasta $250,000 USD por depositante y por institución.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="hysa-cds-us"
+  affiliateCategory="hysa"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Proyecta el interés compuesto mensual de tus ahorros en dólares dentro de una cuenta HYSA o Certificado de Depósito (CD) frente al promedio bancario tradicional (0.45% APY)."
+  canonicalPath="/calculadora-hysa-cds"
+  formulaTitle="Fórmula de capitalización mensual equivalente al APY"
+  formulaExplanation="Convertimos el APY anual a tasa efectiva mensual mediante (1 + APY)^(1/12) - 1 y acumulamos tus aportaciones mensuales periódicas."
+  formulaExpression="Saldo Final = Saldo Anterior × (1 + APY)^(1/12) + Aporte Mensual"
+  examples={examples}
+  faqs={faqs}
+>
+  <HysaCdsCalculator client:load />
+</CalculatorLayout>

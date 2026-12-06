@@ -1,0 +1,125 @@
+---
+import AffiliateComparisonBlock from '../components/AffiliateComparisonBlock.astro';
+import BaseLayout from '../components/BaseLayout.astro';
+import GuideReadingProgress from '../components/GuideReadingProgress.astro';
+import RateAlertCard from '../components/RateAlertCard.astro';
+import { brandName, legalEntity, regulatoryDisclaimer, siteConfig } from '../config/site.config';
+
+const title = 'Cómo salir de deudas de tarjetas APR en Estados Unidos: Avalancha vs. Bola de Nieve';
+const seoTitle = `${title} | ${brandName}`;
+const seoDescription =
+  'Comparativa numérica en USD entre Método Avalancha, Bola de Nieve y solo mínimos para liquidar deudas de tarjetas de crédito del 22%–29% APR en EE. UU.';
+const canonicalPath = '/como-salir-deudas-tarjetas-apr-usa';
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const faqs = [
+  {
+    question: '¿Cuánto tardo en pagar $12,000 USD en tarjetas al 24% APR pagando solo el mínimo?',
+    answer: 'Pagar únicamente el mínimo puede extender el saldo más de 10 años y generar más de $10,000 USD adicionales en intereses APR compuestos.',
+  },
+  {
+    question: '¿Qué método ahorra más dólares: Avalancha o Bola de Nieve?',
+    answer: 'El Método Avalancha siempre ahorra más intereses porque elimina primero el saldo con el APR más alto, mientras la Bola de Nieve libera rápido las cuentas pequeñas.',
+  },
+];
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description: seoDescription,
+  inLanguage: siteConfig.locale,
+  author: { '@type': 'Organization', name: legalEntity },
+  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+  mainEntityOfPage: canonicalUrl,
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } })),
+};
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
+    { '@type': 'ListItem', position: 2, name: title, item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}>
+  <GuideReadingProgress />
+  <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <header class="mb-8">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-slate-500">
+        <a href="/" class="hover:text-indigo-700">Inicio</a><span class="mx-1.5">/</span>
+        <span class="font-medium text-slate-700">Salir de deudas APR en EE. UU.</span>
+      </nav>
+      <span class="inline-block rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">Deudas APR · EE. UU. 2026</span>
+      <h1 class="font-display mt-3 text-2xl font-extrabold tracking-tight text-[#0B1528] sm:text-4xl">{title}</h1>
+      <p class="mt-3 text-xs font-medium text-slate-500">Actualizado Diciembre 2026 · Redacción FocoFinanciero</p>
+    </header>
+
+    <div class="overflow-x-auto rounded-2xl border border-[#E2E8F0] bg-white shadow-xs">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-[#0B1528] text-xs text-white uppercase">
+          <tr>
+            <th class="px-4 py-3.5">Estrategia ($11,900 saldo total)</th>
+            <th class="px-4 py-3.5">Pago mensual total</th>
+            <th class="px-4 py-3.5">Tiempo hasta deuda $0</th>
+            <th class="px-4 py-3.5">Intereses APR est.</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 tabular-nums">
+          <tr>
+            <td class="px-4 py-3.5 font-bold text-rose-700">Solo pagos mínimos</td>
+            <td class="px-4 py-3.5 text-slate-700">$335/mes</td>
+            <td class="px-4 py-3.5 text-slate-700">~62 meses</td>
+            <td class="px-4 py-3.5 font-semibold text-rose-700">~$8,650 USD</td>
+          </tr>
+          <tr>
+            <td class="px-4 py-3.5 font-bold text-[#0B1528]">Bola de Nieve (+$250/mes)</td>
+            <td class="px-4 py-3.5 text-slate-700">$585/mes</td>
+            <td class="px-4 py-3.5 font-semibold text-indigo-700">~25 meses</td>
+            <td class="px-4 py-3.5 text-slate-700">~$3,290 USD</td>
+          </tr>
+          <tr class="bg-indigo-50/40">
+            <td class="px-4 py-3.5 font-bold text-indigo-700">Método Avalancha (+$250/mes)</td>
+            <td class="px-4 py-3.5 text-slate-800">$585/mes</td>
+            <td class="px-4 py-3.5 font-bold text-indigo-700">~24 meses</td>
+            <td class="px-4 py-3.5 font-bold text-amber-700">~$3,010 USD</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-6">
+      <a href="/calculadora-deuda-tarjetas-apr?monto=11900" class="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-bold text-white shadow-xs transition hover:bg-indigo-700">
+        Simular mi plan personalizado de tarjetas →
+      </a>
+    </div>
+
+    <AffiliateComparisonBlock categoria="credit-cards" titulo="Tarjetas de referencia en EE. UU." />
+
+    <section class="mt-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs">
+      <h2 class="text-xl font-bold text-[#0B1528]">Preguntas frecuentes</h2>
+      <div class="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200">
+        {
+          faqs.map((faq) => (
+            <details class="group p-4">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#0B1528]">
+                <span>{faq.question}</span>
+                <span class="text-slate-400 transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+              </summary>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{faq.answer}</p>
+            </details>
+          ))
+        }
+      </div>
+    </section>
+
+    <RateAlertCard defaultInterest="Tarjetas" />
+    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+  </article>
+</BaseLayout>

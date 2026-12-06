@@ -1,0 +1,81 @@
+---
+import { brandName, siteConfig } from '../config/site.config';
+
+export interface FaqSchemaItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  name: string;
+  description: string;
+  canonicalPath: string;
+  faqs?: FaqSchemaItem[];
+}
+
+const { name, description, canonicalPath, faqs = [] } = Astro.props;
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const homeUrl = new URL('/', siteConfig.siteUrl).toString();
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name,
+  description,
+  url: canonicalUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: siteConfig.currency,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: brandName,
+    url: siteConfig.siteUrl,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    {
+      '@type': 'ListItem',
+      position: 1,
+      name: 'Inicio',
+      item: homeUrl,
+    },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name,
+      item: canonicalUrl,
+    },
+  ],
+};
+
+const schemas: Record<string, unknown>[] = [webAppSchema, breadcrumbSchema];
+
+if (faqs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answer,
+      },
+    })),
+  });
+}
+---
+
+{
+  schemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}

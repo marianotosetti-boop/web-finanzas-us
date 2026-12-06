@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="ogBg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1528" />
+      <stop offset="100%" stop-color="#132347" />
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-opacity="0.06" stroke-width="1" />
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#ogBg)" />
+  <rect width="1200" height="630" fill="url(#grid)" />
+  <circle cx="1020" cy="120" r="240" fill="#4F46E5" fill-opacity="0.18" />
+  <circle cx="180" cy="540" r="220" fill="#D97706" fill-opacity="0.12" />
+
+  <g transform="translate(88, 96)">
+    <rect width="72" height="72" rx="18" fill="#172A4F" stroke="#4F46E5" stroke-opacity="0.45" stroke-width="2" />
+    <rect x="16" y="39" width="9" height="16" rx="3" fill="#6366F1" opacity="0.75" />
+    <rect x="31" y="28" width="9" height="27" rx="3" fill="#818CF8" />
+    <rect x="46" y="17" width="9" height="38" rx="3" fill="#F59E0B" />
+    <circle cx="50.5" cy="12" r="3.5" fill="#FBBF24" />
+
+    <text x="96" y="47" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="42" font-weight="800" letter-spacing="-0.8">
+      Foco<tspan fill="#818CF8">Financiero</tspan>
+    </text>
+    <rect x="408" y="16" width="160" height="36" rx="18" fill="#4F46E5" fill-opacity="0.22" stroke="#F59E0B" stroke-opacity="0.55" />
+    <text x="488" y="40" text-anchor="middle" fill="#FCD34D" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="1.2">
+      ESTADOS UNIDOS
+    </text>
+  </g>
+
+  <text x="88" y="275" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">
+    Calculadoras financieras en español
+  </text>
+  <text x="88" y="340" fill="white" font-family="system-ui, -apple-system, sans-serif" font-size="52" font-weight="800" letter-spacing="-1">
+    para tomar decisiones claras en USD
+  </text>
+
+  <text x="88" y="405" fill="#CBD5E1" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="400">
+    HYSA, Hipotecas, Tarjetas APR, Roth IRA / 401(k), Sueldo Neto e Impuestos
+  </text>
+
+  <g transform="translate(88, 470)">
+    <rect width="195" height="44" rx="22" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.5" />
+    <text x="97.5" y="28" text-anchor="middle" fill="#C7D2FE" font-family="system-ui, sans-serif" font-size="18" font-weight="600">100% En tu navegador</text>
+
+    <rect x="215" width="165" height="44" rx="22" fill="#1E293B" stroke="#F59E0B" stroke-opacity="0.5" />
+    <text x="297.5" y="28" text-anchor="middle" fill="#FDE68A" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Sin registros</text>
+
+    <rect x="400" width="215" height="44" rx="22" fill="#1E293B" stroke="#4F46E5" stroke-opacity="0.5" />
+    <text x="507.5" y="28" text-anchor="middle" fill="#C7D2FE" font-family="system-ui, sans-serif" font-size="18" font-weight="600">Criterios IRS / Fed 2026</text>
+  </g>
+
+  <text x="1112" y="575" text-anchor="end" fill="#94A3B8" font-family="system-ui, sans-serif" font-size="22" font-weight="600">
+    focofinancierous.com
+  </text>
+</svg>

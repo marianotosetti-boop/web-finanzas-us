@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import MortgageUsCalculator from '../components/calculators/MortgageUsCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Simulador de Hipoteca en EE. UU. (PITI, Property Tax, HOA y PMI)';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Calcula tu pago hipotecario mensual completo en Estados Unidos incluyendo Principal, Interest, Property Tax, Homeowners Insurance, HOA y PMI si tu down payment es menor al 20%.';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Casa de $380,000 USD con 10% de down payment a 30 años (6.50% APR)',
+    scenario: 'Estimación PITI + HOA + PMI con Property Tax anual de $4,500 y seguro de $1,800.',
+    steps: [
+      'Down payment del 10% ($38,000 USD) -> monto financiado de $342,000 USD.',
+      'Principal & Interest: ~$2,162/mes + Property Tax ($375) + Insurance ($150) + HOA ($120).',
+      'Como el down payment es inferior al 20%, se suma ~$185/mes estimados de PMI hasta alcanzar 20% de equity.',
+    ],
+    resultSummary: 'Pago mensual total estimado: ~$2,992 USD/mes (ingreso bruto sugerido ~$10,685/mes bajo regla 28%).',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Cuándo se elimina el PMI en una hipoteca convencional en EE. UU.?',
+    answer:
+      'Bajo la ley federal Homeowners Protection Act, puedes solicitar cancelar el Private Mortgage Insurance (PMI) cuando tu saldo baje al 80% del valor original de la vivienda, y se cancela automáticamente al llegar al 78%.',
+  },
+  {
+    question: '¿Qué incluye el término PITI en una hipoteca estadounidense?',
+    answer:
+      'Son las siglas de Principal (capital), Interest (interés), Taxes (impuesto predial) e Insurance (seguro de vivienda), que suelen cobrarse juntos en una cuenta escrow.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="mortgage-us"
+  affiliateCategory="mortgage"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Calcula tu mensualidad hipotecaria real en Estados Unidos sumando Principal & Interest, Property Tax, seguro de casa, cuota de HOA y PMI automático si aportas menos del 20%."
+  canonicalPath="/simulador-hipoteca-usa"
+  formulaTitle="Cálculo de mensualidad PITI + HOA + PMI"
+  formulaExplanation="Aplicamos amortización fija mensual para Principal e Interés y prorrateamos en 12 meses Property Tax, seguro, HOA y PMI estimado (~0.65% anual cuando down payment < 20%)."
+  formulaExpression="Pago Mensual = P&I + (Tax + Insurance) / 12 + HOA + PMI"
+  examples={examples}
+  faqs={faqs}
+>
+  <MortgageUsCalculator client:load />
+</CalculatorLayout>

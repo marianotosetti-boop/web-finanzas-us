@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { brandName, contactEmail, domain } from '../config/site.config';
+---
+
+<BaseLayout
+  title={`Política de Cookies | ${brandName}`}
+  description={`Información sobre el uso de cookies en ${brandName} (${domain}).`}
+  canonicalPath="/politica-cookies"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Política de Cookies</h1>
+    <p class="mt-2 text-sm text-slate-500">Sitio web: {domain}</p>
+
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">1. ¿Qué son las cookies?</h2>
+        <p class="mt-2">
+          Las cookies y el almacenamiento local (`localStorage`) son pequeños archivos que tu
+          navegador guarda para recordar tus preferencias técnicas y mejorar tu experiencia en{' '}
+          <strong>{brandName}</strong>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">2. Tipos de cookies utilizadas</h2>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Esenciales / Técnicas:</strong> Guardan tu elección en el banner de cookies para
+            no volver a mostrarlo en cada visita.
+          </li>
+          <li>
+            <strong>Publicitarias y de medición:</strong> Utilizadas por redes publicitarias como
+            Google AdSense para mostrar anuncios relevantes y medir impresiones.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">3. Cómo gestionar o revocar tu consentimiento</h2>
+        <p class="mt-2">
+          Puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador
+          en cualquier momento, o restablecer tu preferencia desde el siguiente botón:
+        </p>
+        <button
+          id="reset-cookie-consent"
+          type="button"
+          class="mt-3 rounded-lg bg-slate-900 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600"
+        >
+          Restablecer preferencias de cookies
+        </button>
+        <p id="reset-cookie-msg" class="mt-2 hidden text-xs font-medium text-emerald-700">
+          Preferencia borrada. El banner de consentimiento volverá a mostrarse al recargar.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">4. Contacto</h2>
+        <p class="mt-2">
+          Para dudas sobre cookies, escríbenos a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+            {contactEmail}
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+
+  <script is:inline>
+    document.getElementById('reset-cookie-consent')?.addEventListener('click', () => {
+      try {
+        localStorage.removeItem('focofinanciero_cookie_consent');
+      } catch {}
+      document.getElementById('reset-cookie-msg')?.classList.remove('hidden');
+      document.getElementById('cookie-consent-banner')?.classList.remove('hidden');
+    });
+  </script>
+</BaseLayout>

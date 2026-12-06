@@ -1,0 +1,106 @@
+---
+import AffiliateComparisonBlock from '../components/AffiliateComparisonBlock.astro';
+import BaseLayout from '../components/BaseLayout.astro';
+import FinancialAdvisorQuiz from '../components/FinancialAdvisorQuiz';
+import { brandName, regulatoryDisclaimer, siteConfig } from '../config/site.config';
+
+const h1 = 'Recomendador Financiero Interactivo en EE. UU.';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Responde 4 preguntas rápidas y obtén un plan financiero personalizado en dólares (USD) con el simulador exacto y guía recomendada para Estados Unidos.';
+const canonicalPath = '/recomendador';
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const homeUrl = new URL('/', siteConfig.siteUrl).toString();
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: h1,
+  description: seoDescription,
+  url: canonicalUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: siteConfig.currency },
+  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Recomendador Financiero', item: canonicalUrl },
+  ],
+};
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppSchema, breadcrumbSchema]}
+>
+  <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
+    <header class="mb-8">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-slate-500">
+        <a href="/" class="hover:text-indigo-700">Inicio</a>
+        <span class="mx-1.5">/</span>
+        <span class="font-medium text-slate-700">Recomendador Financiero</span>
+      </nav>
+      <span class="inline-flex items-center rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 ring-1 ring-indigo-200">
+        Diagnóstico gratuito en español · USD
+      </span>
+      <h1 class="font-display mt-3 text-2xl font-extrabold tracking-tight text-[#0B1528] sm:text-4xl">
+        {h1}
+      </h1>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
+        Responde 4 preguntas clave sobre tu objetivo, monto en dólares, horizonte y prioridad para
+        recibir acceso directo a la calculadora ideal para EE. UU.
+      </p>
+    </header>
+
+    <FinancialAdvisorQuiz client:load />
+
+    <div data-advisor-affiliates class="hidden">
+      <div data-advisor-cat="hysa" class="hidden">
+        <AffiliateComparisonBlock categoria="hysa" titulo="Cuentas HYSA y CDs de referencia para tu perfil" />
+      </div>
+      <div data-advisor-cat="credit-cards" class="hidden">
+        <AffiliateComparisonBlock categoria="credit-cards" titulo="Tarjetas Cashback y Credit Builder en EE. UU." />
+      </div>
+      <div data-advisor-cat="mortgage" class="hidden">
+        <AffiliateComparisonBlock categoria="mortgage" titulo="Opciones hipotecarias y préstamos en EE. UU." />
+      </div>
+      <div data-advisor-cat="investing" class="hidden">
+        <AffiliateComparisonBlock categoria="investing" titulo="Cuentas Roth IRA, 401(k) y S&P 500 en EE. UU." />
+      </div>
+    </div>
+
+    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+  </div>
+</BaseLayout>
+
+<script is:inline>
+  (function () {
+    const wrapper = document.querySelector('[data-advisor-affiliates]');
+    if (!wrapper) return;
+    const blocks = wrapper.querySelectorAll('[data-advisor-cat]');
+
+    window.addEventListener('focofinanciero:quiz-result', (ev) => {
+      const detail = ev && ev.detail ? ev.detail : {};
+      if (!detail.completed) {
+        wrapper.classList.add('hidden');
+        blocks.forEach((b) => b.classList.add('hidden'));
+        return;
+      }
+      wrapper.classList.remove('hidden');
+      blocks.forEach((b) => {
+        if (b.getAttribute('data-advisor-cat') === detail.category) {
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
+    });
+  })();
+</script>

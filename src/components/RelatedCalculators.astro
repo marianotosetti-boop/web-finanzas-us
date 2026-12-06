@@ -1,0 +1,79 @@
+---
+export interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+const allTools = [
+  {
+    href: '/calculadora-hysa-cds',
+    category: 'Ahorro HYSA',
+    title: 'Cuentas HYSA y CDs (APY)',
+    desc: 'Compara APY online vs. promedio nacional FDIC (0.45%).',
+  },
+  {
+    href: '/simulador-hipoteca-usa',
+    category: 'Hipotecas',
+    title: 'Hipoteca en EE. UU. (PITI)',
+    desc: 'Principal, Interés, Property Tax, Seguro, HOA y PMI.',
+  },
+  {
+    href: '/calculadora-deuda-tarjetas-apr',
+    category: 'Tarjetas APR',
+    title: 'Liquidar Tarjetas APR',
+    desc: 'Compara Método Avalancha vs. Bola de Nieve en USD.',
+  },
+  {
+    href: '/simulador-retiro-roth-ira-401k',
+    category: 'Retiro US',
+    title: 'Retiro Roth IRA y 401(k)',
+    desc: 'Proyección con employer match e interés compuesto.',
+  },
+  {
+    href: '/calculadora-prestamo-auto',
+    category: 'Auto Loan',
+    title: 'Financiación de Auto (APR)',
+    desc: 'Cuota mensual considerando down payment y trade-in.',
+  },
+  {
+    href: '/calculadora-sueldo-neto-usa',
+    category: 'Paycheck',
+    title: 'Paycheck / Sueldo Neto USA',
+    desc: 'Impuesto federal 2026, FICA (7.65%) y estado.',
+  },
+  {
+    href: '/calculadora-interes-compuesto-sp500',
+    category: 'Inversión',
+    title: 'Interés Compuesto S&P 500',
+    desc: 'Simula inversión periódica en ETFs del S&P 500.',
+  },
+];
+
+const normalizedCurrent = currentPath.replace(/\/$/, '') || '/';
+const suggestions = allTools.filter((tool) => tool.href !== normalizedCurrent).slice(0, 3);
+---
+
+<section aria-labelledby="related-heading" class="no-print mt-12">
+  <h2 id="related-heading" class="text-lg font-bold text-[#0B1528]">
+    Otras calculadoras para Estados Unidos
+  </h2>
+  <div class="mt-4 grid gap-4 sm:grid-cols-3">
+    {
+      suggestions.map((item) => (
+        <a
+          href={item.href}
+          class="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-md"
+        >
+          <span class="text-[11px] font-semibold tracking-wider text-indigo-700 uppercase">
+            {item.category}
+          </span>
+          <h3 class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-indigo-700">
+            {item.title}
+          </h3>
+          <p class="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+        </a>
+      ))
+    }
+  </div>
+</section>

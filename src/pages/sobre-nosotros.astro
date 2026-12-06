@@ -1,0 +1,147 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import {
+  affiliateDisclosure,
+  brandName,
+  contactEmail,
+  domain,
+  legalEntity,
+  regulatoryDisclaimer,
+  siteConfig,
+} from '../config/site.config';
+
+const seoTitle = `Sobre Nosotros | ${brandName} US`;
+const seoDescription = `Conoce la metodología matemática, las fuentes oficiales de EE. UU. (Federal Reserve, IRS, CFPB, FDIC) y los principios de independencia editorial de ${legalEntity}.`;
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: seoTitle,
+  description: seoDescription,
+  url: new URL('/sobre-nosotros', siteConfig.siteUrl).toString(),
+  publisher: {
+    '@type': 'Organization',
+    name: legalEntity,
+    url: siteConfig.siteUrl,
+  },
+};
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath="/sobre-nosotros"
+  jsonLd={aboutSchema}
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <nav aria-label="Migas de pan" class="mb-3 text-xs text-slate-500">
+      <a href="/" class="hover:text-emerald-700">Inicio</a>
+      <span class="mx-1.5">/</span>
+      <span class="font-medium text-slate-700">Sobre Nosotros</span>
+    </nav>
+
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
+      Sobre {brandName} y nuestra metodología
+    </h1>
+    <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+      <strong>{brandName} US</strong> ({domain}) es una plataforma independiente de herramientas de
+      simulación financiera en español operada por <strong>{legalEntity}</strong>, creada para ayudar a la
+      comunidad hispana en Estados Unidos a entender el impacto real de tasas APY/APR, impuestos federales,
+      inflación y comisiones antes de tomar decisiones en dólares (USD).
+    </p>
+
+    <div class="mt-8 space-y-8 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-8">
+      <section aria-labelledby="metodologia-heading">
+        <h2 id="metodologia-heading" class="text-lg font-bold text-slate-900">
+          1. Metodología matemática y transparencia de cálculo
+        </h2>
+        <p class="mt-2">
+          Todas nuestras calculadoras se ejecutan al 100% en el navegador del usuario, sin registro
+          obligatorio y sin almacenar datos financieros personales en servidores externos. Cada
+          simulador publica de forma visible su fórmula matemática y ejemplos resueltos paso a paso
+          en dólares estadounidenses (USD).
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-slate-600">
+          <li>
+            <strong>Ahorro, HYSA e inversión S&amp;P 500:</strong> aplicamos interés compuesto mensual
+            equivalente al APY, comparando cuentas aseguradas por la FDIC frente al promedio bancario tradicional.
+          </li>
+          <li>
+            <strong>Paycheck, IRS y retiro (Roth IRA / 401k):</strong> utilizamos los tramos federales
+            del IRS 2026, deducción estándar, impuestos FICA (Social Security 6.2% + Medicare 1.45%) y proyecciones con employer match.
+          </li>
+          <li>
+            <strong>Hipotecas, Auto Loans y tarjetas APR:</strong> modelamos cuotas PITI + HOA + PMI,
+            financiación de vehículos y estrategias Avalancha vs. Bola de Nieve.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="fuentes-heading" class="border-t border-slate-100 pt-6">
+        <h2 id="fuentes-heading" class="text-lg font-bold text-slate-900">
+          2. Fuentes oficiales públicas de referencia en EE. UU.
+        </h2>
+        <p class="mt-2">
+          Para mantener nuestros parámetros actualizados y consistentes con el marco financiero y
+          fiscal de Estados Unidos, consultamos exclusivamente documentación pública de organismos oficiales:
+        </p>
+        <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 class="text-sm font-bold text-slate-900">Federal Reserve</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Tasas de referencia (Federal Funds Rate) y estadísticas de crédito al consumo en EE. UU.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 class="text-sm font-bold text-slate-900">IRS</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Tramos federales 2026, deducción estándar, FICA y límites de contribución en Roth IRA y 401(k).
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 class="text-sm font-bold text-slate-900">CFPB</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Guías educativas sobre hipotecas (PMI y Loan Estimate), tarjetas APR y préstamos de auto.
+            </p>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <h3 class="text-sm font-bold text-slate-900">FDIC</h3>
+            <p class="mt-1 text-xs leading-relaxed text-slate-600">
+              Cobertura federal de depósitos hasta $250,000 USD y promedio nacional de tasas de ahorro.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="independencia-heading" class="border-t border-slate-100 pt-6">
+        <h2 id="independencia-heading" class="text-lg font-bold text-slate-900">
+          3. Independencia editorial y modelo de sostenibilidad
+        </h2>
+        <p class="mt-2">
+          <strong>{legalEntity}</strong> opera con independencia editorial. Los algoritmos de
+          simulación, las fórmulas matemáticas y las explicaciones educativas se diseñan con
+          criterios objetivos y nunca se alteran para favorecer a ninguna institución financiera.
+        </p>
+        <p class="mt-2 text-slate-600">{affiliateDisclosure}</p>
+      </section>
+
+      <section aria-labelledby="alcance-heading" class="border-t border-slate-100 pt-6">
+        <h2 id="alcance-heading" class="text-lg font-bold text-slate-900">
+          4. Alcance informativo y contacto
+        </h2>
+        <p class="mt-2">{regulatoryDisclaimer}</p>
+        <p class="mt-3">
+          Si detectas alguna actualización normativa, deseas sugerir una nueva calculadora o tienes
+          dudas sobre nuestra metodología, puedes escribirnos a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+            {contactEmail}
+          </a>{' '}
+          o visitar nuestra página de{' '}
+          <a href="/contacto" class="font-semibold text-emerald-700 underline">
+            Contacto
+          </a>.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

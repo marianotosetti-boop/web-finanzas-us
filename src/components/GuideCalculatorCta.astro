@@ -1,0 +1,36 @@
+---
+export interface Props {
+  href: string;
+  ctaLabel: string;
+  description: string;
+}
+
+const { href, ctaLabel, description } = Astro.props;
+---
+
+<section
+  aria-label="Ponlo en práctica con números reales"
+  class="no-print mt-8 rounded-2xl border border-slate-800 bg-[#0B1528] p-6 text-white shadow-sm sm:p-7"
+>
+  <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <div class="max-w-xl">
+      <span class="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-amber-300 uppercase ring-1 ring-amber-400/30">
+        Simulador interactivo US
+      </span>
+      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+        Ponlo en práctica con números reales
+      </h2>
+      <p class="mt-1 text-sm leading-relaxed text-slate-300">
+        {description}
+      </p>
+    </div>
+
+    <a
+      href={href}
+      class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-[#0B1528] shadow-sm transition hover:bg-amber-400"
+    >
+      {ctaLabel}
+      <span aria-hidden="true">→</span>
+    </a>
+  </div>
+</section>

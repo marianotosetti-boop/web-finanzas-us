@@ -1,0 +1,98 @@
+---
+/**
+ * Barra flotante inferior para móviles (md:hidden) — FocoFinanciero US
+ */
+---
+
+<div
+  id="mobile-result-bar"
+  class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 border-t border-white/10 bg-[#0B1528]/95 px-4 py-3 text-white shadow-2xl backdrop-blur-md"
+  role="region"
+  aria-label="Resumen en vivo del resultado"
+>
+  <div class="mx-auto flex max-w-6xl items-center justify-between gap-3">
+    <div class="min-w-0 flex-1">
+      <p id="mobile-result-label" class="truncate text-[11px] font-medium text-slate-400">
+        Resultado estimado
+      </p>
+      <p id="mobile-result-value" class="truncate text-lg font-extrabold tracking-tight text-amber-400 tabular-nums">
+        —
+      </p>
+    </div>
+    <button
+      id="mobile-result-scroll"
+      type="button"
+      class="shrink-0 cursor-pointer rounded-lg bg-amber-500 px-3 py-2 text-xs font-bold text-[#0B1528] shadow-xs transition hover:bg-amber-400"
+    >
+      Ver desglose ↑
+    </button>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const bar = document.getElementById('mobile-result-bar');
+    const labelEl = document.getElementById('mobile-result-label');
+    const valueEl = document.getElementById('mobile-result-value');
+    const scrollBtn = document.getElementById('mobile-result-scroll');
+    if (!bar || !labelEl || !valueEl || !scrollBtn) return;
+
+    const findResultPanel = () => {
+      const main = document.querySelector('main');
+      if (!main) return null;
+      const candidates = main.querySelectorAll('div[class*="bg-[#0B1528]"]');
+      for (const el of candidates) {
+        if (el.id === 'mobile-result-bar') continue;
+        if (el.closest('[aria-label="Ponlo en práctica con números reales"]')) continue;
+        return el;
+      }
+      return null;
+    };
+
+    const syncFromPanel = (panel) => {
+      if (!panel) return;
+      const valueNode =
+        panel.querySelector('p.text-3xl, p.text-2xl') ||
+        panel.querySelector('p.tabular-nums');
+      if (!valueNode) return;
+
+      const textVal = (valueNode.textContent || '').trim();
+      if (textVal) valueEl.textContent = textVal;
+
+      const container = valueNode.parentElement;
+      const prevLabel = valueNode.previousElementSibling;
+      let labelText = prevLabel ? (prevLabel.textContent || '').trim() : '';
+      if (!labelText && container) {
+        const firstP = container.querySelector('p');
+        if (firstP && firstP !== valueNode) labelText = (firstP.textContent || '').trim();
+      }
+      if (labelText) labelEl.textContent = labelText;
+    };
+
+    const attach = () => {
+      const panel = findResultPanel();
+      if (!panel) return false;
+      syncFromPanel(panel);
+
+      const observer = new MutationObserver(() => syncFromPanel(panel));
+      observer.observe(panel, {
+        childList: true,
+        subtree: true,
+        characterData: true,
+      });
+
+      scrollBtn.addEventListener('click', () => {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      return true;
+    };
+
+    if (!attach()) {
+      const bootObserver = new MutationObserver(() => {
+        if (attach()) bootObserver.disconnect();
+      });
+      const main = document.querySelector('main') || document.body;
+      bootObserver.observe(main, { childList: true, subtree: true });
+    }
+  })();
+</script>

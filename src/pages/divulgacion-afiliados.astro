@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import {
+  affiliateDisclosure,
+  brandName,
+  contactEmail,
+  domain,
+  legalEntity,
+} from '../config/site.config';
+---
+
+<BaseLayout
+  title={`Divulgación de Afiliados | ${brandName}`}
+  description={`Declaración transparente sobre enlaces de afiliados, sostenibilidad y criterio editorial independiente en ${brandName} (${domain}).`}
+  canonicalPath="/divulgacion-afiliados"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
+      Divulgación de Afiliados y Transparencia Comercial
+    </h1>
+    <p class="mt-2 text-sm text-slate-500">Operado por {legalEntity}</p>
+
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">1. Cómo se financia {brandName}</h2>
+        <p class="mt-2">{affiliateDisclosure}</p>
+        <p class="mt-2">
+          Cuando algún bloque comparativo contiene enlaces comerciales activos hacia instituciones
+          financieras en Estados Unidos, estos se identifican claramente con los atributos{' '}
+          <code>rel="nofollow sponsored"</code> conforme a las directrices de divulgación de la FTC (Federal Trade Commission).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">
+          2. Sin costo adicional para el usuario
+        </h2>
+        <p class="mt-2">
+          El uso de las calculadoras de <strong>{brandName}</strong> ({domain}) es 100% gratuito.
+          Si decides solicitar o contratar un producto financiero a través de un enlace comercial,
+          las tasas, comisiones y condiciones que recibas serán iguales o equivalentes a las
+          ofrecidas directamente por la institución, sin ningún cargo extra por nuestra mediación.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">3. Independencia editorial absoluta</h2>
+        <p class="mt-2">
+          Nuestras fórmulas matemáticas, simuladores de impuestos IRS/FICA, APY/APR, hipotecas y guías educativas se
+          desarrollan con criterios objetivos basados en fuentes públicas oficiales (Federal Reserve, IRS,
+          CFPB y FDIC). Ningún acuerdo comercial ni red de afiliados altera los resultados numéricos ni
+          las recomendaciones matemáticas mostradas por las herramientas.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">4. Dudas o aclaraciones</h2>
+        <p class="mt-2">
+          Para cualquier consulta sobre nuestras políticas de transparencia comercial, escríbenos a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+            {contactEmail}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

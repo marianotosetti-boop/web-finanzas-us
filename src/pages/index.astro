@@ -1,0 +1,329 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { brandName, regulatoryDisclaimer, siteConfig } from '../config/site.config';
+
+const seoTitle = `${brandName} US | Calculadoras Financieras en Español para EE. UU. (USD)`;
+const seoDescription =
+  'Calculadoras financieras gratuitas en español para latinos e hispanos en Estados Unidos: HYSA, hipotecas PITI/PMI, tarjetas APR, Roth IRA y 401(k), Auto Loan y Paycheck.';
+
+const hubSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: seoTitle,
+  description: seoDescription,
+  url: siteConfig.siteUrl,
+  inLanguage: siteConfig.locale,
+  publisher: {
+    '@type': 'Organization',
+    name: brandName,
+    url: siteConfig.siteUrl,
+  },
+};
+
+const tools = [
+  {
+    href: '/calculadora-hysa-cds',
+    badge: 'Ahorro HYSA',
+    title: 'Calculadora de Cuentas HYSA y CDs (APY)',
+    desc: 'Proyecta el interés compuesto mensual en dólares frente al 0.45% APY del promedio bancario nacional FDIC.',
+    cta: 'Calcular HYSA →',
+  },
+  {
+    href: '/simulador-hipoteca-usa',
+    badge: 'Hipotecas US',
+    title: 'Simulador de Hipoteca en EE. UU. (PITI y PMI)',
+    desc: 'Calcula Principal, Interés, Property Tax, Seguro, HOA y PMI automático si das menos del 20% de enganche.',
+    cta: 'Simular Hipoteca →',
+  },
+  {
+    href: '/calculadora-deuda-tarjetas-apr',
+    badge: 'Tarjetas APR',
+    title: 'Liquidación de Tarjetas APR: Avalancha vs. Bola de Nieve',
+    desc: 'Compara cuántos meses e intereses en dólares ahorras acelerando tus pagos frente a solo cubrir mínimos.',
+    cta: 'Comparar Estrategias →',
+  },
+  {
+    href: '/simulador-retiro-roth-ira-401k',
+    badge: 'Retiro US',
+    title: 'Simulador de Retiro Roth IRA y 401(k)',
+    desc: 'Estima tu patrimonio al retiro combinando employer match de tu empresa, Roth IRA e interés compuesto.',
+    cta: 'Simular Retiro →',
+  },
+  {
+    href: '/calculadora-prestamo-auto',
+    badge: 'Auto Loan',
+    title: 'Calculadora de Préstamo de Auto (APR)',
+    desc: 'Calcula tu pago mensual considerando down payment, valor de trade-in, Sales Tax estatal y plazo.',
+    cta: 'Calcular Auto Loan →',
+  },
+  {
+    href: '/calculadora-sueldo-neto-usa',
+    badge: 'Paycheck',
+    title: 'Calculadora de Sueldo Neto / Paycheck (IRS 2026)',
+    desc: 'Calcula tu Take-Home Pay biweekly o mensual descontando Federal Tax, FICA (7.65%) e impuesto estatal.',
+    cta: 'Calcular Paycheck →',
+  },
+  {
+    href: '/calculadora-interes-compuesto-sp500',
+    badge: 'S&P 500',
+    title: 'Interés Compuesto e Inversión en ETFs S&P 500',
+    desc: 'Simula tu inversión mensual en dólares a largo plazo descontando inflación para conocer tu valor real.',
+    cta: 'Simular S&P 500 →',
+  },
+];
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/" jsonLd={hubSchema}>
+  <section class="hero-fintech-grid border-b border-slate-800 py-14 text-white sm:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <span class="inline-flex items-center gap-2 rounded-full bg-indigo-500/20 px-3.5 py-1 text-[11px] font-semibold tracking-wider text-indigo-200 uppercase ring-1 ring-amber-400/40">
+        <span class="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true"></span>
+        Comparador independiente · Estados Unidos ({siteConfig.currency})
+      </span>
+      <h1 class="mt-5 max-w-3xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        Domina tus finanzas en Estados Unidos con cálculos claros en USD
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        Calculadoras financieras gratuitas en español diseñadas para la vida real en EE. UU.:
+        HYSA, hipotecas PITI/PMI, deudas APR, Roth IRA, 401(k), Auto Loan y Paycheck IRS 2026.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-3">
+        <a
+          href="/recomendador"
+          class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-[#0B1528] shadow-sm transition hover:bg-amber-400"
+        >
+          Diagnóstico personalizado
+          <span aria-hidden="true">→</span>
+        </a>
+        <a
+          href="/calculadora-hysa-cds"
+          class="inline-flex items-center gap-2 rounded-xl border border-indigo-400/40 bg-indigo-500/15 px-5 py-3 text-sm font-semibold text-indigo-200 transition hover:bg-indigo-500/25"
+        >
+          Simular HYSA vs. Banco
+        </a>
+        <a
+          href="#calculadoras"
+          class="inline-flex items-center rounded-xl border border-slate-700 bg-white/5 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+        >
+          Explorar herramientas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section aria-label="Pilares de confianza" class="border-b border-[#E2E8F0] bg-white">
+    <div class="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-5 sm:px-6 lg:grid-cols-4">
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="18" height="11" x="3" y="11" rx="2" ry="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold text-[#0B1528]">Cálculo privado</p>
+          <p class="text-[11px] leading-snug text-slate-500">Tus datos no salen de tu navegador</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <line x1="17" x2="22" y1="11" y2="11" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold text-[#0B1528]">Sin registros</p>
+          <p class="text-[11px] leading-snug text-slate-500">Acceso libre sin pedir correo ni SSN</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-indigo-50 text-indigo-700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <path d="m9 12 2 2 4-4" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold text-[#0B1528]">Criterios IRS / Fed 2026</p>
+          <p class="text-[11px] leading-snug text-slate-500">Tramos federales e impuestos al día</p>
+        </div>
+      </div>
+
+      <div class="flex items-start gap-3">
+        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8" />
+            <path d="M12 18V6" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-xs font-bold text-[#0B1528]">Uso gratuito</p>
+          <p class="text-[11px] leading-snug text-slate-500">Comparativa independiente en USD</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <section aria-labelledby="guided-intent-us" class="mb-10 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6">
+      <div class="mb-4">
+        <h2 id="guided-intent-us" class="text-lg font-bold text-[#0B1528] sm:text-xl">
+          ¿Qué quieres hacer hoy con tus dólares?
+        </h2>
+        <p class="mt-0.5 text-xs text-slate-500 sm:text-sm">
+          Elige tu meta y ve directo al simulador diseñado para Estados Unidos.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <a
+          href="/calculadora-hysa-cds"
+          class="group flex flex-col justify-between rounded-xl border border-indigo-200 bg-indigo-50/50 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50 hover:shadow-md"
+        >
+          <span class="text-sm font-bold text-[#0B1528] group-hover:text-indigo-800">Hacer rendir mis ahorros</span>
+          <span class="mt-2 text-xs font-semibold text-indigo-700">Cuentas HYSA y CDs →</span>
+        </a>
+
+        <a
+          href="/simulador-hipoteca-usa"
+          class="group flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-md"
+        >
+          <span class="text-sm font-bold text-[#0B1528] group-hover:text-indigo-800">Calcular mi hipoteca</span>
+          <span class="mt-2 text-xs font-semibold text-indigo-700">PITI, Tax, HOA y PMI →</span>
+        </a>
+
+        <a
+          href="/simulador-retiro-roth-ira-401k"
+          class="group flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-md"
+        >
+          <span class="text-sm font-bold text-[#0B1528] group-hover:text-indigo-800">Planificar retiro e impuestos</span>
+          <span class="mt-2 text-xs font-semibold text-indigo-700">Roth IRA y 401(k) Match →</span>
+        </a>
+
+        <a
+          href="/calculadora-deuda-tarjetas-apr"
+          class="group flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-md"
+        >
+          <span class="text-sm font-bold text-[#0B1528] group-hover:text-indigo-800">Salir de deudas APR</span>
+          <span class="mt-2 text-xs font-semibold text-indigo-700">Avalancha vs. Bola de Nieve →</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="calculadoras" aria-labelledby="calculators-us-heading">
+      <div class="mb-6">
+        <h2 id="calculators-us-heading" class="text-2xl font-bold text-[#0B1528]">
+          Todas las calculadoras financieras EE. UU. (USD)
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Herramientas interactivas en español con gráficos proporcionales y exportación a PDF.
+        </p>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {
+          tools.map((t) => (
+            <article class="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs transition hover:border-indigo-400 hover:shadow-sm">
+              <div>
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-semibold text-indigo-700">
+                    Disponible
+                  </span>
+                  <span class="text-xs font-medium text-amber-700">{t.badge}</span>
+                </div>
+                <h3 class="mt-3 text-lg font-bold text-[#0B1528]">{t.title}</h3>
+                <p class="mt-2 text-sm leading-relaxed text-slate-600">{t.desc}</p>
+              </div>
+              <a
+                href={t.href}
+                class="mt-6 inline-flex items-center justify-center rounded-xl bg-[#0B1528] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600"
+              >
+                {t.cta}
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section aria-labelledby="guides-us-home-heading" class="mt-14">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 id="guides-us-home-heading" class="text-2xl font-bold text-[#0B1528]">
+            Guías financieras prácticas en EE. UU.
+          </h2>
+          <p class="mt-1 text-sm text-slate-600">
+            Aprende paso a paso cómo funciona el crédito, HYSA, hipotecas y retiro en Estados Unidos.
+          </p>
+        </div>
+        <a href="/guias" class="text-sm font-semibold text-indigo-700 hover:underline">
+          Ver todas las guías →
+        </a>
+      </div>
+
+      <div class="grid gap-4 md:grid-cols-3">
+        <a href="/guias/mejores-cuentas-hysa-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition hover:border-indigo-400">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">Ahorro FDIC</span>
+          <h3 class="mt-2 text-base font-bold text-[#0B1528] group-hover:text-indigo-700">
+            Cuentas HYSA en EE. UU.: Cómo funcionan y seguro FDIC
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Por qué pagan 10× más que los bancos tradicionales y qué revisar antes de abrir cuenta.</p>
+        </a>
+
+        <a href="/guias/como-construir-credito-desde-cero-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition hover:border-indigo-400">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">FICO Score</span>
+          <h3 class="mt-2 text-base font-bold text-[#0B1528] group-hover:text-indigo-700">
+            Cómo construir tu historial de crédito desde cero en EE. UU.
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Reglas del puntaje FICO, tarjetas aseguradas (Secured) y utilización debajo del 10%.</p>
+        </a>
+
+        <a href="/guias/roth-ira-vs-401k-employer-match" class="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs transition hover:border-indigo-400">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">Retiro e IRS</span>
+          <h3 class="mt-2 text-base font-bold text-[#0B1528] group-hover:text-indigo-700">
+            Roth IRA vs. 401(k): Orden ideal para invertir en EE. UU.
+          </h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-slate-600">Cómo capturar el 100% del employer match y crecer libre de impuestos al retiro.</p>
+        </a>
+      </div>
+    </section>
+
+    <section aria-labelledby="popular-scenarios-us-heading" class="mt-14">
+      <div class="mb-5">
+        <h2 id="popular-scenarios-us-heading" class="text-2xl font-bold text-[#0B1528]">
+          Comparativas y escenarios populares
+        </h2>
+        <p class="mt-1 text-sm text-slate-600">
+          Tablas comparativas rápidas en dólares para tomar decisiones informadas en 2026.
+        </p>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/cuanto-rinden-50k-en-hysa-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">HYSA</span>
+          <p class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-indigo-700">Cuánto rinden $10k, $25k y $50k en HYSA</p>
+        </a>
+        <a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">Crédito</span>
+          <p class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-indigo-700">Tarjetas sin Annual Fee y Credit Builder 2026</p>
+        </a>
+        <a href="/como-salir-deudas-tarjetas-apr-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">Deudas APR</span>
+          <p class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-indigo-700">Liquidar tarjetas rápido: Avalancha vs. Bola de Nieve</p>
+        </a>
+        <a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="group rounded-2xl border border-[#E2E8F0] bg-white p-4 shadow-xs transition hover:-translate-y-0.5 hover:border-indigo-500 hover:shadow-md">
+          <span class="text-[11px] font-semibold text-indigo-700 uppercase">Retiro</span>
+          <p class="mt-1.5 text-sm font-bold text-[#0B1528] group-hover:text-indigo-700">Cuánto acumulas en Roth IRA y 401(k) a los 65</p>
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-2xl border border-[#E2E8F0] bg-white p-6">
+      <h2 class="text-base font-bold text-[#0B1528]">Transparencia y metodología</h2>
+      <p class="mt-2 text-xs leading-relaxed text-slate-600">{regulatoryDisclaimer}</p>
+    </section>
+  </div>
+</BaseLayout>

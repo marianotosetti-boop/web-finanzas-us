@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../components/BaseLayout.astro';
+import { brandName, contactEmail, domain, legalEntity } from '../config/site.config';
+---
+
+<BaseLayout
+  title={`Política de Privacidad | ${brandName}`}
+  description={`Cómo protegemos tu privacidad y procesamos tus simulaciones 100% en tu navegador en ${brandName} (${domain}).`}
+  canonicalPath="/politica-privacidad"
+>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Política de Privacidad</h1>
+    <p class="mt-2 text-sm text-slate-500">Titular: {legalEntity}</p>
+
+    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">
+          1. Procesamiento 100% local en tus simulaciones
+        </h2>
+        <p class="mt-2">
+          En <strong>{brandName}</strong> ({domain}), todas las calculadoras y simuladores
+          financieros se ejecutan exclusivamente de forma local en tu navegador (client-side). Los
+          montos, salarios, tasas, deudas o plazos que introduces nunca se envían, transmiten ni
+          almacenan en servidores externos ni bases de datos propias.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">
+          2. Sin registros ni recolección de datos financieros personales
+        </h2>
+        <p class="mt-2">
+          No solicitamos creación de cuentas, RFC, CURP, números de cuenta ni datos bancarios para
+          utilizar nuestras herramientas. Los parámetros de simulación que compartes mediante URL
+          permanecen únicamente en tu barra de direcciones y en el enlace que decidas copiar.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">3. Datos de contacto y comunicación</h2>
+        <p class="mt-2">
+          Si nos escribes voluntariamente a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+            {contactEmail}
+          </a>
+          , utilizaremos tu dirección de correo únicamente para responder a tu solicitud y no será
+          compartida con terceros.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">4. Publicidad, cookies y enlaces externos</h2>
+        <p class="mt-2">
+          Este sitio puede mostrar anuncios y utilizar cookies técnicas o de análisis previa
+          aceptación en el banner correspondiente. Consulta los detalles en nuestra{' '}
+          <a href="/politica-cookies" class="font-semibold text-emerald-700 underline">
+            Política de Cookies
+          </a>
+          . Al hacer clic en un enlace externo hacia instituciones financieras, quedarás sujeto a
+          las políticas de privacidad del sitio de destino.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-lg font-bold text-slate-900">5. Derechos del usuario</h2>
+        <p class="mt-2">
+          Puedes solicitar el acceso, rectificación o eliminación de cualquier dato enviado por
+          correo electrónico escribiendo a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+            {contactEmail}
+          </a>
+          .
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseLayout>

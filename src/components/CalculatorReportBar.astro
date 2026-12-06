@@ -1,0 +1,119 @@
+---
+import BrandLogo from './BrandLogo.astro';
+
+const formattedDate = new Intl.DateTimeFormat('es-US', {
+  day: '2-digit',
+  month: 'long',
+  year: 'numeric',
+}).format(new Date());
+---
+
+<div class="print-only-header hidden items-center justify-between border-b-2 border-[#0B1528] pb-4 mb-6">
+  <BrandLogo variant="light" size="md" />
+  <div class="text-right text-xs text-slate-600">
+    <p class="font-bold text-[#0B1528]">Financial Simulation Report (USD)</p>
+    <p>Generado el {formattedDate}</p>
+  </div>
+</div>
+
+<div class="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs">
+  <p class="text-xs text-slate-500">
+    ¿Necesitas guardar esta simulación en dólares? Exporta una copia limpia en PDF o imprímela.
+  </p>
+  <button
+    type="button"
+    data-print-pdf-btn
+    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#0B1528] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600"
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 9V2h12v7" />
+      <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+      <rect width="12" height="8" x="6" y="14" />
+    </svg>
+    Guardar PDF
+  </button>
+</div>
+
+<script is:inline>
+  (function () {
+    const printBtn = document.querySelector('[data-print-pdf-btn]');
+    if (printBtn) {
+      printBtn.addEventListener('click', () => window.print());
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const montoParam = params.get('monto');
+    const plazoParam = params.get('plazo');
+    const tasaParam = params.get('tasa');
+    if (!montoParam && !plazoParam && !tasaParam) return;
+
+    const nativeSetter = Object.getOwnPropertyDescriptor(
+      window.HTMLInputElement.prototype,
+      'value'
+    )?.set;
+
+    const setReactInputValue = (input, val) => {
+      if (!input || val === null || val === undefined || val === '') return;
+      const num = Number(val);
+      if (!Number.isFinite(num)) return;
+      if (nativeSetter) {
+        nativeSetter.call(input, String(num));
+      } else {
+        input.value = String(num);
+      }
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+      input.dispatchEvent(new Event('change', { bubbles: true }));
+    };
+
+    const getLabelText = (input) => {
+      if (input.id) {
+        const explicit = document.querySelector(`label[for="${input.id}"]`);
+        if (explicit) return (explicit.textContent || '').toLowerCase();
+      }
+      const wrapper = input.closest('div');
+      const prev = wrapper?.previousElementSibling;
+      if (prev && prev.tagName === 'LABEL') return (prev.textContent || '').toLowerCase();
+      const parentLabel = input.closest('label');
+      if (parentLabel) return (parentLabel.textContent || '').toLowerCase();
+      const groupLabel = input.parentElement?.parentElement?.querySelector('label');
+      return (groupLabel?.textContent || '').toLowerCase();
+    };
+
+    const applyUrlParams = () => {
+      const container = document.querySelector('main');
+      if (!container) return false;
+      const numberInputs = Array.from(container.querySelectorAll('input[type="number"]'));
+      if (!numberInputs.length) return false;
+
+      const findByKeywords = (keywords, fallbackIdx) => {
+        const match = numberInputs.find((inp) => {
+          const text = getLabelText(inp);
+          return keywords.some((kw) => text.includes(kw));
+        });
+        return match || (fallbackIdx >= 0 && fallbackIdx < numberInputs.length ? numberInputs[fallbackIdx] : null);
+      };
+
+      if (montoParam) {
+        const montoInput = findByKeywords(['monto', 'capital', 'saldo', 'valor', 'precio', 'ingreso', 'sueldo', 'salario', 'deuda', 'aporte'], 0);
+        setReactInputValue(montoInput, montoParam);
+      }
+      if (plazoParam) {
+        const plazoInput = findByKeywords(['plazo', 'años', 'meses', 'horizonte'], -1);
+        setReactInputValue(plazoInput, plazoParam);
+      }
+      if (tasaParam) {
+        const tasaInput = findByKeywords(['tasa', 'apy', 'apr', 'interés', 'rendimiento', 'retorno'], -1);
+        setReactInputValue(tasaInput, tasaParam);
+      }
+      return true;
+    };
+
+    let attempts = 0;
+    const tryApply = () => {
+      attempts++;
+      if (applyUrlParams() || attempts > 20) return;
+      window.setTimeout(tryApply, 100);
+    };
+    window.setTimeout(tryApply, 80);
+  })();
+</script>

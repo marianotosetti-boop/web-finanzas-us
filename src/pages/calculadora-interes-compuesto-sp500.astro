@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import Sp500CompoundCalculator from '../components/calculators/Sp500CompoundCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Calculadora de Interés Compuesto e Inversión en S&P 500 (USD)';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Simula cuánto crece tu dinero en dólares invirtiendo periódicamente en ETFs del S&P 500 con interés compuesto mensual y valor ajustado por inflación.';
+
+const examples: WorkedExample[] = [
+  {
+    title: '$5,000 USD iniciales + $500/mes durante 20 años al 9.5% anual nominal',
+    scenario: 'Inversión constante en ETFs indexados al S&P 500 con inflación del 2.5%.',
+    steps: [
+      'Total aportado de tu bolsillo en 20 años: $5,000 + ($500 × 240) = $125,000 USD.',
+      'Con capitalización mensual al 9.5% anual, el saldo nominal supera los ~$366,000 USD.',
+      'Más del 65% del patrimonio final proviene únicamente de rendimientos compuestos reinvertidos.',
+    ],
+    resultSummary: 'A largo plazo, la constancia mensual supera ampliamente al monto inicial con el que empiezas.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué retorno histórico promedio ha tenido el S&P 500?',
+    answer:
+      'Históricamente, el S&P 500 con dividendos reinvertidos ha promediado cerca de ~9%–10% nominal anual en periodos largos (alrededor de ~6.5%–7% real descontando inflación), aunque con volatilidad a corto plazo.',
+  },
+  {
+    question: '¿Cómo tributan las ganancias si invierto en ETFs desde una cuenta taxable en EE. UU.?',
+    answer:
+      'Si mantienes tus acciones o ETFs por más de 1 año antes de vender, aplican las tasas reducidas de Long-Term Capital Gains del IRS (0%, 15% o 20% según tu ingreso gravable).',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="sp500-compound-us"
+  affiliateCategory="investing"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Proyecta el crecimiento compuesto en dólares de tu cartera indexada al S&P 500 con aportaciones mensuales automáticas y ajuste por inflación."
+  canonicalPath="/calculadora-interes-compuesto-sp500"
+  formulaTitle="Fórmula de interés compuesto mensual y poder adquisitivo"
+  formulaExplanation="Aplicamos aportación mensual constante capitalizada al ritmo anual dividido entre 12 meses y descontamos la inflación anual compuesta para mostrar tu patrimonio real en dólares de hoy."
+  formulaExpression="Valor Real = Valor Nominal / (1 + Inflación)^Años"
+  examples={examples}
+  faqs={faqs}
+>
+  <Sp500CompoundCalculator client:load />
+</CalculatorLayout>

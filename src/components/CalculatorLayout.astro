@@ -1,0 +1,233 @@
+---
+import {
+  affiliateDisclosure,
+  brandName,
+  regulatoryDisclaimer,
+  siteConfig,
+} from '../config/site.config';
+import type { AffiliateCategory } from '../config/affiliates';
+import AffiliateComparisonBlock from './AffiliateComparisonBlock.astro';
+import BaseLayout from './BaseLayout.astro';
+import CalculatorReportBar from './CalculatorReportBar.astro';
+import MethodologySources from './MethodologySources.astro';
+import MobileResultBar from './MobileResultBar.astro';
+import RelatedCalculators from './RelatedCalculators.astro';
+
+export interface WorkedExample {
+  title: string;
+  scenario: string;
+  steps: string[];
+  resultSummary: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface Props {
+  calculatorId: string;
+  affiliateCategory: AffiliateCategory;
+  seoTitle: string;
+  seoDescription: string;
+  h1: string;
+  shortDescription: string;
+  canonicalPath: string;
+  formulaTitle: string;
+  formulaExplanation: string;
+  formulaExpression: string;
+  examples: WorkedExample[];
+  faqs: FaqItem[];
+}
+
+const {
+  affiliateCategory,
+  seoTitle,
+  seoDescription,
+  h1,
+  shortDescription,
+  canonicalPath,
+  formulaTitle,
+  formulaExplanation,
+  formulaExpression,
+  examples,
+  faqs,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const homeUrl = new URL('/', siteConfig.siteUrl).toString();
+
+const comparisonTitleMap: Record<AffiliateCategory, string> = {
+  hysa: 'Cuentas HYSA y CDs de referencia en EE. UU.',
+  'credit-cards': 'Tarjetas Cashback y Credit Builder referenciales en EE. UU.',
+  mortgage: 'Hipotecas y préstamos referenciales en EE. UU.',
+  investing: 'Cuentas Roth IRA y brókeres S&P 500 referenciales en EE. UU.',
+};
+
+const webAppSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: h1,
+  description: seoDescription,
+  url: canonicalUrl,
+  applicationCategory: 'FinanceApplication',
+  operatingSystem: 'All',
+  offers: {
+    '@type': 'Offer',
+    price: '0',
+    priceCurrency: siteConfig.currency,
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: brandName,
+    url: siteConfig.siteUrl,
+  },
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: h1, item: canonicalUrl },
+  ],
+};
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
+---
+
+<BaseLayout
+  title={seoTitle}
+  description={seoDescription}
+  canonicalPath={canonicalPath}
+  jsonLd={[webAppSchema, breadcrumbSchema, faqSchema]}
+>
+  <div class="mx-auto max-w-6xl px-4 py-8 pb-20 sm:px-6 md:pb-8">
+    <header class="mb-6">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-slate-500">
+        <a href="/" class="hover:text-indigo-700">Inicio</a>
+        <span class="mx-1.5">/</span>
+        <span class="font-medium text-slate-700">{h1}</span>
+      </nav>
+      <h1 class="font-display text-2xl font-extrabold tracking-tight text-[#0B1528] sm:text-3xl lg:text-4xl">
+        {h1}
+      </h1>
+      <p class="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">
+        {shortDescription}
+      </p>
+      <p class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50/70 px-3 py-1 text-xs font-medium text-indigo-800">
+        <span aria-hidden="true">✓</span>
+        <span>Parámetros federales EE. UU. (IRS, Fed, FDIC) revisados · Diciembre 2026</span>
+      </p>
+    </header>
+
+    <section aria-label="Simulador interactivo">
+      <slot />
+    </section>
+
+    <CalculatorReportBar />
+
+    <MethodologySources
+      metodologia={[
+        formulaExplanation,
+        'Los cálculos se ejecutan localmente en tu navegador en dólares estadounidenses (USD) sin almacenar información personal.',
+      ]}
+      formula={formulaExpression}
+    />
+
+    <AffiliateComparisonBlock
+      categoria={affiliateCategory}
+      titulo={comparisonTitleMap[affiliateCategory]}
+    />
+
+    <article class="mt-10 space-y-10 rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-8">
+      <section aria-labelledby="formula-heading">
+        <h2 id="formula-heading" class="text-xl font-bold text-[#0B1528]">
+          {formulaTitle}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base">
+          {formulaExplanation}
+        </p>
+        <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200 bg-[#0B1528] px-4 py-3 font-mono text-xs text-amber-300 sm:text-sm">
+          {formulaExpression}
+        </div>
+      </section>
+
+      <section aria-labelledby="examples-heading" class="border-t border-slate-100 pt-8">
+        <h2 id="examples-heading" class="text-xl font-bold text-[#0B1528]">
+          Ejemplos prácticos paso a paso (en USD)
+        </h2>
+        <div class="mt-5 grid gap-6 md:grid-cols-2">
+          {
+            examples.map((ex, index) => (
+              <div class="rounded-xl border border-[#E2E8F0] bg-slate-50/70 p-5">
+                <span class="inline-block rounded-full bg-[#0B1528] px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                  Ejemplo {index + 1}
+                </span>
+                <h3 class="mt-2 text-base font-bold text-[#0B1528]">{ex.title}</h3>
+                <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">{ex.scenario}</p>
+                <ol class="mt-3 list-decimal space-y-1.5 pl-4 text-xs leading-relaxed text-slate-700 sm:text-sm">
+                  {ex.steps.map((step) => (
+                    <li>{step}</li>
+                  ))}
+                </ol>
+                <p class="mt-3 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-xs font-semibold text-indigo-800 sm:text-sm">
+                  {ex.resultSummary}
+                </p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section aria-labelledby="faq-heading" class="border-t border-slate-100 pt-8">
+        <h2 id="faq-heading" class="text-xl font-bold text-[#0B1528]">
+          Preguntas frecuentes
+        </h2>
+        <div class="mt-4 divide-y divide-slate-200 rounded-xl border border-slate-200">
+          {
+            faqs.map((faq) => (
+              <details class="group p-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#0B1528] sm:text-base">
+                  <span>{faq.question}</span>
+                  <span
+                    class="shrink-0 text-slate-400 transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  >
+                    ▾
+                  </span>
+                </summary>
+                <p class="mt-2.5 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  {faq.answer}
+                </p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="editorial-disclaimer-heading"
+        class="border-t border-slate-100 pt-6 text-xs leading-relaxed text-slate-500"
+      >
+        <h2 id="editorial-disclaimer-heading" class="font-bold text-[#0B1528]">
+          Aviso informativo y metodología
+        </h2>
+        <p class="mt-1">{regulatoryDisclaimer}</p>
+        <p class="mt-1.5">{affiliateDisclosure}</p>
+      </section>
+    </article>
+
+    <RelatedCalculators currentPath={canonicalPath} />
+  </div>
+
+  <MobileResultBar />
+</BaseLayout>

@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import CreditCardsAprCalculator from '../components/calculators/CreditCardsAprCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Calculadora de Deuda de Tarjetas APR: Método Avalancha vs. Bola de Nieve';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Compara exactamente cuántos meses e intereses en dólares ahorras pagando tus tarjetas de crédito en EE. UU. con el Método Avalancha o Bola de Nieve frente a pagar solo el mínimo.';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Liquidar $11,900 USD en 3 tarjetas agregando $250/mes extra',
+    scenario: 'Tarjetas al 28.9%, 22.4% y 18.5% APR combinadas con un presupuesto acelerado.',
+    steps: [
+      'Pagando solo mínimos, tardarías más de 50 meses pagando miles de dólares en intereses compuestos.',
+      'Dirigiendo +$250/mes extra a la tarjeta de mayor APR (Método Avalancha), liquidas toda la deuda en ~24 meses.',
+      'Mantienes el mismo presupuesto total transfiriendo los mínimos liberados a la siguiente tarjeta.',
+    ],
+    resultSummary: 'Ahorras varios miles de dólares en intereses APR y recortas años de deuda.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué método conviene más en Estados Unidos: Avalancha o Bola de Nieve?',
+    answer:
+      'Matemáticamente el Método Avalancha (atacar primero el APR más alto) siempre ahorra más dinero. La Bola de Nieve (saldo menor primero) ayuda a liberar cuentas rápidas y reducir tu utilización de crédito por tarjeta.',
+  },
+  {
+    question: '¿Cómo ayuda bajar la utilización de crédito a mi puntaje FICO?',
+    answer:
+      'La utilización de crédito representa el 30% de tu FICO Score. Reducir tus saldos por debajo del 30% —e idealmente debajo del 10%— suele generar una mejora rápida en tu puntaje.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="credit-cards-apr-us"
+  affiliateCategory="credit-cards"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Introduce hasta tres tarjetas de crédito con su saldo, APR y pago mínimo para comparar el Método Avalancha frente a Bola de Nieve con tu aporte mensual acelerado."
+  canonicalPath="/calculadora-deuda-tarjetas-apr"
+  formulaTitle="Simulación mensual de amortización con reinversión de mínimos"
+  formulaExplanation="Cada mes calculamos el interés diario/mensual (APR / 12), cubrimos los pagos mínimos de cada tarjeta y destinamos todo el excedente a la tarjeta prioritaria según Avalancha o Bola de Nieve."
+  formulaExpression="Interés Mensual = Saldo × (APR / 12)"
+  examples={examples}
+  faqs={faqs}
+>
+  <CreditCardsAprCalculator client:load />
+</CalculatorLayout>

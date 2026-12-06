@@ -1,0 +1,148 @@
+---
+import AdSlot from '../../components/AdSlot.astro';
+import BaseLayout from '../../components/BaseLayout.astro';
+import { brandName, regulatoryDisclaimer, siteConfig } from '../../config/site.config';
+
+const seoTitle = `Guías Financieras Prácticas en EE. UU. (USD) | ${brandName}`;
+const seoDescription =
+  'Aprende con ejemplos reales en dólares cómo funcionan las cuentas HYSA aseguradas por la FDIC, construir crédito FICO desde cero, hipotecas FHA vs. Convencionales y Roth IRA vs. 401(k).';
+
+const guides = [
+  {
+    slug: '/guias/mejores-cuentas-hysa-usa',
+    category: 'Ahorro y FDIC',
+    readingTime: '5 min de lectura',
+    title: 'Cuentas HYSA en EE. UU.: Cómo funcionan y por qué superan al banco tradicional',
+    excerpt: 'Cómo protege la FDIC hasta $250,000 USD, qué es el APY y cuánto pierdes dejando tu reserva al 0.45%.',
+    calculatorHref: '/calculadora-hysa-cds',
+    calculatorLabel: 'Calcular HYSA y CDs',
+  },
+  {
+    slug: '/guias/como-construir-credito-desde-cero-usa',
+    category: 'Puntaje FICO',
+    readingTime: '6 min de lectura',
+    title: 'Cómo construir tu historial de crédito desde cero en Estados Unidos',
+    excerpt: 'Los 5 factores del FICO Score, la regla del 10% de utilización y cómo empezar con tarjetas aseguradas.',
+    calculatorHref: '/calculadora-deuda-tarjetas-apr',
+    calculatorLabel: 'Simular Plan de Tarjetas',
+  },
+  {
+    slug: '/guias/hipoteca-fha-vs-convencional-usa',
+    category: 'Vivienda y PITI',
+    readingTime: '6 min de lectura',
+    title: 'Hipoteca FHA vs. Convencional en EE. UU.: Down payment, PMI y gastos mensuales',
+    excerpt: 'Cuándo conviene entrar con 3.5% en préstamo FHA o ahorrar el 20% para evitar el PMI.',
+    calculatorHref: '/simulador-hipoteca-usa',
+    calculatorLabel: 'Simular Hipoteca USA',
+  },
+  {
+    slug: '/guias/como-salir-deudas-tarjetas-apr-usa',
+    category: 'Deudas APR',
+    readingTime: '5 min de lectura',
+    title: 'Cómo salir de deudas de tarjetas de crédito APR en Estados Unidos',
+    excerpt: 'Comparativa práctica entre Método Avalancha y Bola de Nieve frente al pago mínimo.',
+    calculatorHref: '/calculadora-deuda-tarjetas-apr',
+    calculatorLabel: 'Simular Avalancha vs. Bola de Nieve',
+  },
+  {
+    slug: '/guias/roth-ira-vs-401k-employer-match',
+    category: 'Retiro e IRS',
+    readingTime: '6 min de lectura',
+    title: 'Roth IRA vs. 401(k): Orden estratégico para invertir y ahorrar impuestos en EE. UU.',
+    excerpt: 'Cómo capturar el 100% del employer match y aprovechar el crecimiento libre de impuestos del Roth IRA.',
+    calculatorHref: '/simulador-retiro-roth-ira-401k',
+    calculatorLabel: 'Simular Roth IRA y 401(k)',
+  },
+];
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: seoTitle,
+  description: seoDescription,
+  url: new URL('/guias', siteConfig.siteUrl).toString(),
+};
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias', siteConfig.siteUrl).toString() },
+  ],
+};
+---
+
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/guias" jsonLd={[collectionSchema, breadcrumbSchema]}>
+  <section class="hero-fintech-grid border-b border-slate-800 py-12 text-white sm:py-16">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-slate-400">
+        <a href="/" class="hover:text-amber-300">Inicio</a>
+        <span class="mx-1.5">/</span>
+        <span class="text-slate-200">Guías EE. UU.</span>
+      </nav>
+      <h1 class="font-display max-w-3xl text-3xl font-extrabold tracking-tight sm:text-4xl">
+        Guías financieras en español para Estados Unidos
+      </h1>
+      <p class="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
+        Explicaciones claras sobre cuentas HYSA, crédito FICO, hipotecas PITI/PMI, retiro en Roth IRA y 401(k) y estrategias de deuda APR.
+      </p>
+    </div>
+  </section>
+
+  <div class="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+    <AdSlot slotId="guias-us-hub" />
+
+    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {
+        guides.map((guide) => (
+          <article class="flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-6 shadow-xs transition hover:border-indigo-400">
+            <div>
+              <div class="flex items-center justify-between text-xs">
+                <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 font-semibold text-indigo-700">{guide.category}</span>
+                <span class="text-slate-400">{guide.readingTime}</span>
+              </div>
+              <h2 class="mt-3 text-lg font-bold text-[#0B1528]">
+                <a href={guide.slug} class="hover:text-indigo-700">{guide.title}</a>
+              </h2>
+              <p class="mt-2.5 text-sm leading-relaxed text-slate-600">{guide.excerpt}</p>
+            </div>
+            <div class="mt-6 space-y-2 border-t border-slate-100 pt-4">
+              <a href={guide.slug} class="inline-flex w-full items-center justify-center rounded-xl bg-[#0B1528] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-indigo-600">
+                Leer guía completa →
+              </a>
+              <a href={guide.calculatorHref} class="inline-flex w-full items-center justify-center rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-indigo-300 hover:text-indigo-700">
+                Ir a: {guide.calculatorLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <section aria-labelledby="popular-scenarios-us-guides" class="mt-14">
+      <h2 id="popular-scenarios-us-guides" class="text-xl font-bold text-[#0B1528]">
+        Comparativas y escenarios populares
+      </h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <a href="/cuanto-rinden-50k-en-hysa-usa" class="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-sm font-bold text-[#0B1528] shadow-xs transition hover:border-indigo-500 hover:text-indigo-700">
+          Cuánto rinden $10k y $50k en HYSA →
+        </a>
+        <a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-sm font-bold text-[#0B1528] shadow-xs transition hover:border-indigo-500 hover:text-indigo-700">
+          Tarjetas sin Annual Fee y Credit Builder →
+        </a>
+        <a href="/como-salir-deudas-tarjetas-apr-usa" class="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-sm font-bold text-[#0B1528] shadow-xs transition hover:border-indigo-500 hover:text-indigo-700">
+          Salir de deudas APR (Avalancha) →
+        </a>
+        <a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="rounded-2xl border border-[#E2E8F0] bg-white p-4 text-sm font-bold text-[#0B1528] shadow-xs transition hover:border-indigo-500 hover:text-indigo-700">
+          Cuánto acumulas en Roth IRA y 401(k) →
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-12 rounded-2xl border border-[#E2E8F0] bg-white p-6">
+      <h2 class="text-base font-bold text-[#0B1528]">Criterio editorial e informativo</h2>
+      <p class="mt-2 text-xs leading-relaxed text-slate-600">{regulatoryDisclaimer}</p>
+    </section>
+  </div>
+</BaseLayout>

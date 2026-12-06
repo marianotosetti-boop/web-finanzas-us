@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import RothIra401kCalculator from '../components/calculators/RothIra401kCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Simulador de Retiro en EE. UU.: Roth IRA y 401(k) con Employer Match';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Proyecta tu fondo de retiro en dólares combinando tu 401(k) laboral con employer match y aportaciones mensuales a Roth IRA bajo interés compuesto.';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Salario de $70,000 USD con 6% en 401(k) + 4% match y $500/mes en Roth IRA (30 a 65 años)',
+    scenario: 'Saldo inicial de $20,000 USD y retorno promedio anual compuesto del 8.0%.',
+    steps: [
+      'Aportación mensual conjunta: $350 tuyos (401k) + $233 de employer match + $500 (Roth IRA) = $1,083/mes.',
+      'A lo largo de 35 años, el employer match aporta ~$98,000 USD gratis y tus aportes ~$357,000 USD.',
+      'El interés compuesto multiplica el saldo final superando los $2.5 millones de dólares nominales.',
+    ],
+    resultSummary: 'Aseguras primero el 100% del employer match ("dinero gratis") y creces libre de impuestos en tu Roth IRA.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué conviene priorizar primero: el match del 401(k) o la cuenta Roth IRA?',
+    answer:
+      'La regla general en EE. UU. es aportar primero al 401(k) lo mínimo necesario para capturar el 100% del employer match (retorno inmediato garantizado), luego llenar tu Roth IRA anual y después volver a aumentar el 401(k).',
+  },
+  {
+    question: '¿Por qué es tan valioso un Roth IRA si ya pago impuestos hoy?',
+    answer:
+      'Porque todas las ganancias generadas durante décadas y los retiros calificados a partir de los 59 años y medio son 100% libres de impuestos federales bajo las reglas del IRS.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="roth-ira-401k-us"
+  affiliateCategory="investing"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Calcula cuánto acumularás para tu retiro en Estados Unidos combinando tu 401(k), el employer match de tu empresa y tus aportaciones mensuales a Roth IRA."
+  canonicalPath="/simulador-retiro-roth-ira-401k"
+  formulaTitle="Capitalización mensual compuesta y Regla del 4%"
+  formulaExplanation="Acumulamos tus aportes mensuales, el match del empleador y tu Roth IRA aplicando interés compuesto mensual, y estimamos tu ingreso sostenible mensual usando la regla del 4% anual."
+  formulaExpression="Ingreso Mensual 4% = (Patrimonio Final × 0.04) / 12"
+  examples={examples}
+  faqs={faqs}
+>
+  <RothIra401kCalculator client:load />
+</CalculatorLayout>

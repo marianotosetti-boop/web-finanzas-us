@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import PaycheckUsCalculator from '../components/calculators/PaycheckUsCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Calculadora de Sueldo Neto / Paycheck en EE. UU. (IRS 2026 + FICA)';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Calcula tu Take-Home Pay quincenal (biweekly) o mensual en Estados Unidos descontando Federal Income Tax por tramos IRS 2026, FICA (Social Security 6.2% + Medicare 1.45%) e impuesto estatal.';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Salario anual bruto de $65,000 USD (Single) en Texas / Florida (0% State Tax)',
+    scenario: 'Pago quincenal (26 paychecks al año) aplicando la deducción estándar federal.',
+    steps: [
+      'Deducción estándar 2026 estimada ($15,000) -> base gravable federal de $50,000 USD.',
+      'Federal Income Tax progresivo: ~$5,863 USD/año (~9.0% efectivo) + FICA 7.65% ($4,972.50 USD).',
+      'Sueldo neto anual en mano: ~$54,164 USD (~$2,083 USD por cada paycheck quincenal).',
+    ],
+    resultSummary: 'Conocer tu retención real evita sorpresas al negociar ofertas salariales entre estados con y sin State Income Tax.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué descuentos incluye FICA en mi paycheck de Estados Unidos?',
+    answer:
+      'FICA suma dos impuestos federales obligatorios para empleados W-2: 6.2% de Social Security (hasta el tope salarial anual del IRS) y 1.45% de Medicare (total 7.65%).',
+  },
+  {
+    question: '¿Qué estados en EE. UU. no cobran State Income Tax sobre tu salario?',
+    answer:
+      'Entre los principales estados sin impuesto estatal sobre el salario se encuentran Florida, Texas, Nevada, Washington, Tennessee, Wyoming, South Dakota y Alaska.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="paycheck-us"
+  affiliateCategory="hysa"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Estima tu sueldo neto (Take-Home Pay) biweekly o mensual en Estados Unidos descontando Federal Tax por tramos 2026, FICA (Social Security 6.2% + Medicare 1.45%) y tasa estatal."
+  canonicalPath="/calculadora-sueldo-neto-usa"
+  formulaTitle="Cálculo de Federal Tax, FICA y State Tax"
+  formulaExplanation="Restamos la deducción estándar federal según tu estado civil (Single o Married), aplicamos los tramos progresivos del IRS 2026, sumamos FICA (7.65%) y el porcentaje estatal."
+  formulaExpression="Take-Home Pay = Salario Bruto - Federal Tax - FICA (7.65%) - State Tax"
+  examples={examples}
+  faqs={faqs}
+>
+  <PaycheckUsCalculator client:load />
+</CalculatorLayout>

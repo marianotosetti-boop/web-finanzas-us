@@ -1,0 +1,53 @@
+---
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import AutoLoanCalculator from '../components/calculators/AutoLoanCalculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Calculadora de Préstamo de Auto en EE. UU. (Auto Loan APR)';
+const seoTitle = `${h1} | ${brandName}`;
+const seoDescription =
+  'Calcula tu cuota mensual para financiar un carro en Estados Unidos considerando down payment, valor de trade-in, sales tax estatal, plazo y APR.';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Auto de $32,000 USD con $4,000 down payment y $2,000 trade-in a 60 meses (6.2% APR)',
+    scenario: 'Incluyendo 6.5% de Sales Tax aplicado sobre la diferencia tras el trade-in.',
+    steps: [
+      'Sales tax sobre ($32,000 - $2,000): $1,950 USD.',
+      'Monto total financiado tras restar enganche y trade-in: $27,950 USD.',
+      'A 60 meses y 6.2% APR, la mensualidad queda en ~$543 USD/mes con ~$4,625 USD en intereses.',
+    ],
+    resultSummary: 'Aumentar tu down payment y evitar plazos de 72–84 meses reduce miles de dólares en intereses.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Qué regla se recomienda en EE. UU. al financiar un carro?',
+    answer:
+      'La regla práctica 20/4/10 sugiere dar al menos 20% de down payment, no financiar a más de 4 años (48 meses) y mantener el pago mensual total del auto debajo del 10% de tus ingresos brutos mensuales.',
+  },
+  {
+    question: '¿Cómo influye mi crédito (FICO) en el APR de un Auto Loan?',
+    answer:
+      'Un puntaje Prime/Super-Prime (720+) suele acceder a tasas APR varios puntos porcentuales más bajas que un perfil Subprime, lo que cambia drásticamente el pago total.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="auto-loan-us"
+  affiliateCategory="mortgage"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Calcula tu pago mensual real al comprar carro en Estados Unidos sumando Sales Tax y descontando tu down payment y el valor de tu auto usado (trade-in)."
+  canonicalPath="/calculadora-prestamo-auto"
+  formulaTitle="Fórmula de Auto Loan tras Trade-in y Sales Tax"
+  formulaExplanation="Calculamos el Sales Tax estatal neto, determinamos el principal financiado descontando down payment y trade-in, y aplicamos amortización francesa mensual al APR indicado."
+  formulaExpression="Financiado = Precio + Tax - Down Payment - Trade-In"
+  examples={examples}
+  faqs={faqs}
+>
+  <AutoLoanCalculator client:load />
+</CalculatorLayout>

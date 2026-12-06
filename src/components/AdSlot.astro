@@ -1,0 +1,32 @@
+---
+import { adsenseClientId } from '../config/site.config';
+
+export interface Props {
+  slotId?: string;
+  variant?: 'banner' | 'rectangle';
+  className?: string;
+}
+
+const { slotId = '', className = '' } = Astro.props;
+const isActive = Boolean(adsenseClientId && adsenseClientId.trim().startsWith('ca-pub-'));
+---
+
+{
+  isActive && (
+    <aside
+      aria-label="Espacio publicitario"
+      data-ad-slot={slotId}
+      class={`no-print my-6 min-h-[100px] w-full overflow-hidden ${className}`}
+    >
+      <ins
+        class="adsbygoogle"
+        style="display:block"
+        data-ad-client={adsenseClientId}
+        data-ad-slot={slotId}
+        data-ad-format="auto"
+        data-full-width-responsive="true"
+      />
+      <script is:inline>(window.adsbygoogle = window.adsbygoogle || []).push({});</script>
+    </aside>
+  )
+}

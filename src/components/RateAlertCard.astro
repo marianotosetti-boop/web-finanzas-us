@@ -1,0 +1,127 @@
+---
+import { siteConfig } from '../config/site.config';
+
+export interface Props {
+  defaultInterest?: 'Ahorro e Inversión' | 'Hipotecas y Créditos' | 'Tarjetas';
+}
+
+const { defaultInterest = 'Ahorro e Inversión' } = Astro.props;
+const webhookUrl = (siteConfig as { rateAlertWebhookUrl?: string }).rateAlertWebhookUrl ?? '';
+---
+
+<section
+  aria-label="Alertas de tasas y ofertas"
+  data-rate-alert-card
+  data-webhook-url={webhookUrl}
+  class="no-print mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6"
+>
+  <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <div class="max-w-md">
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
+        <span class="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true"></span>
+        Alertas gratuitas · Estados Unidos
+      </span>
+      <h2 class="font-display mt-2 text-base font-bold text-[#0B1528] sm:text-lg">
+        Recibe alertas cuando cambien las tasas y mejores ofertas
+      </h2>
+      <p class="mt-1 text-xs leading-relaxed text-slate-500">
+        Te avisamos únicamente cuando la Fed mueva tasas de HYSA, hipotecas o mejores tarjetas en EE. UU.
+      </p>
+    </div>
+
+    <form data-rate-alert-form class="flex flex-1 flex-col gap-2.5 sm:flex-row sm:items-center lg:max-w-xl" novalidate>
+      <label class="sr-only" for="rate-alert-email-us">Correo electrónico</label>
+      <input
+        id="rate-alert-email-us"
+        type="email"
+        name="email"
+        required
+        placeholder="tu@correo.com"
+        class="w-full flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0B1528] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+      />
+
+      <label class="sr-only" for="rate-alert-interest-us">Categoría de interés</label>
+      <select
+        id="rate-alert-interest-us"
+        name="interest"
+        class="rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2.5 text-sm font-medium text-[#0B1528] focus:border-indigo-500 focus:bg-white focus:outline-none"
+      >
+        <option value="Ahorro e Inversión" selected={defaultInterest === 'Ahorro e Inversión'}>
+          Ahorro e Inversión
+        </option>
+        <option value="Hipotecas y Créditos" selected={defaultInterest === 'Hipotecas y Créditos'}>
+          Hipotecas y Créditos
+        </option>
+        <option value="Tarjetas" selected={defaultInterest === 'Tarjetas'}>
+          Tarjetas
+        </option>
+      </select>
+
+      <button
+        type="submit"
+        class="shrink-0 cursor-pointer rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+      >
+        Suscribirme
+      </button>
+    </form>
+  </div>
+
+  <p data-rate-alert-feedback class="mt-3 hidden text-xs font-semibold"></p>
+</section>
+
+<script is:inline>
+  (function () {
+    const cards = document.querySelectorAll('[data-rate-alert-card]');
+    if (!cards.length) return;
+
+    cards.forEach((card) => {
+      if (card.getAttribute('data-bound') === 'true') return;
+      card.setAttribute('data-bound', 'true');
+
+      const form = card.querySelector('[data-rate-alert-form]');
+      const feedback = card.querySelector('[data-rate-alert-feedback]');
+      const webhookUrl = (card.getAttribute('data-webhook-url') || '').trim();
+      if (!form || !feedback) return;
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailInput = form.querySelector('input[name="email"]');
+        const interestSelect = form.querySelector('select[name="interest"]');
+        const email = (emailInput?.value || '').trim();
+        const interest = interestSelect?.value || 'Ahorro e Inversión';
+
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (!emailValid) {
+          feedback.textContent = 'Por favor ingresa un correo electrónico válido.';
+          feedback.className = 'mt-3 text-xs font-semibold text-rose-600';
+          return;
+        }
+
+        try {
+          window.localStorage.setItem(
+            'focofinanciero_rate_alert',
+            JSON.stringify({ email, interest, country: 'US', savedAt: new Date().toISOString() })
+          );
+        } catch {}
+
+        feedback.textContent = '¡Listo! Te avisaremos ante cambios relevantes en tasas';
+        feedback.className = 'mt-3 text-xs font-semibold text-indigo-700';
+        if (emailInput) emailInput.value = '';
+
+        if (webhookUrl && webhookUrl.startsWith('http')) {
+          fetch(webhookUrl, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              email,
+              interes: interest,
+              pais: 'US',
+              origen: window.location.pathname,
+            }),
+          }).catch(() => {});
+        }
+      });
+    });
+  })();
+</script>
