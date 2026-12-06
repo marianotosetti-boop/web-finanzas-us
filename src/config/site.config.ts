@@ -10,7 +10,7 @@ export const legalEntity = 'FocoFinanciero Digital LLC' as const;
 export const adsEnabled = true;
 
 /** ID de publicador de Google AdSense (ej. 'ca-pub-XXXXXXXXXXXXXXXX'). Vacío = sin anuncios. */
-export const adsenseClientId: string = '';
+export const adsenseClientId: string = 'ca-pub-4888411291585261';
 
 /** URL de Web App de Google Apps Script para capturar leads de alertas de tasas */
 export const rateAlertWebhookUrl: string = 'https://script.google.com/macros/s/AKfycbzVPPsghxsoTQ1kbz2pmGL2tpfuPvTUgbCwnXcE3yJ-qRqTXrOYSWpjkWzaC9m-tqlaxQ/exec';
