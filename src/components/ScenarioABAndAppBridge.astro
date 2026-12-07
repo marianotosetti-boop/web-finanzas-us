@@ -1,5 +1,11 @@
 ---
 import { countryCode, currency, locale } from '../config/site.config';
+
+interface Props {
+  showAppBridge?: boolean;
+}
+
+const { showAppBridge = true } = Astro.props;
 ---
 <div
   id="scenario-ab-bar"
@@ -26,16 +32,18 @@ import { countryCode, currency, locale } from '../config/site.config';
       </button>
     </div>
 
-    <a
-      id="save-panel-app-link"
-      href={`https://foco-panel-app.pages.dev/?pais=${countryCode}`}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-600/30 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100"
-    >
-      <span>Guardar en Mi Panel App</span>
-      <span aria-hidden="true">↗</span>
-    </a>
+    {showAppBridge && (
+      <a
+        id="save-panel-app-link"
+        href={`https://foco-panel-app.pages.dev/?pais=${countryCode}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
+      >
+        <span>Guardar en Mi Panel App</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    )}
   </div>
 
   <div
@@ -59,7 +67,7 @@ import { countryCode, currency, locale } from '../config/site.config';
   </div>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ showAppBridge }}>
   (function () {
     const root = document.getElementById('scenario-ab-bar');
     const pinBtn = document.getElementById('pin-scenario-a-btn');
@@ -69,17 +77,27 @@ import { countryCode, currency, locale } from '../config/site.config';
     const valBEl = document.getElementById('scenario-b-val');
     const diffBadge = document.getElementById('scenario-diff-badge');
     const appLink = document.getElementById('save-panel-app-link');
-    if (!root || !pinBtn || !clearBtn || !diffBox || !valAEl || !valBEl || !diffBadge || !appLink) return;
+    if (!root || !pinBtn || !clearBtn || !diffBox || !valAEl || !valBEl || !diffBadge) return;
 
-    const country = root.getAttribute('data-country') || 'US';
-    const loc = root.getAttribute('data-locale') || 'en-US';
-    const curr = root.getAttribute('data-currency') || 'USD';
+    const country = root.getAttribute('data-country') || 'MX';
+    const loc = root.getAttribute('data-locale') || 'es-MX';
+    const curr = root.getAttribute('data-currency') || 'MXN';
     let pinnedA = null;
+    let rafTimer = null;
 
     const parseMoney = (txt) => {
       if (!txt) return 0;
       const cleaned = txt.replace(/[^0-9.,-]/g, '');
       if (!cleaned) return 0;
+      if (loc === 'es-ES' || loc === 'es-CO' || loc === 'es-CL') {
+        if (cleaned.includes(',')) {
+          return Number(cleaned.replace(/\./g, '').replace(',', '.')) || 0;
+        }
+        const dotCount = (cleaned.match(/\./g) || []).length;
+        if (dotCount > 1 || /\.\d{3}$/.test(cleaned)) {
+          return Number(cleaned.replace(/\./g, '')) || 0;
+        }
+      }
       return Number(cleaned.replace(/,/g, '')) || 0;
     };
 
@@ -94,6 +112,8 @@ import { countryCode, currency, locale } from '../config/site.config';
     const findResultPanel = () => {
       const main = document.querySelector('main');
       if (!main) return null;
+      const explicit = main.querySelector('[data-result-panel="true"]');
+      if (explicit) return explicit;
       const candidates = main.querySelectorAll('div[class*="bg-[#0B1528]"]');
       for (const el of candidates) {
         if (el.id === 'mobile-result-bar') continue;
@@ -106,7 +126,9 @@ import { countryCode, currency, locale } from '../config/site.config';
     const getPrimaryMetric = () => {
       const panel = findResultPanel();
       if (!panel) return { text: '', num: 0 };
-      const valNode = panel.querySelector('p.text-3xl, p.text-2xl, p.tabular-nums');
+      const valNode =
+        panel.querySelector('[data-primary-value="true"]') ||
+        panel.querySelector('p.text-3xl, p.text-2xl, p.tabular-nums');
       const text = valNode ? (valNode.textContent || '').trim() : '';
       return { text, num: parseMoney(text) };
     };
@@ -115,35 +137,49 @@ import { countryCode, currency, locale } from '../config/site.config';
       const current = getPrimaryMetric();
       const targetAmt = Math.round(Math.abs(current.num));
       const baseUrl = `https://foco-panel-app.pages.dev/?pais=${encodeURIComponent(country)}${targetAmt > 0 ? `&meta=${targetAmt}&monto=${targetAmt}` : ''}`;
-      appLink.setAttribute('href', baseUrl);
 
-      const panel = findResultPanel();
-      if (panel) {
-        let insideBtn = panel.querySelector('[data-panel-app-btn="true"]');
-        if (!insideBtn) {
-          insideBtn = document.createElement('a');
-          insideBtn.setAttribute('data-panel-app-btn', 'true');
-          insideBtn.setAttribute('target', '_blank');
-          insideBtn.setAttribute('rel', 'noopener noreferrer');
-          insideBtn.className = 'no-print mt-4 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20';
-          insideBtn.textContent = 'Guardar en Mi Panel App ↗';
-          panel.appendChild(insideBtn);
+      if (showAppBridge && appLink) {
+        if (appLink.getAttribute('href') !== baseUrl) {
+          appLink.setAttribute('href', baseUrl);
         }
-        insideBtn.setAttribute('href', baseUrl);
+        const panel = findResultPanel();
+        if (panel) {
+          let insideBtn = panel.querySelector('[data-panel-app-btn="true"]');
+          if (!insideBtn) {
+            insideBtn = document.createElement('a');
+            insideBtn.setAttribute('data-panel-app-btn', 'true');
+            insideBtn.setAttribute('target', '_blank');
+            insideBtn.setAttribute('rel', 'noopener noreferrer');
+            insideBtn.className = 'no-print mt-4 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20';
+            insideBtn.textContent = 'Guardar en Mi Panel App ↗';
+            panel.appendChild(insideBtn);
+          }
+          if (insideBtn.getAttribute('href') !== baseUrl) {
+            insideBtn.setAttribute('href', baseUrl);
+          }
+        }
       }
 
       if (pinnedA !== null) {
-        valBEl.textContent = current.text || fmtMoney(current.num);
+        const nextBText = current.text || fmtMoney(current.num);
+        if (valBEl.textContent !== nextBText) valBEl.textContent = nextBText;
         const diff = current.num - pinnedA.num;
         const sign = diff > 0 ? '+' : '';
-        diffBadge.textContent = `Diferencia: ${sign}${fmtMoney(diff)}`;
-        diffBadge.className =
+        const nextBadgeText = `Diferencia: ${sign}${fmtMoney(diff)}`;
+        if (diffBadge.textContent !== nextBadgeText) diffBadge.textContent = nextBadgeText;
+        const nextCls =
           diff > 0
             ? 'rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-emerald-800'
             : diff < 0
               ? 'rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-rose-800'
               : 'rounded-full bg-slate-200 px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#0B1528]';
+        if (diffBadge.className !== nextCls) diffBadge.className = nextCls;
       }
+    };
+
+    const scheduleUpdate = () => {
+      if (rafTimer) clearTimeout(rafTimer);
+      rafTimer = setTimeout(updateLinksAndDiff, 60);
     };
 
     pinBtn.addEventListener('click', () => {
@@ -165,9 +201,13 @@ import { countryCode, currency, locale } from '../config/site.config';
 
     const main = document.querySelector('main');
     if (main) {
-      const observer = new MutationObserver(updateLinksAndDiff);
-      observer.observe(main, { childList: true, subtree: true, characterData: true });
+      main.addEventListener('input', scheduleUpdate, true);
+      main.addEventListener('change', scheduleUpdate, true);
+      main.addEventListener('click', (ev) => {
+        if (ev.target && ev.target.closest && ev.target.closest('#scenario-ab-bar')) return;
+        scheduleUpdate();
+      }, true);
     }
-    setTimeout(updateLinksAndDiff, 350);
+    setTimeout(updateLinksAndDiff, 250);
   })();
 </script>

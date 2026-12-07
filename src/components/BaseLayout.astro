@@ -113,7 +113,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
               <a
                 href={item.href}
                 aria-current={isNavActive(item.href) ? 'page' : undefined}
-                class={`rounded-lg px-2.5 py-1.5 transition ${
+                class={`whitespace-nowrap rounded-lg px-2 py-1.5 text-xs transition ${
                   isNavActive(item.href)
                     ? 'bg-indigo-50 font-semibold text-indigo-700'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B1528]'
@@ -126,7 +126,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <a
             href="/recomendador"
             aria-current={isNavActive('/recomendador') ? 'page' : undefined}
-            class={`ml-1 rounded-lg px-2.5 py-1.5 font-semibold ring-1 transition ${
+            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 transition ${
               isNavActive('/recomendador')
                 ? 'bg-[#0B1528] text-white ring-[#0B1528]'
                 : 'bg-slate-900/5 text-[#0B1528] ring-slate-300 hover:bg-slate-100'
@@ -137,7 +137,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <a
             href="/guias"
             aria-current={isNavActive('/guias') ? 'page' : undefined}
-            class={`ml-1 rounded-lg px-2.5 py-1.5 font-semibold ring-1 transition ${
+            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 transition ${
               isNavActive('/guias')
                 ? 'bg-indigo-600 text-white ring-indigo-600'
                 : 'bg-indigo-50 text-indigo-700 ring-indigo-200 hover:bg-indigo-100'
@@ -149,9 +149,9 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
             href="https://foco-panel-app.pages.dev/?pais=US"
             target="_blank"
             rel="noopener noreferrer"
-            class="ml-1 rounded-lg bg-[#0B1528] px-2.5 py-1.5 font-semibold text-amber-300 transition hover:bg-slate-800"
+            class="ml-1 whitespace-nowrap rounded-lg bg-[#0B1528] px-2.5 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-slate-800"
           >
-            App Gratis
+            App Gratis ↗
           </a>
         </nav>
 
