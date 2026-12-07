@@ -3,6 +3,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
@@ -75,5 +76,6 @@ const breadcrumbSchema = {
     <GuideCalculatorCta href="/calculadora-deuda-tarjetas-apr" ctaLabel="Simular Pago de Tarjetas APR" description="Calcula el impacto real del APR en tus tarjetas y planifica liquidar cualquier saldo sin intereses." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
+      <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

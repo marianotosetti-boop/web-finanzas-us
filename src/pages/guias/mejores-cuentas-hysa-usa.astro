@@ -3,6 +3,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
@@ -91,5 +92,6 @@ const breadcrumbSchema = {
     <GuideCalculatorCta href="/calculadora-hysa-cds?monto=15000&plazo=24&tasa=4.5" ctaLabel="Calcular mi HYSA vs. Banco" description="Descubre cuántos dólares extra ganas moviendo tu fondo de emergencia a una cuenta HYSA." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
+      <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

@@ -12,6 +12,7 @@ import CalculatorReportBar from './CalculatorReportBar.astro';
 import MethodologySources from './MethodologySources.astro';
 import MobileResultBar from './MobileResultBar.astro';
 import RelatedCalculators from './RelatedCalculators.astro';
+import ScenarioABAndAppBridge from './ScenarioABAndAppBridge.astro';
 
 export interface WorkedExample {
   title: string;
@@ -130,6 +131,7 @@ const faqSchema = {
     </header>
 
     <section aria-label="Simulador interactivo">
+      <ScenarioABAndAppBridge />
       <slot />
     </section>
 

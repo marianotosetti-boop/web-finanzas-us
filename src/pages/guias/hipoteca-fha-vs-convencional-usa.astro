@@ -3,6 +3,7 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
@@ -75,5 +76,6 @@ const breadcrumbSchema = {
     <GuideCalculatorCta href="/simulador-hipoteca-usa?monto=380000&plazo=30&tasa=6.5" ctaLabel="Simular mi Hipoteca USA" description="Calcula Principal, Interés, Property Tax, Seguro, HOA y PMI en segundos." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
+      <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

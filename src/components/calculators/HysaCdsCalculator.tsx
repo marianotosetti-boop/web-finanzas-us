@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import BreakdownBar, { ComparisonBars } from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 
 const NATIONAL_AVG_APY = 0.45; // Promedio nacional referencial FDIC
@@ -217,6 +218,32 @@ export default function HysaCdsCalculator() {
             </div>
           </div>
         </div>
+
+        <EvolutionChart
+          title="Evolución de ahorros en HYSA (1 a 5 años)"
+          principalLabel="Depósitos acumulados"
+          interestLabel="Intereses HYSA"
+          principalColor="#64748B"
+          interestColor="#D97706"
+          formatValue={formatCurrency}
+          data={[1, 2, 3, 4, 5].map((yr) => {
+            const mr = Math.pow(1 + Math.max(0, hysaApy) / 100, 1 / 12) - 1;
+            let bal = result.P;
+            let contrib = result.P;
+            for (let m = 0; m < yr * 12; m++) {
+              if (m > 0) {
+                bal += result.C;
+                contrib += result.C;
+              }
+              bal *= 1 + mr;
+            }
+            return {
+              label: `Año ${yr}`,
+              principal: contrib,
+              interest: Math.max(0, bal - contrib),
+            };
+          })}
+        />
       </div>
     </div>
   );

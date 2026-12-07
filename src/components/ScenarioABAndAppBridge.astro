@@ -1,0 +1,173 @@
+---
+import { countryCode, currency, locale } from '../config/site.config';
+---
+<div
+  id="scenario-ab-bar"
+  data-country={countryCode}
+  data-locale={locale}
+  data-currency={currency}
+  class="no-print mb-5 rounded-2xl border border-slate-200 bg-white p-3.5 shadow-xs sm:px-5"
+>
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <button
+        id="pin-scenario-a-btn"
+        type="button"
+        class="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#0B1528] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-slate-800"
+      >
+        <span>Fijar Escenario A para comparar</span>
+      </button>
+      <button
+        id="clear-scenario-a-btn"
+        type="button"
+        class="hidden cursor-pointer rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+      >
+        Limpiar A
+      </button>
+    </div>
+
+    <a
+      id="save-panel-app-link"
+      href={`https://foco-panel-app.pages.dev/?pais=${countryCode}`}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-flex items-center gap-1.5 rounded-xl border border-indigo-600/30 bg-indigo-50 px-3.5 py-2 text-xs font-bold text-indigo-800 transition hover:bg-indigo-100"
+    >
+      <span>Guardar en Mi Panel App</span>
+      <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+
+  <div
+    id="scenario-ab-diff"
+    class="mt-3 hidden flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs"
+  >
+    <div class="flex flex-wrap items-center gap-4">
+      <span class="text-slate-600">
+        Escenario A: <strong id="scenario-a-val" class="text-[#0B1528] tabular-nums">—</strong>
+      </span>
+      <span class="text-slate-600">
+        Escenario B (actual): <strong id="scenario-b-val" class="text-[#0B1528] tabular-nums">—</strong>
+      </span>
+    </div>
+    <span
+      id="scenario-diff-badge"
+      class="rounded-full bg-slate-200 px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#0B1528]"
+    >
+      Diferencia: 0
+    </span>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const root = document.getElementById('scenario-ab-bar');
+    const pinBtn = document.getElementById('pin-scenario-a-btn');
+    const clearBtn = document.getElementById('clear-scenario-a-btn');
+    const diffBox = document.getElementById('scenario-ab-diff');
+    const valAEl = document.getElementById('scenario-a-val');
+    const valBEl = document.getElementById('scenario-b-val');
+    const diffBadge = document.getElementById('scenario-diff-badge');
+    const appLink = document.getElementById('save-panel-app-link');
+    if (!root || !pinBtn || !clearBtn || !diffBox || !valAEl || !valBEl || !diffBadge || !appLink) return;
+
+    const country = root.getAttribute('data-country') || 'US';
+    const loc = root.getAttribute('data-locale') || 'en-US';
+    const curr = root.getAttribute('data-currency') || 'USD';
+    let pinnedA = null;
+
+    const parseMoney = (txt) => {
+      if (!txt) return 0;
+      const cleaned = txt.replace(/[^0-9.,-]/g, '');
+      if (!cleaned) return 0;
+      return Number(cleaned.replace(/,/g, '')) || 0;
+    };
+
+    const fmtMoney = (n) => {
+      try {
+        return new Intl.NumberFormat(loc, { style: 'currency', currency: curr, maximumFractionDigits: 0 }).format(n);
+      } catch {
+        return String(Math.round(n));
+      }
+    };
+
+    const findResultPanel = () => {
+      const main = document.querySelector('main');
+      if (!main) return null;
+      const candidates = main.querySelectorAll('div[class*="bg-[#0B1528]"]');
+      for (const el of candidates) {
+        if (el.id === 'mobile-result-bar') continue;
+        if (el.closest('[aria-label="Ponlo en práctica con números reales"]')) continue;
+        return el;
+      }
+      return null;
+    };
+
+    const getPrimaryMetric = () => {
+      const panel = findResultPanel();
+      if (!panel) return { text: '', num: 0 };
+      const valNode = panel.querySelector('p.text-3xl, p.text-2xl, p.tabular-nums');
+      const text = valNode ? (valNode.textContent || '').trim() : '';
+      return { text, num: parseMoney(text) };
+    };
+
+    const updateLinksAndDiff = () => {
+      const current = getPrimaryMetric();
+      const targetAmt = Math.round(Math.abs(current.num));
+      const baseUrl = `https://foco-panel-app.pages.dev/?pais=${encodeURIComponent(country)}${targetAmt > 0 ? `&meta=${targetAmt}&monto=${targetAmt}` : ''}`;
+      appLink.setAttribute('href', baseUrl);
+
+      const panel = findResultPanel();
+      if (panel) {
+        let insideBtn = panel.querySelector('[data-panel-app-btn="true"]');
+        if (!insideBtn) {
+          insideBtn = document.createElement('a');
+          insideBtn.setAttribute('data-panel-app-btn', 'true');
+          insideBtn.setAttribute('target', '_blank');
+          insideBtn.setAttribute('rel', 'noopener noreferrer');
+          insideBtn.className = 'no-print mt-4 inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-white/10 px-3.5 py-2 text-xs font-bold text-white transition hover:bg-white/20';
+          insideBtn.textContent = 'Guardar en Mi Panel App ↗';
+          panel.appendChild(insideBtn);
+        }
+        insideBtn.setAttribute('href', baseUrl);
+      }
+
+      if (pinnedA !== null) {
+        valBEl.textContent = current.text || fmtMoney(current.num);
+        const diff = current.num - pinnedA.num;
+        const sign = diff > 0 ? '+' : '';
+        diffBadge.textContent = `Diferencia: ${sign}${fmtMoney(diff)}`;
+        diffBadge.className =
+          diff > 0
+            ? 'rounded-full bg-emerald-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-emerald-800'
+            : diff < 0
+              ? 'rounded-full bg-rose-100 px-2.5 py-1 text-xs font-extrabold tabular-nums text-rose-800'
+              : 'rounded-full bg-slate-200 px-2.5 py-1 text-xs font-extrabold tabular-nums text-[#0B1528]';
+      }
+    };
+
+    pinBtn.addEventListener('click', () => {
+      const current = getPrimaryMetric();
+      pinnedA = current;
+      valAEl.textContent = current.text || fmtMoney(current.num);
+      diffBox.classList.remove('hidden');
+      diffBox.classList.add('flex');
+      clearBtn.classList.remove('hidden');
+      updateLinksAndDiff();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      pinnedA = null;
+      diffBox.classList.add('hidden');
+      diffBox.classList.remove('flex');
+      clearBtn.classList.add('hidden');
+    });
+
+    const main = document.querySelector('main');
+    if (main) {
+      const observer = new MutationObserver(updateLinksAndDiff);
+      observer.observe(main, { childList: true, subtree: true, characterData: true });
+    }
+    setTimeout(updateLinksAndDiff, 350);
+  })();
+</script>

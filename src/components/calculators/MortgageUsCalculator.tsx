@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import BreakdownBar from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 
 export default function MortgageUsCalculator() {
@@ -246,6 +247,38 @@ export default function MortgageUsCalculator() {
             </div>
           </div>
         </div>
+
+        <EvolutionChart
+          title="Amortización acumulada por hitos (Capital vs. Interés)"
+          principalLabel="Capital amortizado"
+          interestLabel="Intereses pagados"
+          principalColor="#4F46E5"
+          interestColor="#D97706"
+          formatValue={formatCurrency}
+          data={[1, 5, 10, 15, 20, 25, 30]
+            .filter((y) => y <= result.years)
+            .map((yr) => {
+              const r = Math.max(0, interestRate) / 100 / 12;
+              const n = result.years * 12;
+              const m = yr * 12;
+              const pi =
+                r > 0
+                  ? (result.loanAmount * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1)
+                  : result.loanAmount / n;
+              let bal = result.loanAmount;
+              let intPaid = 0;
+              for (let i = 0; i < m; i++) {
+                const intM = bal * r;
+                intPaid += intM;
+                bal = Math.max(0, bal - (pi - intM));
+              }
+              return {
+                label: `Año ${yr}`,
+                principal: Math.max(0, result.loanAmount - bal),
+                interest: intPaid,
+              };
+            })}
+        />
       </div>
     </div>
   );

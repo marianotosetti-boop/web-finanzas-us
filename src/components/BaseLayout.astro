@@ -145,6 +145,14 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           >
             Guías
           </a>
+          <a
+            href="https://foco-panel-app.pages.dev/?pais=US"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ml-1 rounded-lg bg-[#0B1528] px-2.5 py-1.5 font-semibold text-amber-300 transition hover:bg-slate-800"
+          >
+            App Gratis
+          </a>
         </nav>
 
         <details class="relative lg:hidden">
@@ -189,7 +197,15 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
                 aria-current={isNavActive('/guias') ? 'page' : undefined}
                 class="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
               >
-                Guías Financieras US
+                Guías Financieras
+              </a>
+              <a
+                href="https://foco-panel-app.pages.dev/?pais=US"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              >
+                App Gratis (Mi Panel) ↗
               </a>
               <a
                 href="/sobre-nosotros"
@@ -261,7 +277,20 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
 
         <AdSlot slotId="footer-ad" />
 
-        <div class="mt-10 space-y-2 border-t border-slate-800/80 pt-6 text-[11px] leading-relaxed text-slate-400">
+        <div class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
+          <p class="text-[11px] font-semibold tracking-wider text-amber-400 uppercase">Ecosistema FocoFinanciero</p>
+          <div class="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-300">
+            <a href="https://focofinancieromx.com" class="hover:text-amber-300">México</a>
+            <a href="https://focofinancieroes.com" class="hover:text-amber-300">España</a>
+            <a href="https://focofinancierous.com" class="hover:text-amber-300">Estados Unidos</a>
+            <a href="https://focofinancieroco.com" class="hover:text-amber-300">Colombia</a>
+            <a href="https://focofinancierocl.com" class="hover:text-amber-300">Chile</a>
+            <a href="https://focoenergiaes.com" class="hover:text-amber-300">FocoEnergía ES</a>
+            <a href="https://foco-panel-app.pages.dev/?pais=US" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-300 hover:underline">Mi Panel App ↗</a>
+          </div>
+        </div>
+
+        <div class="mt-8 space-y-2 border-t border-slate-800/80 pt-6 text-[11px] leading-relaxed text-slate-400">
           <p>{regulatoryDisclaimer}</p>
           <p>{affiliateDisclosure}</p>
           <p class="pt-2 text-slate-500">

@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import BreakdownBar from '../charts/BreakdownBar';
+import EvolutionChart from './EvolutionChart';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
 
 export default function Sp500CompoundCalculator() {
@@ -144,6 +145,30 @@ export default function Sp500CompoundCalculator() {
             ]}
           />
         </div>
+
+        <EvolutionChart
+          title="Crecimiento anual compuesto (Aportes vs. Ganancia)"
+          principalLabel="Total aportado"
+          interestLabel="Ganancia compuesta"
+          principalColor="#64748B"
+          interestColor="#4F46E5"
+          formatValue={formatCurrency}
+          data={Array.from({ length: Math.min(8, result.y) }, (_, idx) => {
+            const stepYear = Math.max(1, Math.round(((idx + 1) / Math.min(8, result.y)) * result.y));
+            const r = Math.max(0, annualReturnPct) / 100 / 12;
+            let bal = result.P;
+            let contrib = result.P;
+            for (let m = 0; m < stepYear * 12; m++) {
+              bal = bal * (1 + r) + result.C;
+              contrib += result.C;
+            }
+            return {
+              label: `Año ${stepYear}`,
+              principal: contrib,
+              interest: Math.max(0, bal - contrib),
+            };
+          })}
+        />
       </div>
     </div>
   );
