@@ -35,7 +35,7 @@ const { showAppBridge = true } = Astro.props;
     {showAppBridge && (
       <a
         id="save-panel-app-link"
-        href={`https://foco-panel-app.pages.dev/?pais=${countryCode}`}
+        href={`https://app.focofinancierous.com/?pais=${countryCode}`}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-50 px-3.5 py-2 text-xs font-bold text-emerald-800 transition hover:bg-emerald-100"
@@ -136,7 +136,7 @@ const { showAppBridge = true } = Astro.props;
     const updateLinksAndDiff = () => {
       const current = getPrimaryMetric();
       const targetAmt = Math.round(Math.abs(current.num));
-      const baseUrl = `https://foco-panel-app.pages.dev/?pais=${encodeURIComponent(country)}${targetAmt > 0 ? `&meta=${targetAmt}&monto=${targetAmt}` : ''}`;
+      const baseUrl = `https://app.focofinancierous.com/?pais=${encodeURIComponent(country)}${targetAmt > 0 ? `&meta=${targetAmt}&monto=${targetAmt}` : ''}`;
 
       if (showAppBridge && appLink) {
         if (appLink.getAttribute('href') !== baseUrl) {
