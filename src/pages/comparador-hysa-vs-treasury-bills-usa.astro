@@ -1,0 +1,107 @@
+---
+import AdSlot from '../components/AdSlot.astro';
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import ContextualAffiliateBlock from '../components/ContextualAffiliateBlock.astro';
+import HysaVsTbillsComparator from '../components/calculators/HysaVsTbillsComparator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'Comparador After-Tax: Cuentas HYSA / CDs vs. US Treasury Bills (2026)';
+const seoTitle = `HYSA vs. US Treasury Bills (After-Tax Yield & TEY 2026) | ${brandName}`;
+const seoDescription =
+  'Calcula qué deja más dólares netos después de impuestos en tu estado: High-Yield Savings Accounts (HYSA) / CDs o US Treasury Bills exentos de State & Local Income Tax.';
+const canonicalPath = '/comparador-hysa-vs-treasury-bills-usa';
+
+const examples: WorkedExample[] = [
+  {
+    title: '$50,000 USD a 12 meses en California (Single, ingreso de $105,000): HYSA 4.35% vs. T-Bill 4.45%',
+    scenario: 'Tramo federal marginal del 22% (IRS 2026) y tramo marginal estatal de California del 9.3%.',
+    steps: [
+      'En HYSA (4.35% APY) ganas $2,175 brutos, pero pagas ~$478.50 al IRS y ~$202.28 a California -> te quedan ~$1,494.22 netos.',
+      'En US T-Bills (4.45% yield) ganas $2,225 brutos, pagas ~$489.50 al IRS y $0.00 a California -> te quedan ~$1,735.50 netos.',
+      'Tax-Equivalent Yield (TEY): un banco en California tendría que ofrecer ~5.05% APY para empatar a ese T-Bill.',
+    ],
+    resultSummary: 'El T-Bill te entrega +$241.28 USD adicionales libres de impuestos estatales con garantía soberana del Tesoro de EE. UU.',
+  },
+  {
+    title: '$50,000 USD a 6 meses en Texas o Florida (0% State Income Tax): HYSA 4.50% vs. T-Bill 4.35%',
+    scenario: 'Estados sin impuesto estatal sobre intereses bancarios (TX, FL, WA, NV, TN, NH).',
+    steps: [
+      'Al no existir impuesto estatal sobre los intereses del formulario 1099-INT, el Tax-Equivalent Yield del T-Bill es exactamente igual a su yield nominal (4.35%).',
+      'Ambos instrumentos tributan únicamente en tu tramo federal del IRS.',
+      'La cuenta HYSA al 4.50% APY genera más dólares netos y mantiene liquidez inmediata por transferencia ACH sin esperar vencimiento.',
+    ],
+    resultSummary: 'En estados con 0% State Tax, simplemente gana la tasa bruta más alta según tu necesidad de liquidez.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Por qué los US Treasury Bills están exentos de impuestos estatales y locales?',
+    answer:
+      'Bajo la ley federal estadounidense (31 U.S.C. § 3124), los intereses generados por obligaciones directas del Departamento del Tesoro de EE. UU. (T-Bills, T-Notes, T-Bonds) tributan a nivel federal ante el IRS, pero están 100% exentos de impuestos estatales y municipales (como California FTB o New York State + NYC).',
+  },
+  {
+    question: '¿Qué significa el Tax-Equivalent Yield (TEY) al comparar un T-Bill contra una HYSA o CD?',
+    answer:
+      'El Tax-Equivalent Yield indica qué tasa APY bruta tendría que pagarte un banco en una cuenta HYSA o Certificado de Depósito (sujeta a impuesto federal + estatal) para que, después de pagar todos los impuestos, te quede en el bolsillo exactamente la misma ganancia neta que con el T-Bill.',
+  },
+  {
+    question: '¿Cómo se compran US Treasury Bills sin comisiones en Estados Unidos?',
+    answer:
+      'Puedes adquirir T-Bills de 4, 8, 13, 17, 26 o 52 semanas con $0 de comisión en brókeres regulados (como Fidelity, Charles Schwab o Vanguard, desde $1,000 USD con liquidez en mercado secundario), mediante ETFs de T-Bills ultracortos (ej. SGOV, BIL, USFR) o directamente en TreasuryDirect.gov desde $100 USD.',
+  },
+  {
+    question: '¿Cuándo conviene más una cuenta HYSA que un T-Bill?',
+    answer:
+      'Una HYSA suele convenir para el tramo inmediato de tu fondo de emergencia (gastos de 1 a 2 meses) porque permite retiros ACH en cualquier día sin vender en mercado secundario, o cuando vives en un estado con 0% State Tax (como TX o FL) y el APY de la HYSA supera al yield vigente del T-Bill.',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="hysa-vs-tbills-2026-us"
+  affiliateCategory="hysa"
+  appSchemaType="SoftwareApplication"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Compara dólar por dólar cuánto rinden tus ahorros después de impuestos federales y estatales en una cuenta HYSA / CD frente a US Treasury Bills (3, 6 y 12 meses)."
+  canonicalPath={canonicalPath}
+  formulaTitle="Fórmula de Rendimiento Neto y Tax-Equivalent Yield (TEY)"
+  formulaExplanation="Los intereses de HYSA y CDs (1099-INT Box 1) tributan a tu tasa marginal federal más tu tasa estatal/local. Los intereses de US Treasury Bills (1099-INT Box 3) solo pagan impuesto federal. Calculamos el Tax-Equivalent Yield dividiendo el retorno neto federal del T-Bill entre (1 - Tasa Federal - Tasa Estatal/Local)."
+  formulaExpression="Tax-Equivalent Yield (TEY) = [ Yield_TBill × (1 - Tax_Fed) ] / (1 - Tax_Fed - Tax_State)"
+  examples={examples}
+  faqs={faqs}
+>
+  <HysaVsTbillsComparator client:load />
+
+  <ContextualAffiliateBlock
+    placement="hysa-tbills-comparator"
+    title="Compare High-Yield Accounts & Treasury Brokers"
+    subtitle="Compara bancos online asegurados por FDIC ($0 cuota mensual) frente a brókeres con compra de US T-Bills sin comisión."
+  />
+
+  <div class="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+          Optimización Integral IRS 2026
+        </span>
+        <h2 class="mt-1 text-base font-bold text-[#0B1528]">
+          ¿Quieres bajar tu tramo marginal federal antes de fin de año?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+          Simula en vivo cuánto reduces tu tasa efectiva del IRS y tu State Income Tax ajustando tus aportes pre-tax a <strong>401(k), Traditional IRA y HSA</strong>.
+        </p>
+      </div>
+      <a
+        href="/simulador-paycheck-impuestos-401k-usa"
+        class="shrink-0 rounded-xl bg-[#0B1528] px-4 py-2.5 text-center text-xs font-bold text-amber-300 transition hover:bg-indigo-700 hover:text-white"
+      >
+        Simular Paycheck + 401(k) →
+      </a>
+    </div>
+  </div>
+
+  <AdSlot slotId="hysa-tbills-2026-mid" />
+</CalculatorLayout>

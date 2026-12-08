@@ -36,12 +36,12 @@ const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [
+  { href: '/simulador-paycheck-impuestos-401k-usa', label: 'Paycheck 2026' },
+  { href: '/comparador-hysa-vs-treasury-bills-usa', label: 'HYSA vs T-Bills' },
   { href: '/calculadora-hysa-cds', label: 'HYSA y CDs' },
   { href: '/simulador-hipoteca-usa', label: 'Hipoteca' },
   { href: '/calculadora-deuda-tarjetas-apr', label: 'Tarjetas APR' },
   { href: '/simulador-retiro-roth-ira-401k', label: 'Roth IRA / 401k' },
-  { href: '/calculadora-prestamo-auto', label: 'Auto Loan' },
-  { href: '/calculadora-sueldo-neto-usa', label: 'Paycheck' },
   { href: '/calculadora-interes-compuesto-sp500', label: 'S&P 500' },
 ];
 
@@ -240,6 +240,8 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <div>
             <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Calculadoras US</h3>
             <ul class="mt-3 space-y-2 text-xs">
+              <li><a href="/simulador-paycheck-impuestos-401k-usa" class="text-amber-300 font-semibold transition hover:text-white">Paycheck, Tax & 401(k)/HSA 2026</a></li>
+              <li><a href="/comparador-hysa-vs-treasury-bills-usa" class="text-amber-300 font-semibold transition hover:text-white">HYSA vs. US Treasury Bills (After-Tax)</a></li>
               <li><a href="/calculadora-hysa-cds" class="text-slate-400 transition hover:text-amber-300">Cuentas HYSA y CDs</a></li>
               <li><a href="/simulador-hipoteca-usa" class="text-slate-400 transition hover:text-amber-300">Hipoteca USA (P&I, Tax y PMI)</a></li>
               <li><a href="/calculadora-deuda-tarjetas-apr" class="text-slate-400 transition hover:text-amber-300">Pago de Tarjetas APR</a></li>

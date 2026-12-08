@@ -1,1 +1,102 @@
-[]
+[
+  {
+    "id": "hysa-online-fdic-partner",
+    "name": "High-Yield Savings Accounts (Member FDIC)",
+    "category": "hysa",
+    "placements": ["hysa-tbills-comparator", "general-hysa"],
+    "headline": "4.25% – 4.65% APY ref.",
+    "numericRate": 4.5,
+    "badge": "$0 Monthly Fee · FDIC $250k",
+    "bullets": [
+      "Liquidez diaria por transferencia ACH sin penalización.",
+      "Cobertura federal FDIC hasta $250,000 USD por depositante.",
+      "Sin saldo mínimo obligatorio ni cargos de mantenimiento."
+    ],
+    "ctaLabel": "Compare High-Yield Accounts",
+    "baseUrl": "https://www.fdic.gov/resources/deposit-insurance/",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 1
+  },
+  {
+    "id": "treasury-bills-zero-commission-brokers",
+    "name": "US Treasury Bills & Money Market Brokers ($0 Fee)",
+    "category": "treasury-brokers",
+    "placements": ["hysa-tbills-comparator"],
+    "headline": "4.35% – 4.55% T-Bill Yield ref.",
+    "numericRate": 4.45,
+    "badge": "0% State & Local Tax · $0 Commission",
+    "bullets": [
+      "Exentos 100% de State & Local Income Tax (CA, NY, NJ, IL, MA).",
+      "Compra T-Bills de 3, 6 y 12 meses o ETFs (SGOV / USFR) con $0 comisión.",
+      "Auto-roll opcional al vencimiento y liquidez en mercado secundario."
+    ],
+    "ctaLabel": "Compare Treasury Brokers",
+    "baseUrl": "https://www.treasurydirect.gov/marketable-securities/treasury-bills/",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 2
+  },
+  {
+    "id": "no-penalty-cd-12m-us",
+    "name": "No-Penalty & Fixed 12-Month CDs (FDIC)",
+    "category": "hysa",
+    "placements": ["hysa-tbills-comparator", "general-hysa"],
+    "headline": "4.15% – 4.50% APY Fijo",
+    "numericRate": 4.35,
+    "badge": "Tasa Fija Garantizada",
+    "bullets": [
+      "Bloquea tu APY actual ante eventuales recortes de tasas de la Fed.",
+      "Opciones No-Penalty CD con retiro anticipado sin multa.",
+      "Asegurados por FDIC/NCUA hasta $250,000 USD."
+    ],
+    "ctaLabel": "Compare Top CD Rates",
+    "baseUrl": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/certificates-deposit-cds",
+    "isPlaceholderUrl": true,
+    "featured": false,
+    "active": true,
+    "priority": 3
+  },
+  {
+    "id": "ira-401k-rollover-low-cost-broker",
+    "name": "Traditional / Roth IRA & 401(k) Rollover Brokers",
+    "category": "tax-advantaged-retirement",
+    "placements": ["paycheck-retirement-2026", "general-investing"],
+    "headline": "$0 Account Fee · S&P 500 Index",
+    "numericRate": 0.03,
+    "badge": "Tope IRA 2026: $7,500 USD",
+    "bullets": [
+      "Deduce impuestos federales hoy con Traditional IRA o crece libre en Roth IRA.",
+      "Consolidación gratuita (Rollover) de planes 401(k) de empleos anteriores.",
+      "Acceso a ETFs indexados al S&P 500 con Expense Ratio desde 0.03%."
+    ],
+    "ctaLabel": "Compare IRA & Rollover Accounts",
+    "baseUrl": "https://www.irs.gov/retirement-plans/individual-retirement-arrangements-iras",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 1
+  },
+  {
+    "id": "hsa-triple-tax-advantage-providers",
+    "name": "Health Savings Account (HSA) Investment Providers",
+    "category": "tax-advantaged-retirement",
+    "placements": ["paycheck-retirement-2026"],
+    "headline": "Triple Ventaja Fiscal IRS",
+    "numericRate": 4.4,
+    "badge": "Tope HSA 2026: $4,400 / $8,750",
+    "bullets": [
+      "100% deducible de Federal Tax y exento de FICA (7.65%) vía nómina.",
+      "Invierte tu saldo médico en fondos indexados libres de impuestos.",
+      "Retiros 100% libres de impuestos para gastos médicos calificados."
+    ],
+    "ctaLabel": "Compare Top HSA Accounts",
+    "baseUrl": "https://www.irs.gov/publications/p969",
+    "isPlaceholderUrl": true,
+    "featured": true,
+    "active": true,
+    "priority": 2
+  }
+]

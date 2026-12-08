@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+Sitemap: https://focofinancierous.com/sitemap.xml
 Sitemap: https://focofinancierous.com/sitemap-index.xml

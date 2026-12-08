@@ -39,6 +39,7 @@ export interface Props {
   formulaExpression: string;
   examples: WorkedExample[];
   faqs: FaqItem[];
+  appSchemaType?: 'SoftwareApplication' | 'WebApplication';
 }
 
 const {
@@ -53,6 +54,7 @@ const {
   formulaExpression,
   examples,
   faqs,
+  appSchemaType = 'SoftwareApplication',
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
@@ -67,12 +69,13 @@ const comparisonTitleMap: Record<AffiliateCategory, string> = {
 
 const webAppSchema = {
   '@context': 'https://schema.org',
-  '@type': 'WebApplication',
+  '@type': appSchemaType,
   name: h1,
   description: seoDescription,
   url: canonicalUrl,
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',
+  inLanguage: siteConfig.locale,
   offers: {
     '@type': 'Offer',
     price: '0',

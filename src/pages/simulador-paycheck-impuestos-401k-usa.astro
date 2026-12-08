@@ -1,0 +1,107 @@
+---
+import AdSlot from '../components/AdSlot.astro';
+import CalculatorLayout, { type FaqItem, type WorkedExample } from '../components/CalculatorLayout.astro';
+import ContextualAffiliateBlock from '../components/ContextualAffiliateBlock.astro';
+import PaycheckRetirement2026Calculator from '../components/calculators/PaycheckRetirement2026Calculator';
+import { brandName } from '../config/site.config';
+
+const h1 = 'US Paycheck, Tax & Retirement Impact Calculator 2026 (50 Estados + 401k, IRA y HSA)';
+const seoTitle = `Simulador Paycheck USA 2026: Impuestos por Estado, 401(k) y HSA | ${brandName}`;
+const seoDescription =
+  'Calcula tu sueldo neto real en EE. UU. (2026) en los 50 estados + DC y descubre en vivo cuánto impuesto federal, estatal y FICA ahorras al aportar a tu 401(k), IRA tradicional y HSA.';
+const canonicalPath = '/simulador-paycheck-impuestos-401k-usa';
+
+const examples: WorkedExample[] = [
+  {
+    title: 'Salario de $85,000 USD (Single) en California vs. Texas aportando 8% al 401(k) y $2,200 a HSA',
+    scenario: 'Pago Biweekly (26 paychecks/año) comparando el impacto del escudo pre-tax y el cambio de estado.',
+    steps: [
+      'Aportes pre-tax totales: $6,800 (401k) + $2,200 (HSA) = $9,000 USD que reducen directamente tu AGI federal y estatal.',
+      'En California (CA), esos $9,000 pre-tax te ahorran más de ~$2,650 USD en impuestos (Federal + CA + FICA sobre HSA), por lo que tu neto anual solo baja ~$6,350.',
+      'El mismo perfil en Texas, Florida o Washington (0% State Income Tax) conserva más de ~$3,400 USD adicionales al año en sueldo neto.',
+    ],
+    resultSummary: 'Combinar aportes pre-tax (401k + HSA) reduce de inmediato tu tasa efectiva ante el IRS mientras construyes patrimonio propio.',
+  },
+  {
+    title: 'Pareja casada ($140,000 USD Married Filing Jointly) en New York maximizando 401(k) + HSA familiar',
+    scenario: 'Deducción estándar federal 2026 de $32,200 USD para Married Filing Jointly.',
+    steps: [
+      'Con 10% en 401(k) ($14,000) y $8,750 en HSA familiar (tope 2026), el ingreso bruto ajustado baja a $117,250 USD.',
+      'Al restar la Standard Deduction 2026 ($32,200), la base gravable federal queda en $85,050 USD (tramo marginal de solo 12%).',
+      'Además, los $8,750 aportados vía nómina al HSA están exentos del 7.65% de FICA, sumando ~$669 USD de ahorro directo adicional.',
+    ],
+    resultSummary: 'Mantenerse en el tramo federal del 12% en lugar del 22% multiplica la eficiencia fiscal familiar.',
+  },
+];
+
+const faqs: FaqItem[] = [
+  {
+    question: '¿Cómo reducen mis impuestos en 2026 los aportes a 401(k), Traditional IRA y HSA?',
+    answer:
+      'Cada dólar aportado en modalidad pre-tax a un 401(k), Traditional IRA deducible o Health Savings Account (HSA) se resta de tu ingreso bruto antes de calcular el Federal Income Tax y, en la mayoría de los estados con impuesto a la renta, también el State Tax. Además, los aportes a HSA descontados por nómina (Section 125) tampoco pagan el 7.65% de FICA.',
+  },
+  {
+    question: '¿Cuáles son los topes oficiales del IRS en 2026 para 401(k), IRA y HSA?',
+    answer:
+      'Para el año fiscal 2026, el límite de contribución del empleado a planes 401(k)/403(b) es de $24,500 USD ($32,500 para mayores de 50 años y $35,750 entre 60 y 63 años). El tope anual de IRA es de $7,500 USD ($8,600 para 50+), y el límite de HSA es de $4,400 USD en cobertura individual (Self-Only) o $8,750 USD en cobertura familiar.',
+  },
+  {
+    question: '¿Cuáles son los 9 estados de EE. UU. sin impuesto estatal sobre el salario en 2026?',
+    answer:
+      'En 2026 no cobran impuesto estatal sobre sueldos y salarios (0% State Wage Income Tax): Alaska (AK), Florida (FL), Nevada (NV), New Hampshire (NH), South Dakota (SD), Tennessee (TN), Texas (TX), Washington (WA) y Wyoming (WY).',
+  },
+  {
+    question: '¿Qué es el tope salarial de Social Security (FICA Wage Base Cap) en 2026?',
+    answer:
+      'El impuesto de Social Security del 6.2% para empleados se aplica únicamente hasta los primeros $184,500 USD de salario sujeto a FICA en 2026. Todo ingreso por encima de ese umbral deja de pagar el 6.2% de Social Security, aunque continúa pagando 1.45% de Medicare (más 0.9% de Additional Medicare Tax sobre $200,000 Single o $250,000 Married Filing Jointly).',
+  },
+];
+---
+
+<CalculatorLayout
+  calculatorId="paycheck-retirement-2026-us"
+  affiliateCategory="investing"
+  appSchemaType="SoftwareApplication"
+  seoTitle={seoTitle}
+  seoDescription={seoDescription}
+  h1={h1}
+  shortDescription="Calcula tu Take-Home Pay real en los 50 estados + DC con tramos IRS 2026 y ajusta en vivo tus aportes pre-tax (401k, Traditional IRA y HSA) para ver cuántos impuestos ahorras hoy."
+  canonicalPath={canonicalPath}
+  formulaTitle="Fórmula de Ingreso Neto 2026 con Escudo Fiscal Pre-Tax"
+  formulaExplanation="Restamos tus contribuciones pre-tax (401k, IRA deducible, HSA y beneficios Sec. 125) de tu salario bruto para obtener el ingreso gravable ajustado; luego aplicamos la Standard Deduction 2026 ($16,100 Single / $32,200 Married Joint), los 7 tramos progresivos del IRS, el impuesto estatal de tu jurisdicción y FICA (6.2% Social Security hasta $184,500 + Medicare 1.45%/2.35%)."
+  formulaExpression="Net Pay = Gross - PreTax(401k + IRA + HSA) - FederalTax(AGI - StdDed) - StateTax - FICA"
+  examples={examples}
+  faqs={faqs}
+>
+  <PaycheckRetirement2026Calculator client:load />
+
+  <ContextualAffiliateBlock
+    placement="paycheck-retirement-2026"
+    title="Compare Tax-Advantaged IRA, 401(k) Rollover & HSA Accounts"
+    subtitle="Optimiza tu escudo fiscal 2026 con cuentas IRA sin comisiones y proveedores HSA con inversión indexada."
+  />
+
+  <div class="mt-6 rounded-2xl border border-indigo-200 bg-indigo-50/70 p-5">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+          Siguiente paso recomendado · Optimización Fiscal de Liquidez
+        </span>
+        <h2 class="mt-1 text-base font-bold text-[#0B1528]">
+          ¿Vives en un estado con State Income Tax como CA, NY, NJ, IL o MA?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+          Compara cuánto más rinde tu fondo de emergencia en <strong>US Treasury Bills (exentos de impuestos estatales y locales)</strong> frente a una cuenta HYSA o CD tradicional.
+        </p>
+      </div>
+      <a
+        href="/comparador-hysa-vs-treasury-bills-usa"
+        class="shrink-0 rounded-xl bg-[#0B1528] px-4 py-2.5 text-center text-xs font-bold text-amber-300 transition hover:bg-indigo-700 hover:text-white"
+      >
+        Comparar HYSA vs. T-Bills →
+      </a>
+    </div>
+  </div>
+
+  <AdSlot slotId="paycheck-2026-mid" />
+</CalculatorLayout>

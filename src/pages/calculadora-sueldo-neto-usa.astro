@@ -50,4 +50,26 @@ const faqs: FaqItem[] = [
   faqs={faqs}
 >
   <PaycheckUsCalculator client:load />
+
+  <div class="no-print mt-6 rounded-2xl border border-indigo-200 bg-[#0B1528] p-5 text-white shadow-xs sm:p-6">
+    <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+      <div>
+        <span class="inline-block rounded-full bg-amber-500/20 px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-amber-300 uppercase">
+          Simulador Avanzado 2026 · 50 Estados + DC
+        </span>
+        <h2 class="mt-2 text-base font-bold text-white sm:text-lg">
+          ¿Quieres calcular el ahorro fiscal exacto de tu 401(k), Traditional IRA y HSA?
+        </h2>
+        <p class="mt-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+          Prueba nuestro nuevo simulador profundo con tablas oficiales de los 50 estados, comparativa automática contra TX/FL/WA y descarga de reporte en Excel (.xlsx) o PDF.
+        </p>
+      </div>
+      <a
+        href="/simulador-paycheck-impuestos-401k-usa"
+        class="shrink-0 rounded-xl bg-amber-500 px-4 py-2.5 text-center text-xs font-extrabold text-[#0B1528] transition hover:bg-amber-400"
+      >
+        Abrir Simulador Avanzado 2026 →
+      </a>
+    </div>
+  </div>
 </CalculatorLayout>
