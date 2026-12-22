@@ -46,13 +46,13 @@ export default function HysaCdsCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-5 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="hysa-initial" class="text-sm font-semibold text-[#0B1528]">
+            <label for="hysa-initial" class="text-sm font-semibold text-[#14181F]">
               Depósito inicial (USD)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
               {formatCurrency(result.P)}
             </span>
           </div>
@@ -64,7 +64,7 @@ export default function HysaCdsCalculator() {
             step={500}
             value={initialDeposit}
             onInput={(e) => setInitialDeposit(Number((e.target as HTMLInputElement).value))}
-            class="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2.5 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
           <input
             type="range"
@@ -80,10 +80,10 @@ export default function HysaCdsCalculator() {
 
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="hysa-monthly" class="text-sm font-semibold text-[#0B1528]">
+            <label for="hysa-monthly" class="text-sm font-semibold text-[#14181F]">
               Aportación mensual (USD)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
               {formatCurrency(result.C)}/mes
             </span>
           </div>
@@ -95,16 +95,16 @@ export default function HysaCdsCalculator() {
             step={50}
             value={monthlyContribution}
             onInput={(e) => setMonthlyContribution(Number((e.target as HTMLInputElement).value))}
-            class="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2.5 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="hysa-months" class="text-sm font-semibold text-[#0B1528]">
+            <label for="hysa-months" class="text-sm font-semibold text-[#14181F]">
               Plazo en meses
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">{result.months} meses</span>
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">{result.months} meses</span>
           </div>
           <input
             id="hysa-months"
@@ -114,13 +114,13 @@ export default function HysaCdsCalculator() {
             step={1}
             value={termMonths}
             onInput={(e) => setTermMonths(Number((e.target as HTMLInputElement).value))}
-            class="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2.5 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div class="grid gap-4 sm:grid-cols-2">
           <div>
-            <label for="hysa-apy" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="hysa-apy" class="block text-xs font-semibold text-[#14181F]">
               APY HYSA online (%)
             </label>
             <input
@@ -131,11 +131,11 @@ export default function HysaCdsCalculator() {
               step={0.05}
               value={hysaApy}
               onInput={(e) => setHysaApy(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="cd-apy" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="cd-apy" class="block text-xs font-semibold text-[#14181F]">
               APY CD plazo fijo (%)
             </label>
             <input
@@ -146,33 +146,39 @@ export default function HysaCdsCalculator() {
               step={0.05}
               value={cdApy}
               onInput={(e) => setCdApy(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#163A5F] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
-              Proyección HYSA ({formatPercent(hysaApy)} APY) · {result.months} meses
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
+              Proyección HYSA (<span class="font-mono">{formatPercent(hysaApy)}</span> APY) · {result.months} meses
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-2.5 py-1 text-xs font-semibold text-[#1F6E4A] tabular-nums">
               +{formatCurrency(result.extraVsBank)} extra vs. banco trad.
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Saldo final acumulado en HYSA</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Saldo final acumulado en HYSA</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.hysa.finalBalance)}
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Interés compuesto ganado</p>
-              <p class="text-xl font-bold text-indigo-300 tabular-nums">
+              <p class="text-xs text-[#4B5563]">Interés compuesto ganado</p>
+              <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                 +{formatCurrency(result.hysa.interestEarned)}
               </p>
             </div>
@@ -182,9 +188,9 @@ export default function HysaCdsCalculator() {
             title="Composición de tu saldo final en HYSA"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Depósito inicial', value: result.P, color: 'bg-slate-300' },
-              { label: 'Aportaciones mensuales', value: result.hysa.totalContributed - result.P, color: 'bg-indigo-500' },
-              { label: 'Intereses ganados', value: result.hysa.interestEarned, color: 'bg-amber-400' },
+              { label: 'Depósito inicial', value: result.P, color: 'bg-[#64748B]' },
+              { label: 'Aportaciones mensuales', value: result.hysa.totalContributed - result.P, color: 'bg-[#163A5F]' },
+              { label: 'Intereses ganados', value: result.hysa.interestEarned, color: 'bg-[#1F6E4A]' },
             ]}
           />
 
@@ -192,27 +198,27 @@ export default function HysaCdsCalculator() {
             title="Interés ganado: HYSA Online vs. Banco Tradicional (0.45% APY FDIC)"
             formatValue={formatCurrency}
             items={[
-              { label: `HYSA Online (${formatPercent(hysaApy)})`, value: result.hysa.interestEarned, color: 'bg-amber-400' },
-              { label: `Banco tradicional (${formatPercent(NATIONAL_AVG_APY)})`, value: result.traditional.interestEarned, color: 'bg-slate-500' },
+              { label: `HYSA Online (${formatPercent(hysaApy)})`, value: result.hysa.interestEarned, color: 'bg-[#1F6E4A]' },
+              { label: `Banco tradicional (${formatPercent(NATIONAL_AVG_APY)})`, value: result.traditional.interestEarned, color: 'bg-[#64748B]' },
             ]}
           />
 
           <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Total aportado</p>
-              <p class="mt-1 text-sm font-bold text-white tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Total aportado</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#14181F] tabular-nums">
                 {formatCurrency(result.hysa.totalContributed)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">CD solo inicial ({formatPercent(cdApy)})</p>
-              <p class="mt-1 text-sm font-bold text-indigo-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">CD solo inicial ({formatPercent(cdApy)})</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#163A5F] tabular-nums">
                 +{formatCurrency(result.cd.interestEarned)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Banco trad. ({formatPercent(NATIONAL_AVG_APY)})</p>
-              <p class="mt-1 text-sm font-bold text-slate-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Banco trad. ({formatPercent(NATIONAL_AVG_APY)})</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#4B5563] tabular-nums">
                 +{formatCurrency(result.traditional.interestEarned)}
               </p>
             </div>
@@ -224,7 +230,7 @@ export default function HysaCdsCalculator() {
           principalLabel="Depósitos acumulados"
           interestLabel="Intereses HYSA"
           principalColor="#64748B"
-          interestColor="#D97706"
+          interestColor="#1F6E4A"
           formatValue={formatCurrency}
           data={[1, 2, 3, 4, 5].map((yr) => {
             const mr = Math.pow(1 + Math.max(0, hysaApy) / 100, 1 / 12) - 1;

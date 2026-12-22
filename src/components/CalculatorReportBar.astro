@@ -8,22 +8,22 @@ const formattedDate = new Intl.DateTimeFormat('es-US', {
 }).format(new Date());
 ---
 
-<div class="print-only-header hidden items-center justify-between border-b-2 border-[#0B1528] pb-4 mb-6">
+<div class="print-only-header hidden items-center justify-between border-b-2 border-[#163A5F] pb-4 mb-6">
   <BrandLogo variant="light" size="md" />
-  <div class="text-right text-xs text-slate-600">
-    <p class="font-bold text-[#0B1528]">Financial Simulation Report (USD)</p>
+  <div class="text-right text-xs text-[#4B5563]">
+    <p class="font-bold text-[#14181F]">Financial Simulation Report (USD)</p>
     <p>Generado el {formattedDate}</p>
   </div>
 </div>
 
-<div class="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3 shadow-xs">
-  <p class="text-xs text-slate-500">
+<div class="editorial-card no-print mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl px-4 py-3.5">
+  <p class="text-xs text-[#4B5563]">
     ¿Necesitas guardar esta simulación en dólares? Exporta una copia limpia en PDF o imprímela.
   </p>
   <button
     type="button"
     data-print-pdf-btn
-    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#0B1528] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-600"
+    class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#163A5F] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#0F2944]"
   >
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M6 9V2h12v7" />

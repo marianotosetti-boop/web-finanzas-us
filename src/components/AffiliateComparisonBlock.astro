@@ -23,15 +23,15 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
       data-affiliate-comparison
       data-category={categoria}
       data-sheet-url={GOOGLE_SHEET_CSV_URL}
-      class="no-print mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6"
+      class="editorial-card reveal no-print mt-10 rounded-2xl p-5 sm:p-6"
     >
-      <div class="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-2 border-b border-[#E5E2DA] pb-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p class="text-[11px] font-medium tracking-wide text-slate-400 uppercase">
+          <p class="text-[11px] font-medium tracking-wide text-[#4B5563] uppercase">
             Información comercial · Mercado de Estados Unidos
           </p>
-          <h2 class="mt-0.5 text-lg font-bold text-[#0B1528]">{titulo}</h2>
-          <p class="text-xs text-slate-500">
+          <h2 class="mt-0.5 text-lg font-bold text-[#14181F]">{titulo}</h2>
+          <p class="text-xs text-[#4B5563]">
             Comparativa referencial de tasas y condiciones del mercado financiero en EE. UU.
           </p>
         </div>
@@ -39,8 +39,8 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
           data-affiliate-badge
           class={`inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-semibold ${
             hayActivas
-              ? 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
-              : 'bg-amber-50 text-amber-800 ring-1 ring-amber-200'
+              ? 'bg-[#ECF5F0] text-[#1F6E4A] ring-1 ring-[#D4E7DC]'
+              : 'bg-[#F1EFEA] text-[#163A5F] ring-1 ring-[#E5E2DA]'
           }`}
         >
           {hayActivas ? 'Ofertas verificadas' : 'Próximamente · Tasas referenciales'}
@@ -52,49 +52,49 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
           const esCtaActivo = oferta.activo === true && oferta.urlDestino !== '#';
           return (
             <article
-              class={`flex flex-col justify-between rounded-2xl border p-5 transition-all hover:shadow-md ${
+              class={`editorial-card-hover flex flex-col justify-between rounded-2xl border p-5 ${
                 oferta.destacado
-                  ? 'border-indigo-200 border-t-4 border-t-indigo-600 bg-white ring-1 ring-indigo-200/80 shadow-xs'
-                  : 'border-[#E2E8F0] bg-slate-50/70'
+                  ? 'border-[#163A5F]/35 border-t-4 border-t-[#163A5F] bg-white shadow-2xs'
+                  : 'border-[#E5E2DA] bg-[#F1EFEA]/60'
               }`}
             >
               <div>
                 <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="font-display text-base font-bold text-[#0B1528] sm:text-lg">
+                  <h3 class="font-display text-base font-bold text-[#14181F] sm:text-lg">
                     {oferta.nombre}
                   </h3>
                   {oferta.destacado && (
-                    <span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200">
-                      <span class="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true"></span>
+                    <span class="inline-flex items-center gap-1 rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#163A5F] ring-1 ring-[#D5DFEA]">
+                      <span class="h-1.5 w-1.5 rounded-full bg-[#163A5F]" aria-hidden="true"></span>
                       Referencia destacada
                     </span>
                   )}
                 </div>
 
-                <div class="mt-4 rounded-xl border border-[#E2E8F0] bg-slate-50/80 p-3.5">
+                <div class="mt-4 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3.5">
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
                     <div>
-                      <p class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">
+                      <p class="text-[11px] font-medium tracking-wide text-[#4B5563] uppercase">
                         Tasa / Condición ref.
                       </p>
-                      <p class="font-display mt-0.5 text-xl font-extrabold tracking-tight text-indigo-700 tabular-nums sm:text-2xl">
+                      <p class="font-mono mt-0.5 text-xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-2xl">
                         {oferta.tasaOfertada}
                       </p>
                     </div>
-                    <span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">
+                    <span class="inline-flex items-center rounded-full border border-[#E5E2DA] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#14181F]">
                       {oferta.comisionTexto}
                     </span>
                   </div>
                 </div>
 
-                <p class="mt-3.5 text-xs leading-relaxed text-slate-600">
-                  <strong class="text-[#0B1528]">Beneficio clave:</strong> {oferta.beneficioClave}
+                <p class="mt-3.5 text-xs leading-relaxed text-[#4B5563]">
+                  <strong class="text-[#14181F]">Beneficio clave:</strong> {oferta.beneficioClave}
                 </p>
               </div>
 
-              <div class="mt-4 border-t border-slate-200/80 pt-3.5">
+              <div class="mt-4 border-t border-[#E5E2DA] pt-3.5">
                 <div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-                  <span class="text-[10px] font-medium text-slate-400">
+                  <span class="text-[10px] font-medium text-[#4B5563]">
                     FTC Disclosure · Referencia educativa
                   </span>
                   {esCtaActivo ? (
@@ -102,13 +102,13 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
                       href={oferta.urlDestino}
                       target="_blank"
                       rel="nofollow sponsored noopener"
-                      class="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:w-auto sm:min-w-[180px]"
+                      class="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#163A5F] px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944] sm:w-auto sm:min-w-[180px]"
                     >
                       Ver oferta oficial
                       <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span>
                     </a>
                   ) : (
-                    <span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200/80">
+                    <span class="inline-flex items-center rounded-lg bg-[#F1EFEA] px-2.5 py-1 text-[11px] font-semibold text-[#163A5F] ring-1 ring-[#E5E2DA]">
                       Próximamente enlaces verificados
                     </span>
                   )}
@@ -119,7 +119,7 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
         })}
       </div>
 
-      <p data-affiliate-note class={`mt-4 text-[11px] leading-relaxed text-slate-500 ${hayActivas ? 'hidden' : ''}`}>
+      <p data-affiliate-note class={`mt-4 text-[11px] leading-relaxed text-[#4B5563] ${hayActivas ? 'hidden' : ''}`}>
         Nota: Las tasas APY/APR y condiciones mostradas son datos referenciales del mercado en EE. UU.
         con fines informativos y pueden variar según estado, historial FICO e institución.
       </p>
@@ -218,12 +218,12 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
             .map((o) => {
               const cta =
                 o.url && o.url !== '#'
-                  ? `<a href="${escapeHtml(o.url)}" target="_blank" rel="nofollow sponsored noopener" class="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700 sm:w-auto sm:min-w-[180px]">Ver oferta oficial <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span></a>`
-                  : '<span class="inline-flex items-center rounded-lg bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-800 ring-1 ring-amber-200/80">Próximamente</span>';
+                  ? `<a href="${escapeHtml(o.url)}" target="_blank" rel="nofollow sponsored noopener" class="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#163A5F] px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944] sm:w-auto sm:min-w-[180px]">Ver oferta oficial <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span></a>`
+                  : '<span class="inline-flex items-center rounded-lg bg-[#F1EFEA] px-2.5 py-1 text-[11px] font-semibold text-[#163A5F] ring-1 ring-[#E5E2DA]">Próximamente</span>';
               const badgeDestacado = o.destacado
-                ? '<span class="inline-flex items-center gap-1 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-bold text-indigo-700 ring-1 ring-indigo-200"><span class="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true"></span>Referencia destacada</span>'
+                ? '<span class="inline-flex items-center gap-1 rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#163A5F] ring-1 ring-[#D5DFEA]"><span class="h-1.5 w-1.5 rounded-full bg-[#163A5F]" aria-hidden="true"></span>Referencia destacada</span>'
                 : '';
-              return `<article class="flex flex-col justify-between rounded-2xl border p-5 transition-all hover:shadow-md ${o.destacado ? 'border-indigo-200 border-t-4 border-t-indigo-600 bg-white ring-1 ring-indigo-200/80 shadow-xs' : 'border-[#E2E8F0] bg-slate-50/70'}"><div><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-display text-base font-bold text-[#0B1528] sm:text-lg">${escapeHtml(o.nombre)}</h3>${badgeDestacado}</div><div class="mt-4 rounded-xl border border-[#E2E8F0] bg-slate-50/80 p-3.5"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><p class="text-[11px] font-medium tracking-wide text-slate-500 uppercase">Tasa / Condición ref.</p><p class="font-display mt-0.5 text-xl font-extrabold tracking-tight text-indigo-700 tabular-nums sm:text-2xl">${escapeHtml(o.tasa)}</p></div><span class="inline-flex items-center rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-slate-700">${escapeHtml(o.comision)}</span></div></div><p class="mt-3.5 text-xs leading-relaxed text-slate-600"><strong class="text-[#0B1528]">Beneficio clave:</strong> ${escapeHtml(o.beneficio)}</p></div><div class="mt-4 border-t border-slate-200/80 pt-3.5"><div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"><span class="text-[10px] font-medium text-slate-400">FTC Disclosure · Referencia educativa</span>${cta}</div></div></article>`;
+              return `<article class="editorial-card-hover flex flex-col justify-between rounded-2xl border p-5 ${o.destacado ? 'border-[#163A5F]/35 border-t-4 border-t-[#163A5F] bg-white shadow-2xs' : 'border-[#E5E2DA] bg-[#F1EFEA]/60'}"><div><div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-display text-base font-bold text-[#14181F] sm:text-lg">${escapeHtml(o.nombre)}</h3>${badgeDestacado}</div><div class="mt-4 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3.5"><div class="flex flex-wrap items-baseline justify-between gap-2"><div><p class="text-[11px] font-medium tracking-wide text-[#4B5563] uppercase">Tasa / Condición ref.</p><p class="font-mono mt-0.5 text-xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-2xl">${escapeHtml(o.tasa)}</p></div><span class="inline-flex items-center rounded-full border border-[#E5E2DA] bg-white px-2.5 py-1 text-[11px] font-semibold text-[#14181F]">${escapeHtml(o.comision)}</span></div></div><p class="mt-3.5 text-xs leading-relaxed text-[#4B5563]"><strong class="text-[#14181F]">Beneficio clave:</strong> ${escapeHtml(o.beneficio)}</p></div><div class="mt-4 border-t border-[#E5E2DA] pt-3.5"><div class="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between"><span class="text-[10px] font-medium text-[#4B5563]">FTC Disclosure · Referencia educativa</span>${cta}</div></div></article>`;
             })
             .join('');
 
@@ -232,7 +232,7 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
           const note = section.querySelector('[data-affiliate-note]');
           if (badge && anyActive) {
             badge.textContent = 'Ofertas verificadas';
-            badge.className = 'inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200';
+            badge.className = 'inline-flex w-fit items-center rounded-full px-3 py-1 text-[11px] font-semibold bg-[#ECF5F0] text-[#1F6E4A] ring-1 ring-[#D4E7DC]';
           }
           if (note && anyActive) note.classList.add('hidden');
         })

@@ -64,17 +64,17 @@ export default function CalculatorActionsBar({ shareSummary }: CalculatorActions
   return (
     <div
       aria-label="Acciones de simulación"
-      class="no-print flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-white px-4 py-3 shadow-xs"
+      class="editorial-card no-print flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-3"
     >
-      <span class="text-xs font-medium text-slate-500">Guardar o compartir este escenario:</span>
+      <span class="text-xs font-medium text-[#4B5563]">Guardar o compartir este escenario:</span>
       <div class="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={handleCopySummary}
           class={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
             copiedSummary
-              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+              ? 'border-[#1F6E4A] bg-[#ECF5F0] text-[#1F6E4A]'
+              : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
           }`}
         >
           <span aria-hidden="true">{copiedSummary ? '✓' : '📋'}</span>
@@ -86,8 +86,8 @@ export default function CalculatorActionsBar({ shareSummary }: CalculatorActions
           onClick={handleCopyLink}
           class={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
             copiedLink
-              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-              : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 hover:bg-slate-100'
+              ? 'border-[#1F6E4A] bg-[#ECF5F0] text-[#1F6E4A]'
+              : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
           }`}
         >
           <span aria-hidden="true">{copiedLink ? '✓' : '🔗'}</span>
@@ -97,7 +97,7 @@ export default function CalculatorActionsBar({ shareSummary }: CalculatorActions
         <button
           type="button"
           onClick={handleShareWhatsApp}
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50/70 px-3 py-1.5 text-xs font-semibold text-emerald-800 transition hover:border-emerald-300 hover:bg-emerald-100/80"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#D4E7DC] bg-[#ECF5F0] px-3 py-1.5 text-xs font-semibold text-[#1F6E4A] transition hover:bg-[#1F6E4A] hover:text-white"
         >
           <span aria-hidden="true">💬</span>
           <span>WhatsApp</span>
@@ -106,7 +106,7 @@ export default function CalculatorActionsBar({ shareSummary }: CalculatorActions
         <button
           type="button"
           onClick={handlePrint}
-          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-slate-300 hover:bg-slate-100"
+          class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-1.5 text-xs font-semibold text-[#14181F] transition hover:border-[#163A5F]"
         >
           <span aria-hidden="true">🖨️</span>
           <span>Imprimir / PDF</span>

@@ -62,7 +62,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Schibsted+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -100,10 +100,13 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
       ))
     }
   </head>
-  <body class="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0B1528]">
-    <header class="site-header sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 text-[#0B1528] backdrop-blur-md">
-      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="/" class="shrink-0 transition-opacity hover:opacity-90" aria-label="FocoFinanciero US - Inicio">
+  <body class="flex min-h-screen flex-col bg-[#F7F6F2] text-[#14181F]">
+    <header
+      class="site-header sticky top-0 z-40 border-b border-[#E5E2DA] text-[#14181F]"
+      style="background-color: rgba(247, 246, 242, 0.88); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);"
+    >
+      <div class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
+        <a href="/" class="shrink-0 transition-opacity hover:opacity-85" aria-label="FocoFinanciero US - Inicio">
           <BrandLogo variant="light" size="md" />
         </a>
 
@@ -113,10 +116,10 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
               <a
                 href={item.href}
                 aria-current={isNavActive(item.href) ? 'page' : undefined}
-                class={`whitespace-nowrap rounded-lg px-2 py-1.5 text-xs transition ${
+                class={`whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs transition-colors ${
                   isNavActive(item.href)
-                    ? 'bg-indigo-50 font-semibold text-indigo-700'
-                    : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B1528]'
+                    ? 'bg-[#EEF3F8] font-semibold text-[#163A5F]'
+                    : 'text-[#4B5563] hover:bg-[#F1EFEA] hover:text-[#14181F]'
                 }`}
               >
                 {item.label}
@@ -126,10 +129,10 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <a
             href="/recomendador"
             aria-current={isNavActive('/recomendador') ? 'page' : undefined}
-            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 transition ${
+            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-colors ${
               isNavActive('/recomendador')
-                ? 'bg-[#0B1528] text-white ring-[#0B1528]'
-                : 'bg-slate-900/5 text-[#0B1528] ring-slate-300 hover:bg-slate-100'
+                ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                : 'border-[#E5E2DA] bg-white text-[#14181F] hover:border-[#163A5F] hover:text-[#163A5F]'
             }`}
           >
             Recomendador
@@ -137,10 +140,10 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <a
             href="/guias"
             aria-current={isNavActive('/guias') ? 'page' : undefined}
-            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold ring-1 transition ${
+            class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-colors ${
               isNavActive('/guias')
-                ? 'bg-indigo-600 text-white ring-indigo-600'
-                : 'bg-indigo-50 text-indigo-700 ring-indigo-200 hover:bg-indigo-100'
+                ? 'border-[#1F6E4A] bg-[#1F6E4A] text-white'
+                : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#163A5F] hover:border-[#163A5F] hover:bg-white'
             }`}
           >
             Guías
@@ -149,14 +152,14 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
             href="https://app.focofinancierous.com/?pais=US"
             target="_blank"
             rel="noopener noreferrer"
-            class="ml-1 whitespace-nowrap rounded-lg bg-[#0B1528] px-2.5 py-1.5 text-xs font-semibold text-amber-300 transition hover:bg-slate-800"
+            class="ml-1 whitespace-nowrap rounded-lg bg-[#163A5F] px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-[#0F2944]"
           >
             App Gratis ↗
           </a>
         </nav>
 
         <details class="relative lg:hidden">
-          <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B1528] shadow-xs transition hover:bg-slate-50">
+          <summary class="flex cursor-pointer list-none items-center gap-1.5 rounded-lg border border-[#E5E2DA] bg-white px-3 py-1.5 text-xs font-semibold text-[#14181F] shadow-2xs transition hover:border-[#163A5F]">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="12" x2="21" y2="12" />
@@ -166,7 +169,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           </summary>
           <nav
             aria-label="Navegación móvil"
-            class="absolute right-0 mt-2 w-64 rounded-2xl border border-slate-200 bg-white p-2 shadow-xl"
+            class="absolute right-0 mt-2 w-64 rounded-2xl border border-[#E5E2DA] bg-white p-2.5 shadow-lg"
           >
             <div class="grid gap-0.5">
               {
@@ -174,28 +177,28 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
                   <a
                     href={item.href}
                     aria-current={isNavActive(item.href) ? 'page' : undefined}
-                    class={`rounded-lg px-3 py-2 text-sm transition ${
+                    class={`rounded-lg px-3 py-2 text-sm transition-colors ${
                       isNavActive(item.href)
-                        ? 'bg-indigo-50 font-semibold text-indigo-700'
-                        : 'text-slate-700 hover:bg-slate-100 hover:text-[#0B1528]'
+                        ? 'bg-[#EEF3F8] font-semibold text-[#163A5F]'
+                        : 'text-[#4B5563] hover:bg-[#F1EFEA] hover:text-[#14181F]'
                     }`}
                   >
                     {item.label}
                   </a>
                 ))
               }
-              <div class="my-1 border-t border-slate-100"></div>
+              <div class="my-1.5 border-t border-[#E5E2DA]"></div>
               <a
                 href="/recomendador"
                 aria-current={isNavActive('/recomendador') ? 'page' : undefined}
-                class="rounded-lg bg-[#0B1528] px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                class="rounded-lg bg-[#163A5F] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F2944]"
               >
                 Recomendador Financiero
               </a>
               <a
                 href="/guias"
                 aria-current={isNavActive('/guias') ? 'page' : undefined}
-                class="rounded-lg bg-indigo-50 px-3 py-2 text-sm font-semibold text-indigo-700 hover:bg-indigo-100"
+                class="rounded-lg bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#163A5F] transition-colors hover:bg-[#E5E2DA]"
               >
                 Guías Financieras
               </a>
@@ -203,14 +206,14 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
                 href="https://app.focofinancierous.com/?pais=US"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="rounded-lg bg-indigo-600 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+                class="rounded-lg bg-[#1F6E4A] px-3 py-2 text-sm font-semibold text-white transition-colors hover:opacity-95"
               >
                 App Gratis (Mi Panel) ↗
               </a>
               <a
                 href="/sobre-nosotros"
                 aria-current={isNavActive('/sobre-nosotros') ? 'page' : undefined}
-                class="rounded-lg px-3 py-2 text-sm text-slate-600 hover:bg-slate-100 hover:text-[#0B1528]"
+                class="rounded-lg px-3 py-2 text-sm text-[#4B5563] hover:bg-[#F1EFEA] hover:text-[#14181F]"
               >
                 Sobre Nosotros
               </a>
@@ -224,78 +227,78 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
       <slot />
     </main>
 
-    <footer class="site-footer mt-16 border-t border-slate-800 bg-[#0B1528] text-slate-300">
-      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <footer class="site-footer mt-20 border-t border-[#E5E2DA] bg-[#F1EFEA] text-[#4B5563]">
+      <div class="mx-auto max-w-6xl px-4 py-14 sm:px-6">
+        <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div>
             <a href="/" class="inline-block" aria-label="FocoFinanciero US">
-              <BrandLogo variant="dark" size="md" />
+              <BrandLogo variant="light" size="md" />
             </a>
-            <p class="mt-3 text-xs leading-relaxed text-slate-400">
+            <p class="mt-4 text-xs leading-relaxed text-[#4B5563]">
               Plataforma independiente en español de simuladores financieros en dólares ({countryCode}).
               Cálculos privados en tu navegador, adaptados al sistema financiero e impuestos de EE. UU.
             </p>
           </div>
 
           <div>
-            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Calculadoras US</h3>
-            <ul class="mt-3 space-y-2 text-xs">
-              <li><a href="/simulador-paycheck-impuestos-401k-usa" class="text-amber-300 font-semibold transition hover:text-white">Paycheck, Tax & 401(k)/HSA 2026</a></li>
-              <li><a href="/comparador-hysa-vs-treasury-bills-usa" class="text-amber-300 font-semibold transition hover:text-white">HYSA vs. US Treasury Bills (After-Tax)</a></li>
-              <li><a href="/calculadora-hysa-cds" class="text-slate-400 transition hover:text-amber-300">Cuentas HYSA y CDs</a></li>
-              <li><a href="/simulador-hipoteca-usa" class="text-slate-400 transition hover:text-amber-300">Hipoteca USA (P&I, Tax y PMI)</a></li>
-              <li><a href="/calculadora-deuda-tarjetas-apr" class="text-slate-400 transition hover:text-amber-300">Pago de Tarjetas APR</a></li>
-              <li><a href="/simulador-retiro-roth-ira-401k" class="text-slate-400 transition hover:text-amber-300">Retiro Roth IRA y 401(k)</a></li>
-              <li><a href="/calculadora-prestamo-auto" class="text-slate-400 transition hover:text-amber-300">Préstamo de Auto (Auto Loan)</a></li>
-              <li><a href="/calculadora-sueldo-neto-usa" class="text-slate-400 transition hover:text-amber-300">Paycheck / Sueldo Neto USA</a></li>
-              <li><a href="/calculadora-interes-compuesto-sp500" class="text-slate-400 transition hover:text-amber-300">Interés Compuesto S&P 500</a></li>
+            <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Calculadoras US</h3>
+            <ul class="mt-3.5 space-y-2.5 text-xs">
+              <li><a href="/simulador-paycheck-impuestos-401k-usa" class="font-semibold text-[#163A5F] transition hover:text-[#0F2944] hover:underline">Paycheck, Tax & 401(k)/HSA 2026</a></li>
+              <li><a href="/comparador-hysa-vs-treasury-bills-usa" class="font-semibold text-[#1F6E4A] transition hover:underline">HYSA vs. US Treasury Bills (After-Tax)</a></li>
+              <li><a href="/calculadora-hysa-cds" class="transition hover:text-[#163A5F]">Cuentas HYSA y CDs</a></li>
+              <li><a href="/simulador-hipoteca-usa" class="transition hover:text-[#163A5F]">Hipoteca USA (P&I, Tax y PMI)</a></li>
+              <li><a href="/calculadora-deuda-tarjetas-apr" class="transition hover:text-[#163A5F]">Pago de Tarjetas APR</a></li>
+              <li><a href="/simulador-retiro-roth-ira-401k" class="transition hover:text-[#163A5F]">Retiro Roth IRA y 401(k)</a></li>
+              <li><a href="/calculadora-prestamo-auto" class="transition hover:text-[#163A5F]">Préstamo de Auto (Auto Loan)</a></li>
+              <li><a href="/calculadora-sueldo-neto-usa" class="transition hover:text-[#163A5F]">Paycheck / Sueldo Neto USA</a></li>
+              <li><a href="/calculadora-interes-compuesto-sp500" class="transition hover:text-[#163A5F]">Interés Compuesto S&P 500</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Guías y Comparativas</h3>
-            <ul class="mt-3 space-y-2 text-xs">
-              <li><a href="/recomendador" class="text-slate-400 transition hover:text-amber-300">Recomendador Financiero</a></li>
-              <li><a href="/guias" class="text-slate-400 transition hover:text-amber-300">Todas las Guías EE. UU.</a></li>
-              <li><a href="/cuanto-rinden-50k-en-hysa-usa" class="text-slate-400 transition hover:text-amber-300">Cuánto rinden $10k y $50k en HYSA</a></li>
-              <li><a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="text-slate-400 transition hover:text-amber-300">Tarjetas sin Annual Fee y Credit Builder</a></li>
-              <li><a href="/como-salir-deudas-tarjetas-apr-usa" class="text-slate-400 transition hover:text-amber-300">Salir de deudas APR en EE. UU.</a></li>
-              <li><a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="text-slate-400 transition hover:text-amber-300">Roth IRA vs. 401(k) en 2026</a></li>
+            <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Guías y Comparativas</h3>
+            <ul class="mt-3.5 space-y-2.5 text-xs">
+              <li><a href="/recomendador" class="transition hover:text-[#163A5F]">Recomendador Financiero</a></li>
+              <li><a href="/guias" class="transition hover:text-[#163A5F]">Todas las Guías EE. UU.</a></li>
+              <li><a href="/cuanto-rinden-50k-en-hysa-usa" class="transition hover:text-[#163A5F]">Cuánto rinden $10k y $50k en HYSA</a></li>
+              <li><a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="transition hover:text-[#163A5F]">Tarjetas sin Annual Fee y Credit Builder</a></li>
+              <li><a href="/como-salir-deudas-tarjetas-apr-usa" class="transition hover:text-[#163A5F]">Salir de deudas APR en EE. UU.</a></li>
+              <li><a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="transition hover:text-[#163A5F]">Roth IRA vs. 401(k) en 2026</a></li>
             </ul>
           </div>
 
           <div>
-            <h3 class="text-xs font-semibold tracking-wider text-white uppercase">Transparencia y Legal</h3>
-            <ul class="mt-3 space-y-2 text-xs">
-              <li><a href="/sobre-nosotros" class="text-slate-400 transition hover:text-amber-300">Sobre Nosotros</a></li>
-              <li><a href="/aviso-legal" class="text-slate-400 transition hover:text-amber-300">Aviso Legal</a></li>
-              <li><a href="/politica-privacidad" class="text-slate-400 transition hover:text-amber-300">Privacy Policy / Privacidad</a></li>
-              <li><a href="/divulgacion-afiliados" class="text-slate-400 transition hover:text-amber-300">FTC Affiliate Disclosure</a></li>
-              <li><a href="/politica-cookies" class="text-slate-400 transition hover:text-amber-300">Cookie Policy</a></li>
-              <li><a href="/contacto" class="text-slate-400 transition hover:text-amber-300">Contacto</a></li>
+            <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Transparencia y Legal</h3>
+            <ul class="mt-3.5 space-y-2.5 text-xs">
+              <li><a href="/sobre-nosotros" class="transition hover:text-[#163A5F]">Sobre Nosotros</a></li>
+              <li><a href="/aviso-legal" class="transition hover:text-[#163A5F]">Aviso Legal</a></li>
+              <li><a href="/politica-privacidad" class="transition hover:text-[#163A5F]">Privacy Policy / Privacidad</a></li>
+              <li><a href="/divulgacion-afiliados" class="transition hover:text-[#163A5F]">FTC Affiliate Disclosure</a></li>
+              <li><a href="/politica-cookies" class="transition hover:text-[#163A5F]">Cookie Policy</a></li>
+              <li><a href="/contacto" class="transition hover:text-[#163A5F]">Contacto</a></li>
             </ul>
           </div>
         </div>
 
         <AdSlot slotId="footer-ad" />
 
-        <div class="mt-8 rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-          <p class="text-[11px] font-semibold tracking-wider text-amber-400 uppercase">Ecosistema FocoFinanciero</p>
-          <div class="mt-2.5 flex flex-wrap gap-x-5 gap-y-2 text-xs text-slate-300">
-            <a href="https://focofinancieromx.com" class="hover:text-amber-300">México</a>
-            <a href="https://focofinancieroes.com" class="hover:text-amber-300">España</a>
-            <a href="https://focofinancierous.com" class="hover:text-amber-300">Estados Unidos</a>
-            <a href="https://focofinancieroco.com" class="hover:text-amber-300">Colombia</a>
-            <a href="https://focofinancierocl.com" class="hover:text-amber-300">Chile</a>
-            <a href="https://energia.focofinancieroes.com" class="hover:text-amber-300">FocoEnergía ES</a>
-            <a href="https://app.focofinancierous.com/?pais=US" target="_blank" rel="noopener noreferrer" class="font-semibold text-amber-300 hover:underline">Mi Panel App ↗</a>
+        <div class="mt-10 rounded-2xl border border-[#E5E2DA] bg-white p-5 shadow-2xs">
+          <p class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">Ecosistema FocoFinanciero</p>
+          <div class="mt-2.5 flex flex-wrap gap-x-6 gap-y-2 text-xs text-[#4B5563]">
+            <a href="https://focofinancieromx.com" class="transition hover:text-[#163A5F]">México</a>
+            <a href="https://focofinancieroes.com" class="transition hover:text-[#163A5F]">España</a>
+            <a href="https://focofinancierous.com" class="font-semibold text-[#14181F] transition hover:text-[#163A5F]">Estados Unidos</a>
+            <a href="https://focofinancieroco.com" class="transition hover:text-[#163A5F]">Colombia</a>
+            <a href="https://focofinancierocl.com" class="transition hover:text-[#163A5F]">Chile</a>
+            <a href="https://energia.focofinancieroes.com" class="transition hover:text-[#163A5F]">FocoEnergía ES</a>
+            <a href="https://app.focofinancierous.com/?pais=US" target="_blank" rel="noopener noreferrer" class="font-semibold text-[#1F6E4A] hover:underline">Mi Panel App ↗</a>
           </div>
         </div>
 
-        <div class="mt-8 space-y-2 border-t border-slate-800/80 pt-6 text-[11px] leading-relaxed text-slate-400">
+        <div class="mt-8 space-y-2 border-t border-[#E5E2DA] pt-6 text-[11px] leading-relaxed text-[#4B5563]">
           <p>{regulatoryDisclaimer}</p>
           <p>{affiliateDisclosure}</p>
-          <p class="pt-2 text-slate-500">
+          <p class="pt-2 font-medium text-[#14181F]">
             © {new Date().getFullYear()} {legalEntity}. Todos los derechos reservados.
           </p>
         </div>
@@ -303,5 +306,19 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
     </footer>
 
     <CookieBanner />
+
+    <script is:inline>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!els.length) return;
+        if (!('IntersectionObserver' in window)) { els.forEach((e) => e.classList.add('is-visible')); return; }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((en) => {
+            if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+        els.forEach((el) => io.observe(el));
+      })();
+    </script>
   </body>
 </html>

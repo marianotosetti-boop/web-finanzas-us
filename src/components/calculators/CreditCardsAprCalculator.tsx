@@ -86,13 +86,13 @@ export default function CreditCardsAprCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-4 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         {debts.map((debt, idx) => (
-          <div key={debt.id} class="rounded-xl border border-slate-200 bg-slate-50/70 p-3.5">
-            <p class="text-xs font-bold text-[#0B1528]">{debt.name}</p>
+          <div key={debt.id} class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3.5">
+            <p class="text-xs font-bold text-[#14181F]">{debt.name}</p>
             <div class="mt-2.5 grid grid-cols-3 gap-2">
               <div>
-                <label class="block text-[10px] font-semibold text-slate-500 uppercase">Saldo ($)</label>
+                <label class="block text-[10px] font-semibold text-[#4B5563] uppercase">Saldo ($)</label>
                 <input
                   type="number"
                   min={0}
@@ -100,11 +100,11 @@ export default function CreditCardsAprCalculator() {
                   step={100}
                   value={debt.balance}
                   onInput={(e) => updateDebt(idx, 'balance', Number((e.target as HTMLInputElement).value))}
-                  class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B1528] tabular-nums"
+                  class="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:outline-none"
                 />
               </div>
               <div>
-                <label class="block text-[10px] font-semibold text-slate-500 uppercase">APR (%)</label>
+                <label class="block text-[10px] font-semibold text-[#4B5563] uppercase">APR (%)</label>
                 <input
                   type="number"
                   min={0}
@@ -112,11 +112,11 @@ export default function CreditCardsAprCalculator() {
                   step={0.1}
                   value={debt.apr}
                   onInput={(e) => updateDebt(idx, 'apr', Number((e.target as HTMLInputElement).value))}
-                  class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B1528] tabular-nums"
+                  class="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:outline-none"
                 />
               </div>
               <div>
-                <label class="block text-[10px] font-semibold text-slate-500 uppercase">Mínimo ($)</label>
+                <label class="block text-[10px] font-semibold text-[#4B5563] uppercase">Mínimo ($)</label>
                 <input
                   type="number"
                   min={15}
@@ -124,7 +124,7 @@ export default function CreditCardsAprCalculator() {
                   step={10}
                   value={debt.minPayment}
                   onInput={(e) => updateDebt(idx, 'minPayment', Number((e.target as HTMLInputElement).value))}
-                  class="mt-1 w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-[#0B1528] tabular-nums"
+                  class="mt-1 w-full rounded-lg border border-[#E5E2DA] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:outline-none"
                 />
               </div>
             </div>
@@ -133,10 +133,10 @@ export default function CreditCardsAprCalculator() {
 
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="apr-extra" class="text-sm font-semibold text-[#0B1528]">
+            <label for="apr-extra" class="text-sm font-semibold text-[#14181F]">
               Pago extra mensual acelerado ($)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#1F6E4A] tabular-nums">
               +{formatCurrency(extraMonthly || 0)}/mes
             </span>
           </div>
@@ -148,7 +148,7 @@ export default function CreditCardsAprCalculator() {
             step={25}
             value={extraMonthly}
             onInput={(e) => setExtraMonthly(Number((e.target as HTMLInputElement).value))}
-            class="mt-2 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
           <input
             type="range"
@@ -164,26 +164,32 @@ export default function CreditCardsAprCalculator() {
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#1F6E4A] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
               Plan Avalancha vs. Bola de Nieve
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
               Deuda total: {formatCurrency(result.totalBalance)}
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Intereses ahorrados vs. pagar solo el mínimo</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Intereses ahorrados vs. pagar solo el mínimo</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#1F6E4A] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.interestSavedVsMin)}
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Libre de deudas en (Avalancha)</p>
-              <p class="text-xl font-bold text-white tabular-nums">
+              <p class="text-xs text-[#4B5563]">Libre de deudas en (Avalancha)</p>
+              <p class="font-mono text-xl font-semibold text-[#163A5F] tabular-nums">
                 {result.avalanche.months} meses ({result.monthsSavedVsMin} m menos)
               </p>
             </div>
@@ -193,8 +199,8 @@ export default function CreditCardsAprCalculator() {
             title="Composición del total pagado (Método Avalancha)"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Capital adeudado', value: result.totalBalance, color: 'bg-slate-300' },
-              { label: 'Intereses APR totales', value: result.avalanche.totalInterest, color: 'bg-amber-400' },
+              { label: 'Capital adeudado', value: result.totalBalance, color: 'bg-[#163A5F]' },
+              { label: 'Intereses APR totales', value: result.avalanche.totalInterest, color: 'bg-[#B45309]' },
             ]}
           />
 
@@ -202,9 +208,9 @@ export default function CreditCardsAprCalculator() {
             title="Intereses totales: Avalancha vs. Bola de Nieve vs. Solo Mínimos"
             formatValue={formatCurrency}
             items={[
-              { label: `Avalancha (${result.avalanche.months} m)`, value: result.avalanche.totalInterest, color: 'bg-indigo-500' },
-              { label: `Bola de Nieve (${result.snowball.months} m)`, value: result.snowball.totalInterest, color: 'bg-amber-400' },
-              { label: `Solo mínimos (${result.baselineMinOnly.months} m)`, value: result.baselineMinOnly.totalInterest, color: 'bg-rose-400' },
+              { label: `Avalancha (${result.avalanche.months} m)`, value: result.avalanche.totalInterest, color: 'bg-[#1F6E4A]' },
+              { label: `Bola de Nieve (${result.snowball.months} m)`, value: result.snowball.totalInterest, color: 'bg-[#163A5F]' },
+              { label: `Solo mínimos (${result.baselineMinOnly.months} m)`, value: result.baselineMinOnly.totalInterest, color: 'bg-[#9F1239]' },
             ]}
           />
         </div>

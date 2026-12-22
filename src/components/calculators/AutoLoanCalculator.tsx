@@ -40,13 +40,13 @@ export default function AutoLoanCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-4 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="auto-price" class="text-sm font-semibold text-[#0B1528]">
+            <label for="auto-price" class="text-sm font-semibold text-[#14181F]">
               Precio del vehículo (USD)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
               {formatCurrency(result.price)}
             </span>
           </div>
@@ -58,13 +58,13 @@ export default function AutoLoanCalculator() {
             step={500}
             value={vehiclePrice}
             onInput={(e) => setVehiclePrice(Number((e.target as HTMLInputElement).value))}
-            class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <label for="auto-down" class="block text-xs font-semibold text-[#0B1528]">Down payment ($)</label>
+            <label for="auto-down" class="block text-xs font-semibold text-[#14181F]">Down payment ($)</label>
             <input
               id="auto-down"
               type="number"
@@ -73,11 +73,11 @@ export default function AutoLoanCalculator() {
               step={250}
               value={downPayment}
               onInput={(e) => setDownPayment(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="auto-trade" class="block text-xs font-semibold text-[#0B1528]">Trade-in ($)</label>
+            <label for="auto-trade" class="block text-xs font-semibold text-[#14181F]">Trade-in ($)</label>
             <input
               id="auto-trade"
               type="number"
@@ -86,14 +86,14 @@ export default function AutoLoanCalculator() {
               step={250}
               value={tradeInValue}
               onInput={(e) => setTradeInValue(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-3">
           <div>
-            <label for="auto-term" class="block text-xs font-semibold text-[#0B1528]">Plazo (meses)</label>
+            <label for="auto-term" class="block text-xs font-semibold text-[#14181F]">Plazo (meses)</label>
             <input
               id="auto-term"
               type="number"
@@ -102,11 +102,11 @@ export default function AutoLoanCalculator() {
               step={12}
               value={termMonths}
               onInput={(e) => setTermMonths(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="auto-apr" class="block text-xs font-semibold text-[#0B1528]">APR (%)</label>
+            <label for="auto-apr" class="block text-xs font-semibold text-[#14181F]">APR (%)</label>
             <input
               id="auto-apr"
               type="number"
@@ -115,11 +115,11 @@ export default function AutoLoanCalculator() {
               step={0.1}
               value={aprPercent}
               onInput={(e) => setAprPercent(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="auto-tax" class="block text-xs font-semibold text-[#0B1528]">Sales Tax (%)</label>
+            <label for="auto-tax" class="block text-xs font-semibold text-[#14181F]">Sales Tax (%)</label>
             <input
               id="auto-tax"
               type="number"
@@ -128,33 +128,39 @@ export default function AutoLoanCalculator() {
               step={0.25}
               value={salesTaxPct}
               onInput={(e) => setSalesTaxPct(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#163A5F] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
-              Auto Loan · {result.n} meses ({formatPercent(aprPercent)} APR)
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
+              Auto Loan · {result.n} meses (<span class="font-mono">{formatPercent(aprPercent)}</span> APR)
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
               Financiado: {formatCurrency(result.financedAmount)}
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Cuota mensual estimada</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Cuota mensual estimada</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.monthlyPayment)}/mes
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Intereses totales del préstamo</p>
-              <p class="text-xl font-bold text-white tabular-nums">
+              <p class="text-xs text-[#4B5563]">Intereses totales del préstamo</p>
+              <p class="font-mono text-xl font-semibold text-[#14181F] tabular-nums">
                 {formatCurrency(result.totalInterest)}
               </p>
             </div>
@@ -164,9 +170,9 @@ export default function AutoLoanCalculator() {
             title="Costo total del vehículo financiado"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Enganche + Trade-in', value: result.down + result.trade, color: 'bg-indigo-500' },
-              { label: 'Principal financiado', value: result.financedAmount, color: 'bg-slate-300' },
-              { label: 'Intereses totales', value: result.totalInterest, color: 'bg-amber-400' },
+              { label: 'Enganche + Trade-in', value: result.down + result.trade, color: 'bg-[#1F6E4A]' },
+              { label: 'Principal financiado', value: result.financedAmount, color: 'bg-[#163A5F]' },
+              { label: 'Intereses totales', value: result.totalInterest, color: 'bg-[#B45309]' },
             ]}
           />
         </div>

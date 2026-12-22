@@ -55,13 +55,13 @@ export default function MortgageUsCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-4 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="us-home-price" class="text-sm font-semibold text-[#0B1528]">
+            <label for="us-home-price" class="text-sm font-semibold text-[#14181F]">
               Precio de la vivienda (USD)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
               {formatCurrency(result.price)}
             </span>
           </div>
@@ -73,7 +73,7 @@ export default function MortgageUsCalculator() {
             step={5000}
             value={homePrice}
             onInput={(e) => setHomePrice(Number((e.target as HTMLInputElement).value))}
-            class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
           <input
             type="range"
@@ -89,7 +89,7 @@ export default function MortgageUsCalculator() {
 
         <div class="grid gap-3 sm:grid-cols-3">
           <div>
-            <label for="us-down-pct" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-down-pct" class="block text-xs font-semibold text-[#14181F]">
               Down payment (%)
             </label>
             <input
@@ -100,11 +100,11 @@ export default function MortgageUsCalculator() {
               step={1}
               value={downPaymentPct}
               onInput={(e) => setDownPaymentPct(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="us-term-years" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-term-years" class="block text-xs font-semibold text-[#14181F]">
               Plazo (años)
             </label>
             <input
@@ -115,11 +115,11 @@ export default function MortgageUsCalculator() {
               step={5}
               value={termYears}
               onInput={(e) => setTermYears(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="us-mortgage-rate" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-mortgage-rate" class="block text-xs font-semibold text-[#14181F]">
               Tasa APR (%)
             </label>
             <input
@@ -130,14 +130,14 @@ export default function MortgageUsCalculator() {
               step={0.1}
               value={interestRate}
               onInput={(e) => setInterestRate(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-3">
           <div>
-            <label for="us-prop-tax" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-prop-tax" class="block text-xs font-semibold text-[#14181F]">
               Property Tax/año ($)
             </label>
             <input
@@ -148,11 +148,11 @@ export default function MortgageUsCalculator() {
               step={100}
               value={propertyTaxAnnual}
               onInput={(e) => setPropertyTaxAnnual(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="us-home-ins" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-home-ins" class="block text-xs font-semibold text-[#14181F]">
               Seguro/año ($)
             </label>
             <input
@@ -163,11 +163,11 @@ export default function MortgageUsCalculator() {
               step={50}
               value={homeInsuranceAnnual}
               onInput={(e) => setHomeInsuranceAnnual(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="us-hoa" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="us-hoa" class="block text-xs font-semibold text-[#14181F]">
               HOA/mes ($)
             </label>
             <input
@@ -178,33 +178,39 @@ export default function MortgageUsCalculator() {
               step={10}
               value={hoaMonthly}
               onInput={(e) => setHoaMonthly(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#163A5F] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
               Pago mensual total estimado (PITI + HOA{result.hasPmi ? ' + PMI' : ''})
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
               Préstamo: {formatCurrency(result.loanAmount)}
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Mensualidad total estimada</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Mensualidad total estimada</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.totalMonthly)}/mes
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Ingreso bruto sugerido (28% DTI)</p>
-              <p class="text-xl font-bold text-white tabular-nums">
+              <p class="text-xs text-[#4B5563]">Ingreso bruto sugerido (28% DTI)</p>
+              <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                 {formatCurrency(result.recommendedGrossIncomeMonthly)}/mes
               </p>
             </div>
@@ -214,34 +220,34 @@ export default function MortgageUsCalculator() {
             title="Desglose mensual del pago hipotecario"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Principal & Interest', value: result.monthlyPI, color: 'bg-indigo-500' },
-              { label: 'Property Tax + Insurance', value: result.monthlyTax + result.monthlyIns, color: 'bg-amber-400' },
-              { label: 'HOA + PMI', value: result.monthlyHoa + result.monthlyPmi, color: 'bg-rose-400' },
+              { label: 'Principal & Interest', value: result.monthlyPI, color: 'bg-[#163A5F]' },
+              { label: 'Property Tax + Insurance', value: result.monthlyTax + result.monthlyIns, color: 'bg-[#1F6E4A]' },
+              { label: 'HOA + PMI', value: result.monthlyHoa + result.monthlyPmi, color: 'bg-[#B45309]' },
             ]}
           />
 
           <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Principal + Interest</p>
-              <p class="mt-1 text-sm font-bold text-white tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Principal + Interest</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#14181F] tabular-nums">
                 {formatCurrency(result.monthlyPI)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Taxes + Insurance</p>
-              <p class="mt-1 text-sm font-bold text-amber-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Taxes + Insurance</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#1F6E4A] tabular-nums">
                 {formatCurrency(result.monthlyTax + result.monthlyIns)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">PMI {result.hasPmi ? '(<20%)' : '(Exento)'}</p>
-              <p class="mt-1 text-sm font-bold text-rose-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">PMI {result.hasPmi ? '(<20%)' : '(Exento)'}</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#9F1239] tabular-nums">
                 {formatCurrency(result.monthlyPmi)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Intereses {result.years} años</p>
-              <p class="mt-1 text-sm font-bold text-indigo-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Intereses {result.years} años</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#163A5F] tabular-nums">
                 {formatCurrency(result.totalInterest)}
               </p>
             </div>
@@ -252,8 +258,8 @@ export default function MortgageUsCalculator() {
           title="Amortización acumulada por hitos (Capital vs. Interés)"
           principalLabel="Capital amortizado"
           interestLabel="Intereses pagados"
-          principalColor="#4F46E5"
-          interestColor="#D97706"
+          principalColor="#163A5F"
+          interestColor="#B45309"
           formatValue={formatCurrency}
           data={[1, 5, 10, 15, 20, 25, 30]
             .filter((y) => y <= result.years)

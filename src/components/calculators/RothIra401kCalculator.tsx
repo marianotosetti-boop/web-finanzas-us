@@ -52,10 +52,10 @@ export default function RothIra401kCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-4 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <label for="ret-age-now" class="block text-xs font-semibold text-[#0B1528]">Edad actual</label>
+            <label for="ret-age-now" class="block text-xs font-semibold text-[#14181F]">Edad actual</label>
             <input
               id="ret-age-now"
               type="number"
@@ -63,11 +63,11 @@ export default function RothIra401kCalculator() {
               max={75}
               value={currentAge}
               onInput={(e) => setCurrentAge(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="ret-age-target" class="block text-xs font-semibold text-[#0B1528]">Edad de retiro</label>
+            <label for="ret-age-target" class="block text-xs font-semibold text-[#14181F]">Edad de retiro</label>
             <input
               id="ret-age-target"
               type="number"
@@ -75,14 +75,14 @@ export default function RothIra401kCalculator() {
               max={80}
               value={retirementAge}
               onInput={(e) => setRetirementAge(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <label for="ret-balance" class="block text-xs font-semibold text-[#0B1528]">Saldo inicial ($)</label>
+            <label for="ret-balance" class="block text-xs font-semibold text-[#14181F]">Saldo inicial ($)</label>
             <input
               id="ret-balance"
               type="number"
@@ -91,11 +91,11 @@ export default function RothIra401kCalculator() {
               step={1000}
               value={currentBalance}
               onInput={(e) => setCurrentBalance(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="ret-salary" class="block text-xs font-semibold text-[#0B1528]">Salario anual ($)</label>
+            <label for="ret-salary" class="block text-xs font-semibold text-[#14181F]">Salario anual ($)</label>
             <input
               id="ret-salary"
               type="number"
@@ -104,14 +104,14 @@ export default function RothIra401kCalculator() {
               step={1000}
               value={annualSalary}
               onInput={(e) => setAnnualSalary(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <label for="ret-401k-pct" class="block text-xs font-semibold text-[#0B1528]">Tu aporte 401(k) (%)</label>
+            <label for="ret-401k-pct" class="block text-xs font-semibold text-[#14181F]">Tu aporte 401(k) (%)</label>
             <input
               id="ret-401k-pct"
               type="number"
@@ -120,11 +120,11 @@ export default function RothIra401kCalculator() {
               step={0.5}
               value={employeeContribPct}
               onInput={(e) => setEmployeeContribPct(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="ret-match-pct" class="block text-xs font-semibold text-[#0B1528]">Employer Match (%)</label>
+            <label for="ret-match-pct" class="block text-xs font-semibold text-[#14181F]">Employer Match (%)</label>
             <input
               id="ret-match-pct"
               type="number"
@@ -133,14 +133,14 @@ export default function RothIra401kCalculator() {
               step={0.5}
               value={employerMatchPct}
               onInput={(e) => setEmployerMatchPct(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <label for="ret-roth-m" class="block text-xs font-semibold text-[#0B1528]">Aporte Roth IRA ($/mes)</label>
+            <label for="ret-roth-m" class="block text-xs font-semibold text-[#14181F]">Aporte Roth IRA ($/mes)</label>
             <input
               id="ret-roth-m"
               type="number"
@@ -149,11 +149,11 @@ export default function RothIra401kCalculator() {
               step={25}
               value={rothMonthly}
               onInput={(e) => setRothMonthly(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
           <div>
-            <label for="ret-return" class="block text-xs font-semibold text-[#0B1528]">Retorno anual est. (%)</label>
+            <label for="ret-return" class="block text-xs font-semibold text-[#14181F]">Retorno anual est. (%)</label>
             <input
               id="ret-return"
               type="number"
@@ -162,33 +162,39 @@ export default function RothIra401kCalculator() {
               step={0.5}
               value={annualReturnPct}
               onInput={(e) => setAnnualReturnPct(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
           </div>
         </div>
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#1F6E4A] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
               Proyección a los {result.ageRet} años ({result.years} años)
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
               Retorno: {formatPercent(annualReturnPct)} anual
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Patrimonio proyectado al retiro</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Patrimonio proyectado al retiro</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.finalBalance)}
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Ingreso mensual est. (Regla 4%)</p>
-              <p class="text-xl font-bold text-white tabular-nums">
+              <p class="text-xs text-[#4B5563]">Ingreso mensual est. (Regla 4%)</p>
+              <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                 {formatCurrency(result.safeWithdrawalMonthly4Pct)}/mes
               </p>
             </div>
@@ -198,10 +204,10 @@ export default function RothIra401kCalculator() {
             title="Composición de tu fondo de retiro"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Saldo inicial', value: result.startBal, color: 'bg-slate-300' },
-              { label: 'Tus aportaciones', value: result.totalEmployeeOnly, color: 'bg-indigo-500' },
-              { label: 'Employer Match (gratis)', value: result.totalEmployerMatch, color: 'bg-emerald-400' },
-              { label: 'Interés compuesto', value: result.totalGrowth, color: 'bg-amber-400' },
+              { label: 'Saldo inicial', value: result.startBal, color: 'bg-[#64748B]' },
+              { label: 'Tus aportaciones', value: result.totalEmployeeOnly, color: 'bg-[#163A5F]' },
+              { label: 'Employer Match (gratis)', value: result.totalEmployerMatch, color: 'bg-[#1F6E4A]' },
+              { label: 'Interés compuesto', value: result.totalGrowth, color: 'bg-[#B45309]' },
             ]}
           />
         </div>

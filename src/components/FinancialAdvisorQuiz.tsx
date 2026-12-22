@@ -207,15 +207,15 @@ export default function FinancialAdvisorQuiz() {
   }, [isCompleted, recommendation.affiliateCategory]);
 
   return (
-    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-8">
+    <div class="editorial-card rounded-2xl p-5 sm:p-8">
       <div class="mb-6">
-        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+        <div class="flex items-center justify-between text-xs font-semibold text-[#4B5563]">
           <span>{isCompleted ? 'Diagnóstico completado' : `Paso ${step} de 4`}</span>
-          <span class="tabular-nums text-indigo-700">{Math.round(progressPct)}%</span>
+          <span class="font-mono tabular-nums text-[#163A5F]">{Math.round(progressPct)}%</span>
         </div>
-        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+        <div class="mt-2 h-2 w-full overflow-hidden rounded-full bg-[#F1EFEA]">
           <div
-            class="h-full rounded-full bg-indigo-600 transition-all duration-300 ease-out"
+            class="h-full rounded-full bg-[#163A5F] transition-all duration-300 ease-out"
             style={{ width: `${progressPct}%` }}
           />
         </div>
@@ -223,10 +223,10 @@ export default function FinancialAdvisorQuiz() {
 
       {step === 1 && (
         <div>
-          <h2 class="font-display text-xl font-bold text-[#0B1528] sm:text-2xl">
+          <h2 class="font-heading text-xl font-bold text-[#14181F] sm:text-2xl">
             1. ¿Cuál es tu principal objetivo financiero en EE. UU. hoy?
           </h2>
-          <p class="mt-1 text-sm text-slate-500">
+          <p class="mt-1 text-sm text-[#4B5563]">
             Personalizaremos la calculadora en dólares (USD), los parámetros sugeridos y la guía ideal.
           </p>
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -238,12 +238,12 @@ export default function FinancialAdvisorQuiz() {
                   setGoal(item.id);
                   setStep(2);
                 }}
-                class={`cursor-pointer rounded-xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-sm ${
-                  goal === item.id ? 'border-indigo-500 bg-indigo-50/50' : 'border-[#E2E8F0] bg-slate-50/50'
+                class={`editorial-card-hover cursor-pointer rounded-xl border p-4 text-left ${
+                  goal === item.id ? 'border-[#163A5F] bg-[#EEF3F8]' : 'border-[#E5E2DA] bg-[#F1EFEA]'
                 }`}
               >
-                <p class="text-sm font-bold text-[#0B1528]">{item.title}</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+                <p class="text-sm font-bold text-[#14181F]">{item.title}</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">{item.desc}</p>
               </button>
             ))}
           </div>
@@ -252,10 +252,10 @@ export default function FinancialAdvisorQuiz() {
 
       {step === 2 && (
         <div>
-          <h2 class="font-display text-xl font-bold text-[#0B1528] sm:text-2xl">
+          <h2 class="font-heading text-xl font-bold text-[#14181F] sm:text-2xl">
             2. ¿Qué monto en USD manejas para esta meta?
           </h2>
-          <p class="mt-1 text-sm text-slate-500">
+          <p class="mt-1 text-sm text-[#4B5563]">
             Usaremos este rango como referencia inicial en dólares estadounidenses.
           </p>
           <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -267,16 +267,16 @@ export default function FinancialAdvisorQuiz() {
                   setAmount(item.value);
                   setStep(3);
                 }}
-                class={`cursor-pointer rounded-xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-sm ${
-                  amount === item.value ? 'border-indigo-500 bg-indigo-50/50' : 'border-[#E2E8F0] bg-slate-50/50'
+                class={`editorial-card-hover cursor-pointer rounded-xl border p-4 text-left ${
+                  amount === item.value ? 'border-[#163A5F] bg-[#EEF3F8]' : 'border-[#E5E2DA] bg-[#F1EFEA]'
                 }`}
               >
-                <p class="font-display text-base font-extrabold text-[#0B1528] tabular-nums">{item.label}</p>
-                <p class="mt-1 text-xs text-slate-500">{item.sublabel}</p>
+                <p class="font-mono text-base font-semibold text-[#14181F] tabular-nums">{item.label}</p>
+                <p class="mt-1 text-xs text-[#4B5563]">{item.sublabel}</p>
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(1)} class="mt-5 cursor-pointer text-xs font-semibold text-slate-500 hover:text-[#0B1528]">
+          <button type="button" onClick={() => setStep(1)} class="mt-5 cursor-pointer text-xs font-semibold text-[#4B5563] hover:text-[#14181F]">
             ← Volver al paso anterior
           </button>
         </div>
@@ -284,7 +284,7 @@ export default function FinancialAdvisorQuiz() {
 
       {step === 3 && (
         <div>
-          <h2 class="font-display text-xl font-bold text-[#0B1528] sm:text-2xl">
+          <h2 class="font-heading text-xl font-bold text-[#14181F] sm:text-2xl">
             3. ¿En qué horizonte de tiempo planeas lograrlo?
           </h2>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
@@ -296,16 +296,16 @@ export default function FinancialAdvisorQuiz() {
                   setHorizon(item.id);
                   setStep(4);
                 }}
-                class={`cursor-pointer rounded-xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-sm ${
-                  horizon === item.id ? 'border-indigo-500 bg-indigo-50/50' : 'border-[#E2E8F0] bg-slate-50/50'
+                class={`editorial-card-hover cursor-pointer rounded-xl border p-4 text-left ${
+                  horizon === item.id ? 'border-[#163A5F] bg-[#EEF3F8]' : 'border-[#E5E2DA] bg-[#F1EFEA]'
                 }`}
               >
-                <p class="text-sm font-bold text-[#0B1528]">{item.title}</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+                <p class="text-sm font-bold text-[#14181F]">{item.title}</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">{item.desc}</p>
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(2)} class="mt-5 cursor-pointer text-xs font-semibold text-slate-500 hover:text-[#0B1528]">
+          <button type="button" onClick={() => setStep(2)} class="mt-5 cursor-pointer text-xs font-semibold text-[#4B5563] hover:text-[#14181F]">
             ← Volver al paso anterior
           </button>
         </div>
@@ -313,7 +313,7 @@ export default function FinancialAdvisorQuiz() {
 
       {step === 4 && (
         <div>
-          <h2 class="font-display text-xl font-bold text-[#0B1528] sm:text-2xl">
+          <h2 class="font-heading text-xl font-bold text-[#14181F] sm:text-2xl">
             4. ¿Qué prioridad pesa más en tu decisión?
           </h2>
           <div class="mt-5 grid gap-3 sm:grid-cols-3">
@@ -325,16 +325,16 @@ export default function FinancialAdvisorQuiz() {
                   setPriority(item.id);
                   setStep(5);
                 }}
-                class={`cursor-pointer rounded-xl border p-4 text-left transition-all hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50/40 hover:shadow-sm ${
-                  priority === item.id ? 'border-indigo-500 bg-indigo-50/50' : 'border-[#E2E8F0] bg-slate-50/50'
+                class={`editorial-card-hover cursor-pointer rounded-xl border p-4 text-left ${
+                  priority === item.id ? 'border-[#163A5F] bg-[#EEF3F8]' : 'border-[#E5E2DA] bg-[#F1EFEA]'
                 }`}
               >
-                <p class="text-sm font-bold text-[#0B1528]">{item.title}</p>
-                <p class="mt-1 text-xs leading-relaxed text-slate-500">{item.desc}</p>
+                <p class="text-sm font-bold text-[#14181F]">{item.title}</p>
+                <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">{item.desc}</p>
               </button>
             ))}
           </div>
-          <button type="button" onClick={() => setStep(3)} class="mt-5 cursor-pointer text-xs font-semibold text-slate-500 hover:text-[#0B1528]">
+          <button type="button" onClick={() => setStep(3)} class="mt-5 cursor-pointer text-xs font-semibold text-[#4B5563] hover:text-[#14181F]">
             ← Volver al paso anterior
           </button>
         </div>
@@ -342,27 +342,27 @@ export default function FinancialAdvisorQuiz() {
 
       {isCompleted && (
         <div class="space-y-6">
-          <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-6 text-white shadow-sm">
-            <span class="inline-flex items-center rounded-full bg-amber-500/15 px-3 py-1 text-[11px] font-semibold tracking-wider text-amber-300 uppercase ring-1 ring-amber-400/30">
+          <div class="rounded-2xl border border-[#E5E2DA] border-t-4 border-t-[#163A5F] bg-[#F1EFEA] p-6">
+            <span class="inline-flex items-center rounded-full bg-[#ECF5F0] px-3 py-1 text-[11px] font-semibold tracking-wider text-[#1F6E4A] uppercase ring-1 ring-[#D4E7DC]">
               Plan de Acción Personalizado (US)
             </span>
-            <h2 class="font-display mt-3 text-xl font-extrabold text-white sm:text-2xl">
+            <h2 class="font-heading mt-3 text-xl font-bold text-[#14181F] sm:text-2xl">
               {recommendation.headline}
             </h2>
-            <p class="mt-2 text-sm leading-relaxed text-slate-300">
+            <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">
               {recommendation.summary}
             </p>
 
-            <div class="mt-5 grid gap-3 border-t border-slate-800 pt-5 sm:grid-cols-2">
-              <div class="rounded-xl bg-slate-800/80 p-4">
-                <p class="text-[11px] text-slate-400">{recommendation.metricLabel}</p>
-                <p class="font-display mt-1 text-2xl font-extrabold text-amber-400 tabular-nums sm:text-3xl">
+            <div class="mt-5 grid gap-3 border-t border-[#E5E2DA] pt-5 sm:grid-cols-2">
+              <div class="rounded-xl border border-[#E5E2DA] bg-white p-4">
+                <p class="text-[11px] font-medium text-[#4B5563]">{recommendation.metricLabel}</p>
+                <p class="font-mono mt-1 text-2xl font-semibold text-[#1F6E4A] tabular-nums sm:text-3xl">
                   {recommendation.metricValue}
                 </p>
               </div>
-              <div class="rounded-xl bg-slate-800/80 p-4">
-                <p class="text-[11px] text-slate-400">{recommendation.secondaryLabel}</p>
-                <p class="font-display mt-1 text-2xl font-extrabold text-white tabular-nums sm:text-3xl">
+              <div class="rounded-xl border border-[#E5E2DA] bg-white p-4">
+                <p class="text-[11px] font-medium text-[#4B5563]">{recommendation.secondaryLabel}</p>
+                <p class="font-mono mt-1 text-2xl font-semibold text-[#163A5F] tabular-nums sm:text-3xl">
                   {recommendation.secondaryValue}
                 </p>
               </div>
@@ -371,14 +371,14 @@ export default function FinancialAdvisorQuiz() {
             <div class="mt-6 flex flex-wrap gap-3">
               <a
                 href={recommendation.calculatorHref}
-                class="inline-flex items-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-[#0B1528] shadow-xs transition hover:bg-amber-400"
+                class="inline-flex items-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
               >
                 {recommendation.calculatorLabel}
                 <span aria-hidden="true">→</span>
               </a>
               <a
                 href={recommendation.guideHref}
-                class="inline-flex items-center rounded-xl border border-slate-700 bg-white/5 px-4 py-3 text-sm font-semibold text-slate-200 transition hover:bg-white/10"
+                class="inline-flex items-center rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 text-sm font-semibold text-[#14181F] transition-colors hover:border-[#163A5F] hover:text-[#163A5F]"
               >
                 {recommendation.guideLabel}
               </a>
@@ -386,11 +386,11 @@ export default function FinancialAdvisorQuiz() {
           </div>
 
           <div class="flex items-center justify-between">
-            <p class="text-xs text-slate-500">¿Quieres probar otro escenario u objetivo?</p>
+            <p class="text-xs text-[#4B5563]">¿Quieres probar otro escenario u objetivo?</p>
             <button
               type="button"
               onClick={() => setStep(1)}
-              class="cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-[#0B1528] transition hover:bg-slate-100"
+              class="cursor-pointer rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-1.5 text-xs font-semibold text-[#14181F] transition hover:bg-[#E5E2DA]"
             >
               Reiniciar diagnóstico
             </button>

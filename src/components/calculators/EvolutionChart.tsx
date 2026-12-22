@@ -21,7 +21,7 @@ export default function EvolutionChart({
   principalLabel,
   interestLabel,
   principalColor = '#64748B',
-  interestColor = '#4F46E5',
+  interestColor = '#163A5F',
   data,
   formatValue,
 }: EvolutionChartProps) {
@@ -39,10 +39,10 @@ export default function EvolutionChart({
   const barW = Math.min(26, Math.max(10, groupW * 0.55));
 
   return (
-    <div class="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+    <div class="editorial-card rounded-2xl p-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h3 class="text-sm font-bold text-[#0B1528]">{title}</h3>
-        <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-600">
+        <h3 class="text-sm font-bold text-[#14181F]">{title}</h3>
+        <div class="flex items-center gap-3 text-[11px] font-semibold text-[#4B5563]">
           <span class="flex items-center gap-1.5">
             <span class="h-2.5 w-2.5 rounded-xs" style={{ backgroundColor: principalColor }} />
             {principalLabel}
@@ -55,16 +55,16 @@ export default function EvolutionChart({
       </div>
 
       {selected && (
-        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs">
-          <span class="font-bold text-[#0B1528]">{selected.label}</span>
-          <div class="flex flex-wrap items-center gap-3 tabular-nums">
-            <span class="text-slate-600">
-              {principalLabel}: <strong class="text-[#0B1528]">{formatValue(selected.principal)}</strong>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-xs">
+          <span class="font-bold text-[#14181F]">{selected.label}</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="text-[#4B5563]">
+              {principalLabel}: <strong class="font-mono text-[#14181F] tabular-nums">{formatValue(selected.principal)}</strong>
             </span>
-            <span class="text-slate-600">
-              {interestLabel}: <strong style={{ color: interestColor }}>{formatValue(selected.interest)}</strong>
+            <span class="text-[#4B5563]">
+              {interestLabel}: <strong class="font-mono tabular-nums" style={{ color: interestColor }}>{formatValue(selected.interest)}</strong>
             </span>
-            <span class="font-bold text-[#0B1528]">
+            <span class="font-mono font-bold text-[#14181F] tabular-nums">
               Total: {formatValue(selected.principal + selected.interest)}
             </span>
           </div>
@@ -84,7 +84,7 @@ export default function EvolutionChart({
             x2={w}
             y1={h * (1 - frac)}
             y2={h * (1 - frac)}
-            stroke="#E2E8F0"
+            stroke="#E5E2DA"
             stroke-width="1"
           />
         ))}
@@ -110,7 +110,7 @@ export default function EvolutionChart({
                   width={barW + 8}
                   height={h + 20}
                   rx={6}
-                  fill="#F1F5F9"
+                  fill="#F1EFEA"
                 />
               )}
               <rect
@@ -135,7 +135,7 @@ export default function EvolutionChart({
                 x={xCenter}
                 y={h + 15}
                 text-anchor="middle"
-                class={`text-[10px] font-semibold ${isSel ? 'fill-[#0B1528]' : 'fill-slate-400'}`}
+                class={`text-[10px] font-semibold ${isSel ? 'fill-[#14181F]' : 'fill-[#4B5563]'}`}
               >
                 {pt.label}
               </text>

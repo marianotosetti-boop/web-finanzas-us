@@ -13,18 +13,18 @@ const webhookUrl = (siteConfig as { rateAlertWebhookUrl?: string }).rateAlertWeb
   aria-label="Alertas de tasas y ofertas"
   data-rate-alert-card
   data-webhook-url={webhookUrl}
-  class="no-print mt-8 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6"
+  class="editorial-card reveal no-print mt-10 rounded-2xl p-5 sm:p-6"
 >
   <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
     <div class="max-w-md">
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-2.5 py-0.5 text-[11px] font-semibold text-indigo-700 ring-1 ring-indigo-200">
-        <span class="h-1.5 w-1.5 rounded-full bg-indigo-600" aria-hidden="true"></span>
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-[#ECF5F0] px-2.5 py-0.5 text-[11px] font-semibold text-[#1F6E4A] ring-1 ring-[#D4E7DC]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#1F6E4A]" aria-hidden="true"></span>
         Alertas gratuitas · Estados Unidos
       </span>
-      <h2 class="font-display mt-2 text-base font-bold text-[#0B1528] sm:text-lg">
+      <h2 class="font-display mt-2 text-base font-bold text-[#14181F] sm:text-lg">
         Recibe alertas cuando cambien las tasas y mejores ofertas
       </h2>
-      <p class="mt-1 text-xs leading-relaxed text-slate-500">
+      <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">
         Te avisamos únicamente cuando la Fed mueva tasas de HYSA, hipotecas o mejores tarjetas en EE. UU.
       </p>
     </div>
@@ -37,14 +37,14 @@ const webhookUrl = (siteConfig as { rateAlertWebhookUrl?: string }).rateAlertWeb
         name="email"
         required
         placeholder="tu@correo.com"
-        class="w-full flex-1 rounded-xl border border-slate-300 bg-slate-50/60 px-3.5 py-2.5 text-sm text-[#0B1528] placeholder:text-slate-400 focus:border-indigo-500 focus:bg-white focus:outline-none"
+        class="w-full flex-1 rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2.5 text-sm text-[#14181F] placeholder:text-[#4B5563]/70 focus:border-[#163A5F] focus:bg-white focus:outline-none"
       />
 
       <label class="sr-only" for="rate-alert-interest-us">Categoría de interés</label>
       <select
         id="rate-alert-interest-us"
         name="interest"
-        class="rounded-xl border border-slate-300 bg-slate-50/60 px-3 py-2.5 text-sm font-medium text-[#0B1528] focus:border-indigo-500 focus:bg-white focus:outline-none"
+        class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2.5 text-sm font-medium text-[#14181F] focus:border-[#163A5F] focus:bg-white focus:outline-none"
       >
         <option value="Ahorro e Inversión" selected={defaultInterest === 'Ahorro e Inversión'}>
           Ahorro e Inversión
@@ -59,7 +59,7 @@ const webhookUrl = (siteConfig as { rateAlertWebhookUrl?: string }).rateAlertWeb
 
       <button
         type="submit"
-        class="shrink-0 cursor-pointer rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition hover:bg-indigo-700"
+        class="shrink-0 cursor-pointer rounded-xl bg-[#163A5F] px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
       >
         Suscribirme
       </button>
@@ -105,7 +105,7 @@ const webhookUrl = (siteConfig as { rateAlertWebhookUrl?: string }).rateAlertWeb
         } catch {}
 
         feedback.textContent = '¡Listo! Te avisaremos ante cambios relevantes en tasas';
-        feedback.className = 'mt-3 text-xs font-semibold text-indigo-700';
+        feedback.className = 'mt-3 text-xs font-semibold text-[#1F6E4A]';
         if (emailInput) emailInput.value = '';
 
         if (webhookUrl && webhookUrl.startsWith('http')) {

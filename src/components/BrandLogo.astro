@@ -17,22 +17,22 @@ const textSize = size === 'sm' ? 'text-base' : 'text-lg';
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
   >
-    <rect width="40" height="40" rx="10" fill={variant === 'dark' ? '#172A4F' : '#0B1528'} />
-    <rect x="8.5" y="21" width="5" height="9.5" rx="1.8" fill="#6366F1" opacity="0.8" />
-    <rect x="16.5" y="15.5" width="5" height="15" rx="1.8" fill="#818CF8" />
-    <rect x="24.5" y="10" width="5" height="20.5" rx="1.8" fill="#F59E0B" />
-    <circle cx="27" cy="7.2" r="2" fill="#FBBF24" />
+    <rect width="40" height="40" rx="10" fill={variant === 'dark' ? '#0F2944' : '#163A5F'} />
+    <rect x="8.5" y="21" width="5" height="9.5" rx="1.8" fill="#FFFFFF" opacity="0.45" />
+    <rect x="16.5" y="15.5" width="5" height="15" rx="1.8" fill="#FFFFFF" opacity="0.75" />
+    <rect x="24.5" y="10" width="5" height="20.5" rx="1.8" fill="#1F6E4A" />
+    <circle cx="27" cy="7.2" r="2" fill="#ECF5F0" />
   </svg>
 
   <span>
-    <span class={variant === 'dark' ? 'text-white' : 'text-[#0B1528]'}>Foco</span><span class={variant === 'dark' ? 'text-indigo-300' : 'text-indigo-600'}>Financiero</span>
+    <span class={variant === 'dark' ? 'text-white' : 'text-[#14181F]'}>Foco</span><span class={variant === 'dark' ? 'text-[#93B5D6]' : 'text-[#163A5F]'}>Financiero</span>
   </span>
 
   <span
     class={`rounded-md px-1.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${
       variant === 'dark'
-        ? 'bg-amber-500/20 text-amber-300 ring-1 ring-amber-400/35'
-        : 'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-200'
+        ? 'bg-white/15 text-white ring-1 ring-white/25'
+        : 'bg-[#EEF3F8] text-[#163A5F] ring-1 ring-[#D5DFEA]'
     }`}
   >
     US

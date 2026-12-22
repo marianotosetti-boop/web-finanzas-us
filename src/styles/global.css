@@ -1,36 +1,55 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Schibsted Grotesk', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
 :root {
-  --brand-ink: #0B1528;
-  --brand-ink-soft: #132347;
+  --brand-bg: #F7F6F2;
   --brand-surface: #FFFFFF;
-  --brand-canvas: #F8FAFC;
-  --brand-border: #E2E8F0;
-  --brand-accent: #4F46E5;
-  --brand-accent-hover: #4338CA;
-  --brand-accent-soft: #EEF2FF;
-  --brand-accent-border: #C7D2FE;
-  --brand-gold: #D97706;
-  --brand-gold-soft: #FFFBEB;
+  --brand-surface-alt: #F1EFEA;
+  --brand-ink: #14181F;
+  --brand-ink-muted: #4B5563;
+  --brand-border: #E5E2DA;
+  --brand-primary: #163A5F;
+  --brand-primary-hover: #0F2944;
+  --brand-secondary: #1F6E4A;
+  --brand-secondary-soft: #ECF5F0;
+  --brand-primary-soft: #EEF3F8;
+  --brand-card-shadow: 0 1px 2px rgba(20, 24, 31, 0.04);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-family: var(--font-sans);
+    background-color: var(--brand-bg);
+    color: var(--brand-ink);
   }
 
   body {
-    background-color: var(--brand-canvas);
+    background-color: var(--brand-bg);
     color: var(--brand-ink);
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  h1, h2, h3, .font-display {
-    font-family: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
   }
 
   input[type="number"],
+  .font-mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
   table,
   td,
   th {
@@ -45,7 +64,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-accent);
+    outline: 2px solid var(--brand-primary);
     outline-offset: 2px;
   }
 }
@@ -54,23 +73,87 @@
   font-variant-numeric: tabular-nums;
 }
 
-.hero-fintech-grid {
-  background-color: var(--brand-ink);
-  background-image:
-    radial-gradient(circle at 82% 18%, rgba(79, 70, 229, 0.22), transparent 46%),
-    radial-gradient(circle at 15% 85%, rgba(217, 119, 6, 0.14), transparent 52%),
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: auto, auto, 36px 36px, 36px 36px;
+.kpi-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
-/* Estilo limpio para inputs range fintech */
+/* Superficie editorial estándar */
+.editorial-card {
+  background-color: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  box-shadow: var(--brand-card-shadow);
+}
+
+/* Hover refinado para tarjetas clicables */
+.editorial-card-hover {
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-primary);
+  box-shadow: 0 8px 20px rgba(20, 24, 31, 0.06);
+}
+
+.editorial-card-hover .card-img-zoom {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-card-hover:hover .card-img-zoom {
+  transform: scale(1.03);
+}
+
+/* Contenedor de imagen editorial con fallback degradado limpio si falta el archivo */
+.editorial-img-fallback {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--brand-surface-alt);
+  background-image:
+    radial-gradient(circle at 85% 18%, rgba(22, 58, 95, 0.14), transparent 55%),
+    radial-gradient(circle at 14% 82%, rgba(31, 110, 74, 0.12), transparent 55%),
+    linear-gradient(135deg, #F1EFEA 0%, #EAE6DC 55%, #E3EAF1 100%);
+}
+
+/* Scroll reveal sutil */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .editorial-card-hover,
+  .editorial-card-hover:hover,
+  .editorial-card-hover .card-img-zoom,
+  .editorial-card-hover:hover .card-img-zoom {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Estilo limpio para inputs range editorial */
 input[type="range"].fintech-slider {
   -webkit-appearance: none;
   appearance: none;
   height: 0.45rem;
   border-radius: 9999px;
-  background: #cbd5e1;
+  background: #DCD7CC;
   outline: none;
 }
 
@@ -80,25 +163,25 @@ input[type="range"].fintech-slider::-webkit-slider-thumb {
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 9999px;
-  background: var(--brand-accent);
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  background: var(--brand-primary);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(20, 24, 31, 0.25);
   cursor: pointer;
   transition: transform 0.12s ease, background-color 0.12s ease;
 }
 
 input[type="range"].fintech-slider::-webkit-slider-thumb:hover {
   transform: scale(1.08);
-  background: var(--brand-accent-hover);
+  background: var(--brand-primary-hover);
 }
 
 input[type="range"].fintech-slider::-moz-range-thumb {
   width: 1.15rem;
   height: 1.15rem;
   border-radius: 9999px;
-  background: var(--brand-accent);
-  border: 2px solid #ffffff;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.3);
+  background: var(--brand-primary);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 1px 3px rgba(20, 24, 31, 0.25);
   cursor: pointer;
 }
 
@@ -109,8 +192,8 @@ input[type="range"].fintech-slider::-moz-range-thumb {
   }
 
   body {
-    background: #ffffff !important;
-    color: #0f172a !important;
+    background: #FFFFFF !important;
+    color: #14181F !important;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }

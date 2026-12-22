@@ -10,24 +10,24 @@ const { href, ctaLabel, description } = Astro.props;
 
 <section
   aria-label="Ponlo en práctica con números reales"
-  class="no-print mt-8 rounded-2xl border border-slate-800 bg-[#0B1528] p-6 text-white shadow-sm sm:p-7"
+  class="editorial-card reveal no-print mt-10 rounded-2xl border-l-4 border-l-[#163A5F] bg-[#F1EFEA] p-6 sm:p-7"
 >
   <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
     <div class="max-w-xl">
-      <span class="inline-flex items-center rounded-full bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-amber-300 uppercase ring-1 ring-amber-400/30">
+      <span class="inline-flex items-center rounded-full bg-[#ECF5F0] px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-[#1F6E4A] uppercase ring-1 ring-[#D4E7DC]">
         Simulador interactivo US
       </span>
-      <h2 class="mt-2 text-lg font-bold text-white sm:text-xl">
+      <h2 class="mt-2 text-lg font-bold text-[#14181F] sm:text-xl">
         Ponlo en práctica con números reales
       </h2>
-      <p class="mt-1 text-sm leading-relaxed text-slate-300">
+      <p class="mt-1 text-sm leading-relaxed text-[#4B5563]">
         {description}
       </p>
     </div>
 
     <a
       href={href}
-      class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-amber-500 px-5 py-3 text-sm font-bold text-[#0B1528] shadow-sm transition hover:bg-amber-400"
+      class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
     >
       {ctaLabel}
       <span aria-hidden="true">→</span>

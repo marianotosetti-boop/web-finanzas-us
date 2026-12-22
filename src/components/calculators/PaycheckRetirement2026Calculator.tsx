@@ -255,19 +255,19 @@ export default function PaycheckRetirement2026Calculator() {
     <div class="space-y-6">
       <div class="grid gap-6 lg:grid-cols-12">
         {/* PANEL DE INPUTS */}
-        <div class="space-y-5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+        <div class="editorial-card space-y-5 rounded-2xl p-5 sm:p-6 lg:col-span-5">
+          <div class="border-b border-[#E5E2DA] pb-3">
+            <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
               1. Ingresos y Perfil Fiscal IRS 2026
             </span>
           </div>
 
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="pay26-gross" class="text-sm font-semibold text-[#0B1528]">
+              <label for="pay26-gross" class="text-sm font-semibold text-[#14181F]">
                 Salario bruto anual (Gross Salary)
               </label>
-              <span class="text-xs font-bold text-indigo-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
                 {formatCurrencyCompact(sim.grossAnnual)}/año
               </span>
             </div>
@@ -279,7 +279,7 @@ export default function PaycheckRetirement2026Calculator() {
               step={1000}
               value={grossAnnual}
               onInput={(e) => setGrossAnnual(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
             <input
               type="range"
@@ -294,14 +294,14 @@ export default function PaycheckRetirement2026Calculator() {
           </div>
 
           <div>
-            <label for="pay26-state" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="pay26-state" class="block text-xs font-semibold text-[#14181F]">
               Estado de residencia (50 estados + DC)
             </label>
             <select
               id="pay26-state"
               value={stateCode}
               onChange={(e) => setStateCode((e.target as HTMLSelectElement).value)}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-[#0B1528]"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2.5 text-xs font-semibold text-[#14181F] focus:border-[#163A5F] focus:bg-white focus:outline-none"
             >
               {US_STATES_2026.map((st) => (
                 <option key={st.code} value={st.code}>
@@ -318,15 +318,15 @@ export default function PaycheckRetirement2026Calculator() {
 
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
-              <span class="block text-xs font-semibold text-[#0B1528]">Filing Status (IRS)</span>
+              <span class="block text-xs font-semibold text-[#14181F]">Filing Status (IRS)</span>
               <div class="mt-1.5 grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setFilingStatus('single')}
-                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                     filingStatus === 'single'
-                      ? 'border-indigo-600 bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                   }`}
                 >
                   Single
@@ -334,10 +334,10 @@ export default function PaycheckRetirement2026Calculator() {
                 <button
                   type="button"
                   onClick={() => setFilingStatus('married_joint')}
-                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                     filingStatus === 'married_joint'
-                      ? 'border-indigo-600 bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                   }`}
                 >
                   Married Joint
@@ -346,14 +346,14 @@ export default function PaycheckRetirement2026Calculator() {
             </div>
 
             <div>
-              <label for="pay26-freq" class="block text-xs font-semibold text-[#0B1528]">
+              <label for="pay26-freq" class="block text-xs font-semibold text-[#14181F]">
                 Frecuencia de pago
               </label>
               <select
                 id="pay26-freq"
                 value={payFrequency}
                 onChange={(e) => setPayFrequency((e.target as HTMLSelectElement).value as PayFrequency)}
-                class="mt-1.5 w-full rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-[#0B1528]"
+                class="mt-1.5 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-2 text-xs font-semibold text-[#14181F] focus:border-[#163A5F] focus:bg-white focus:outline-none"
               >
                 {PAY_FREQUENCIES.map((freq) => (
                   <option key={freq} value={freq}>
@@ -364,8 +364,8 @@ export default function PaycheckRetirement2026Calculator() {
             </div>
           </div>
 
-          <div class="border-t border-slate-100 pt-4">
-            <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+          <div class="border-t border-[#E5E2DA] pt-4">
+            <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
               2. Aportes Pre-Tax (Reducen tu Impuesto Hoy)
             </span>
           </div>
@@ -373,10 +373,10 @@ export default function PaycheckRetirement2026Calculator() {
           {/* 401(k) Slider */}
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="pay26-401k" class="text-xs font-semibold text-[#0B1528]">
+              <label for="pay26-401k" class="text-xs font-semibold text-[#14181F]">
                 401(k) / 403(b) Pre-Tax (% del sueldo)
               </label>
-              <span class="text-xs font-bold text-indigo-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
                 {k401Percent}% · {formatCurrencyCompact(sim.k401Annual)}/año
               </span>
             </div>
@@ -399,13 +399,13 @@ export default function PaycheckRetirement2026Calculator() {
                 step={0.5}
                 value={k401Percent}
                 onInput={(e) => setK401Percent(Number((e.target as HTMLInputElement).value))}
-                class="w-20 rounded-lg border border-slate-300 px-2.5 py-1.5 text-right text-xs font-bold text-[#0B1528] tabular-nums"
+                class="w-20 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 text-right text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
-            <p class="mt-1 text-[11px] text-slate-500">
-              Tope IRS 2026 empleado: <strong>{formatCurrencyCompact(k401Limit)}</strong>
+            <p class="mt-1 text-[11px] text-[#4B5563]">
+              Tope IRS 2026 empleado: <strong class="font-mono text-[#14181F]">{formatCurrencyCompact(k401Limit)}</strong>
               {sim.k401CappedWarning && (
-                <span class="ml-1 font-semibold text-amber-700">(Limitado al tope anual IRS)</span>
+                <span class="ml-1 font-semibold text-[#B45309]">(Limitado al tope anual IRS)</span>
               )}
             </p>
           </div>
@@ -413,10 +413,10 @@ export default function PaycheckRetirement2026Calculator() {
           {/* HSA Slider */}
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="pay26-hsa" class="text-xs font-semibold text-[#0B1528]">
+              <label for="pay26-hsa" class="text-xs font-semibold text-[#14181F]">
                 Aporte anual HSA (Exento de IRS + FICA)
               </label>
-              <span class="text-xs font-bold text-emerald-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#1F6E4A] tabular-nums">
                 {formatCurrencyCompact(sim.hsaAnnual)}/año
               </span>
             </div>
@@ -439,18 +439,18 @@ export default function PaycheckRetirement2026Calculator() {
                 step={100}
                 value={hsaAnnual}
                 onInput={(e) => setHsaAnnual(Number((e.target as HTMLInputElement).value))}
-                class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-right text-xs font-bold text-[#0B1528] tabular-nums"
+                class="w-24 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 text-right text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
-            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
+            <div class="mt-1 flex items-center justify-between text-[11px] text-[#4B5563]">
               <span>
-                Topes 2026: Self {formatCurrencyCompact(hsaSelfLimit)} · Family{' '}
-                {formatCurrencyCompact(hsaFamilyLimit)}
+                Topes 2026: Self <span class="font-mono">{formatCurrencyCompact(hsaSelfLimit)}</span> · Family{' '}
+                <span class="font-mono">{formatCurrencyCompact(hsaFamilyLimit)}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setHsaAnnual(hsaSelfLimit)}
-                class="cursor-pointer font-semibold text-indigo-700 hover:underline"
+                class="cursor-pointer font-semibold text-[#163A5F] hover:underline"
               >
                 Max Self
               </button>
@@ -460,10 +460,10 @@ export default function PaycheckRetirement2026Calculator() {
           {/* Traditional IRA Slider */}
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="pay26-ira" class="text-xs font-semibold text-[#0B1528]">
+              <label for="pay26-ira" class="text-xs font-semibold text-[#14181F]">
                 Traditional IRA deducible ($/año)
               </label>
-              <span class="text-xs font-bold text-indigo-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
                 {formatCurrencyCompact(sim.iraAnnual)}/año
               </span>
             </div>
@@ -486,15 +486,15 @@ export default function PaycheckRetirement2026Calculator() {
                 step={250}
                 value={traditionalIraAnnual}
                 onInput={(e) => setTraditionalIraAnnual(Number((e.target as HTMLInputElement).value))}
-                class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-right text-xs font-bold text-[#0B1528] tabular-nums"
+                class="w-24 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 text-right text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
-            <div class="mt-1 flex items-center justify-between text-[11px] text-slate-500">
-              <span>Tope IRS 2026 IRA: {formatCurrencyCompact(iraLimit)}</span>
+            <div class="mt-1 flex items-center justify-between text-[11px] text-[#4B5563]">
+              <span>Tope IRS 2026 IRA: <span class="font-mono">{formatCurrencyCompact(iraLimit)}</span></span>
               <button
                 type="button"
                 onClick={() => setTraditionalIraAnnual(iraLimit)}
-                class="cursor-pointer font-semibold text-indigo-700 hover:underline"
+                class="cursor-pointer font-semibold text-[#163A5F] hover:underline"
               >
                 Max IRA
               </button>
@@ -504,10 +504,10 @@ export default function PaycheckRetirement2026Calculator() {
           {/* Other pre-tax deductions */}
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="pay26-other" class="text-xs font-semibold text-[#0B1528]">
+              <label for="pay26-other" class="text-xs font-semibold text-[#14181F]">
                 Otras deducciones pre-tax (Salud / FSA / Dental)
               </label>
-              <span class="text-xs font-bold text-slate-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#14181F] tabular-nums">
                 {formatCurrencyCompact(sim.otherPreTaxAnnual)}/año
               </span>
             </div>
@@ -530,7 +530,7 @@ export default function PaycheckRetirement2026Calculator() {
                 step={100}
                 value={otherPreTaxAnnual}
                 onInput={(e) => setOtherPreTaxAnnual(Number((e.target as HTMLInputElement).value))}
-                class="w-24 rounded-lg border border-slate-300 px-2.5 py-1.5 text-right text-xs font-bold text-[#0B1528] tabular-nums"
+                class="w-24 rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1.5 text-right text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -540,55 +540,55 @@ export default function PaycheckRetirement2026Calculator() {
         <div class="space-y-6 lg:col-span-7">
           <div
             data-result-panel="true"
-            class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6"
+            class="editorial-card rounded-2xl border-t-4 border-t-[#163A5F] p-5 sm:p-6"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+              <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
                 Take-Home Pay · {sim.stateInfo.name} ({stateCode}) · {periodMeta.shortLabel}
               </span>
-              <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+              <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
                 Impuesto efectivo total: {formatPercent(sim.effectiveTotalTaxRatePct)}
               </span>
             </div>
 
-            <div class="mt-4 flex flex-col gap-2 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p class="text-xs text-slate-400">Sueldo neto en mano ({periodMeta.label})</p>
+                <p class="text-xs text-[#4B5563]">Sueldo neto en mano ({periodMeta.label})</p>
                 <p
                   data-primary-value="true"
-                  class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl"
+                  class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
                 >
                   {formatCurrency(sim.netPerPaycheck)}
                 </p>
               </div>
               <div class="text-left sm:text-right">
-                <p class="text-xs text-slate-400">Ingreso neto anual en cuenta</p>
-                <p class="text-xl font-bold text-white tabular-nums">
+                <p class="text-xs text-[#4B5563]">Ingreso neto anual en cuenta</p>
+                <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                   {formatCurrency(sim.netAnnual)}/año
                 </p>
               </div>
             </div>
 
             {/* Banner dinámico del efecto escudo fiscal Pre-Tax */}
-            <div class="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-4 py-3">
+            <div class="mt-4 rounded-xl border border-[#D4E7DC] bg-[#ECF5F0] px-4 py-3">
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <p class="text-xs font-bold text-emerald-300">
+                <p class="text-xs font-bold text-[#1F6E4A]">
                   Escudo Fiscal Pre-Tax Activo (401k + IRA + HSA)
                 </p>
-                <span class="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-200 tabular-nums">
+                <span class="font-mono rounded-full border border-[#D4E7DC] bg-white px-2.5 py-0.5 text-[11px] font-semibold text-[#1F6E4A] tabular-nums">
                   Ahorras {formatCurrency(sim.annualTaxSavingsFromPreTax)}/año en impuestos
                 </span>
               </div>
-              <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">
                 Guardas{' '}
-                <strong class="text-white tabular-nums">
+                <strong class="font-mono text-[#14181F] tabular-nums">
                   {formatCurrency(sim.totalPreTaxRetirementAndBenefits)}/año
                 </strong>{' '}
                 para tu patrimonio/salud, pero tu sueldo neto anual solo disminuye{' '}
-                <strong class="text-amber-300 tabular-nums">
+                <strong class="font-mono text-[#163A5F] tabular-nums">
                   {formatCurrency(sim.netPayDropVsZeroPreTax)}
                 </strong>{' '}
-                ({formatCurrency(sim.netPayDropVsZeroPreTax / sim.periodsPerYear)} por paycheck).
+                (<span class="font-mono">{formatCurrency(sim.netPayDropVsZeroPreTax / sim.periodsPerYear)}</span> por paycheck).
               </p>
             </div>
 
@@ -596,57 +596,57 @@ export default function PaycheckRetirement2026Calculator() {
               title="Desglose de tu salario bruto anual (2026)"
               formatValue={formatCurrencyCompact}
               segments={[
-                { label: 'Net Pay', value: sim.netAnnual, color: 'bg-indigo-500' },
-                { label: 'Federal Tax', value: sim.federalTax, color: 'bg-amber-400' },
-                { label: 'State Tax', value: sim.stateTax, color: 'bg-rose-400' },
-                { label: 'FICA', value: sim.totalFicaTax, color: 'bg-sky-400' },
+                { label: 'Net Pay', value: sim.netAnnual, color: 'bg-[#163A5F]' },
+                { label: 'Federal Tax', value: sim.federalTax, color: 'bg-[#B45309]' },
+                { label: 'State Tax', value: sim.stateTax, color: 'bg-[#9F1239]' },
+                { label: 'FICA', value: sim.totalFicaTax, color: 'bg-[#64748B]' },
                 {
                   label: 'Retirement & Pre-Tax',
                   value: sim.totalPreTaxRetirementAndBenefits,
-                  color: 'bg-emerald-400',
+                  color: 'bg-[#1F6E4A]',
                 },
               ]}
             />
 
             <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <div class="rounded-xl bg-slate-800/80 p-3">
-                <p class="text-[11px] text-slate-400">
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+                <p class="text-[11px] text-[#4B5563]">
                   Federal Tax ({Math.round(sim.federalMarginalRate * 100)}% marg.)
                 </p>
-                <p class="mt-1 text-sm font-bold text-amber-300 tabular-nums">
+                <p class="font-mono mt-1 text-sm font-semibold text-[#163A5F] tabular-nums">
                   -{formatCurrencyCompact(sim.federalTax)}
                 </p>
-                <p class="text-[10px] text-slate-400 tabular-nums">
+                <p class="font-mono text-[10px] text-[#4B5563] tabular-nums">
                   -{formatCurrency(sim.federalTax / sim.periodsPerYear)}/paga
                 </p>
               </div>
 
-              <div class="rounded-xl bg-slate-800/80 p-3">
-                <p class="text-[11px] text-slate-400">State Tax ({stateCode})</p>
-                <p class="mt-1 text-sm font-bold text-rose-300 tabular-nums">
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+                <p class="text-[11px] text-[#4B5563]">State Tax ({stateCode})</p>
+                <p class="font-mono mt-1 text-sm font-semibold text-[#9F1239] tabular-nums">
                   -{formatCurrencyCompact(sim.stateTax)}
                 </p>
-                <p class="text-[10px] text-slate-400 tabular-nums">
+                <p class="font-mono text-[10px] text-[#4B5563] tabular-nums">
                   -{formatCurrency(sim.stateTax / sim.periodsPerYear)}/paga
                 </p>
               </div>
 
-              <div class="rounded-xl bg-slate-800/80 p-3">
-                <p class="text-[11px] text-slate-400">FICA (SS + Medicare)</p>
-                <p class="mt-1 text-sm font-bold text-sky-300 tabular-nums">
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+                <p class="text-[11px] text-[#4B5563]">FICA (SS + Medicare)</p>
+                <p class="font-mono mt-1 text-sm font-semibold text-[#14181F] tabular-nums">
                   -{formatCurrencyCompact(sim.totalFicaTax)}
                 </p>
-                <p class="text-[10px] text-slate-400 tabular-nums">
+                <p class="font-mono text-[10px] text-[#4B5563] tabular-nums">
                   -{formatCurrency(sim.totalFicaTax / sim.periodsPerYear)}/paga
                 </p>
               </div>
 
-              <div class="rounded-xl bg-slate-800/80 p-3">
-                <p class="text-[11px] text-slate-400">Ahorro Pre-Tax</p>
-                <p class="mt-1 text-sm font-bold text-emerald-300 tabular-nums">
+              <div class="rounded-xl border border-[#D4E7DC] bg-[#ECF5F0] p-3">
+                <p class="text-[11px] text-[#1F6E4A]">Ahorro Pre-Tax</p>
+                <p class="font-mono mt-1 text-sm font-semibold text-[#1F6E4A] tabular-nums">
                   +{formatCurrencyCompact(sim.totalPreTaxRetirementAndBenefits)}
                 </p>
-                <p class="text-[10px] text-slate-400 tabular-nums">
+                <p class="font-mono text-[10px] text-[#4B5563] tabular-nums">
                   {formatCurrency(sim.totalPreTaxRetirementAndBenefits / sim.periodsPerYear)}/paga
                 </p>
               </div>
@@ -654,30 +654,30 @@ export default function PaycheckRetirement2026Calculator() {
           </div>
 
           {/* TABLA COMPARATIVA AUTOMÁTICA: 3 ESTADOS SIN IMPUESTO ESTATAL */}
-          <div class="rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6">
+          <div class="editorial-card rounded-2xl p-5 sm:p-6">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+                <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
                   Exploración Geográfica · 0% State Income Tax
                 </span>
-                <h3 class="mt-0.5 text-base font-bold text-[#0B1528]">
-                  Tu mismo sueldo de {formatCurrencyCompact(sim.grossAnnual)} en 3 estados sin impuesto estatal
+                <h3 class="mt-0.5 text-base font-bold text-[#14181F]">
+                  Tu mismo sueldo de <span class="font-mono">{formatCurrencyCompact(sim.grossAnnual)}</span> en 3 estados sin impuesto estatal
                 </h3>
               </div>
               {sim.stateTax > 0 ? (
-                <span class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-800 ring-1 ring-amber-200 tabular-nums">
+                <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#163A5F] tabular-nums">
                   Hasta +{formatCurrencyCompact(sim.stateTax)}/año extra
                 </span>
               ) : (
-                <span class="rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
+                <span class="rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-2.5 py-1 text-xs font-semibold text-[#1F6E4A]">
                   Ya resides en un estado con 0% State Tax
                 </span>
               )}
             </div>
 
-            <div class="mt-4 overflow-x-auto rounded-xl border border-slate-200">
+            <div class="mt-4 overflow-x-auto rounded-xl border border-[#E5E2DA]">
               <table class="w-full text-left text-xs sm:text-sm">
-                <thead class="bg-[#0B1528] text-[11px] text-white uppercase">
+                <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold text-[#14181F] uppercase">
                   <tr>
                     <th class="px-3.5 py-3">Estado</th>
                     <th class="px-3.5 py-3">Neto ({periodMeta.shortLabel})</th>
@@ -686,37 +686,37 @@ export default function PaycheckRetirement2026Calculator() {
                     <th class="no-print px-3.5 py-3 text-right">Simular</th>
                   </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-200 tabular-nums">
-                  <tr class="bg-slate-50/90">
-                    <td class="px-3.5 py-3 font-bold text-[#0B1528]">
+                <tbody class="divide-y divide-[#E5E2DA]">
+                  <tr class="bg-[#F7F6F2]">
+                    <td class="px-3.5 py-3 font-bold text-[#14181F]">
                       {sim.stateInfo.name} ({stateCode}) · Actual
                     </td>
-                    <td class="px-3.5 py-3 font-semibold text-slate-800">
+                    <td class="font-mono px-3.5 py-3 font-semibold text-[#14181F] tabular-nums">
                       {formatCurrency(sim.netPerPaycheck)}
                     </td>
-                    <td class="px-3.5 py-3 font-semibold text-slate-800">
+                    <td class="font-mono px-3.5 py-3 font-semibold text-[#14181F] tabular-nums">
                       {formatCurrency(sim.netAnnual)}
                     </td>
-                    <td class="px-3.5 py-3 text-xs text-slate-500">Estado actual</td>
-                    <td class="no-print px-3.5 py-3 text-right text-xs font-semibold text-slate-400">
+                    <td class="px-3.5 py-3 text-xs text-[#4B5563]">Estado actual</td>
+                    <td class="no-print px-3.5 py-3 text-right text-xs font-semibold text-[#4B5563]">
                       Activo
                     </td>
                   </tr>
                   {noTaxComparison.map((row) => (
-                    <tr key={row.code} class="hover:bg-indigo-50/40">
-                      <td class="px-3.5 py-3 font-bold text-[#0B1528]">
+                    <tr key={row.code} class="transition-colors hover:bg-[#F1EFEA]/70">
+                      <td class="px-3.5 py-3 font-bold text-[#14181F]">
                         {row.name} ({row.code})
-                        <span class="ml-1.5 rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <span class="ml-1.5 rounded bg-[#ECF5F0] px-1.5 py-0.5 text-[10px] font-bold text-[#1F6E4A]">
                           0%
                         </span>
                       </td>
-                      <td class="px-3.5 py-3 font-bold text-indigo-700">
+                      <td class="font-mono px-3.5 py-3 font-semibold text-[#163A5F] tabular-nums">
                         {formatCurrency(row.netPerPaycheck)}
                       </td>
-                      <td class="px-3.5 py-3 font-semibold text-[#0B1528]">
+                      <td class="font-mono px-3.5 py-3 font-semibold text-[#14181F] tabular-nums">
                         {formatCurrency(row.netAnnual)}
                       </td>
-                      <td class="px-3.5 py-3 font-bold text-emerald-700">
+                      <td class="font-mono px-3.5 py-3 font-semibold text-[#1F6E4A] tabular-nums">
                         {row.diffAnnual > 0
                           ? `+${formatCurrency(row.diffAnnual)}/año`
                           : '$0.00/año'}
@@ -725,7 +725,7 @@ export default function PaycheckRetirement2026Calculator() {
                         <button
                           type="button"
                           onClick={() => setStateCode(row.code)}
-                          class="cursor-pointer rounded-lg border border-indigo-200 bg-indigo-50 px-2.5 py-1 text-xs font-bold text-indigo-700 transition hover:bg-indigo-600 hover:text-white"
+                          class="cursor-pointer rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#163A5F] transition-colors hover:border-[#163A5F] hover:bg-[#163A5F] hover:text-white"
                         >
                           Elegir {row.code}
                         </button>

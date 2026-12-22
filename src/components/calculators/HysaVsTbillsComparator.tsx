@@ -248,19 +248,19 @@ export default function HysaVsTbillsComparator() {
     <div class="space-y-6">
       <div class="grid gap-6 lg:grid-cols-12">
         {/* PANEL DE INPUTS */}
-        <div class="space-y-5 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
-          <div class="border-b border-slate-100 pb-3">
-            <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+        <div class="editorial-card space-y-5 rounded-2xl p-5 sm:p-6 lg:col-span-5">
+          <div class="border-b border-[#E5E2DA] pb-3">
+            <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
               1. Capital, Plazo y Tasas (HYSA vs. T-Bill)
             </span>
           </div>
 
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="tb-amount" class="text-sm font-semibold text-[#0B1528]">
+              <label for="tb-amount" class="text-sm font-semibold text-[#14181F]">
                 Monto a invertir (USD)
               </label>
-              <span class="text-xs font-bold text-indigo-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
                 {formatCurrencyCompact(calc.P)}
               </span>
             </div>
@@ -272,7 +272,7 @@ export default function HysaVsTbillsComparator() {
               step={1000}
               value={investmentAmount}
               onInput={(e) => setInvestmentAmount(Number((e.target as HTMLInputElement).value))}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
             />
             <div class="mt-2 flex flex-wrap gap-1.5">
               {[10000, 25000, 50000, 100000, 250000].map((preset) => (
@@ -280,10 +280,10 @@ export default function HysaVsTbillsComparator() {
                   key={preset}
                   type="button"
                   onClick={() => setInvestmentAmount(preset)}
-                  class={`cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-bold tabular-nums transition ${
+                  class={`font-mono cursor-pointer rounded-lg border px-2.5 py-1 text-[11px] font-semibold tabular-nums transition ${
                     investmentAmount === preset
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-800'
-                      : 'border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#EEF3F8] text-[#163A5F]'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#4B5563] hover:border-[#163A5F]'
                   }`}
                 >
                   {formatCurrencyCompact(preset)}
@@ -293,7 +293,7 @@ export default function HysaVsTbillsComparator() {
           </div>
 
           <div>
-            <span class="block text-xs font-semibold text-[#0B1528]">
+            <span class="block text-xs font-semibold text-[#14181F]">
               Plazo de comparación (T-Bill Maturity / CD Term)
             </span>
             <div class="mt-1.5 grid grid-cols-3 gap-2">
@@ -302,10 +302,10 @@ export default function HysaVsTbillsComparator() {
                   key={m}
                   type="button"
                   onClick={() => setTermMonths(m)}
-                  class={`cursor-pointer rounded-xl border py-2 text-xs font-bold transition ${
+                  class={`cursor-pointer rounded-xl border py-2 text-xs font-semibold transition-colors ${
                     termMonths === m
-                      ? 'border-indigo-600 bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                   }`}
                 >
                   {m} meses {m === 3 ? '(13-Wk)' : m === 6 ? '(26-Wk)' : '(52-Wk)'}
@@ -316,7 +316,7 @@ export default function HysaVsTbillsComparator() {
 
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
-              <label for="tb-hysa-apy" class="block text-xs font-semibold text-[#0B1528]">
+              <label for="tb-hysa-apy" class="block text-xs font-semibold text-[#14181F]">
                 APY de HYSA / CD (%)
               </label>
               <input
@@ -327,12 +327,12 @@ export default function HysaVsTbillsComparator() {
                 step={0.05}
                 value={hysaApy}
                 onInput={(e) => setHysaApy(Number((e.target as HTMLInputElement).value))}
-                class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+                class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label for="tb-yield" class="block text-xs font-semibold text-[#0B1528]">
+              <label for="tb-yield" class="block text-xs font-semibold text-[#14181F]">
                 Yield de US T-Bill (%)
               </label>
               <input
@@ -343,26 +343,26 @@ export default function HysaVsTbillsComparator() {
                 step={0.05}
                 value={tbillYield}
                 onInput={(e) => setTbillYield(Number((e.target as HTMLInputElement).value))}
-                class="mt-1.5 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+                class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
-          <div class="border-t border-slate-100 pt-4">
-            <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+          <div class="border-t border-[#E5E2DA] pt-4">
+            <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
               2. Estado y Tramo Fiscal 2026
             </span>
           </div>
 
           <div>
-            <label for="tb-state" class="block text-xs font-semibold text-[#0B1528]">
+            <label for="tb-state" class="block text-xs font-semibold text-[#14181F]">
               Estado de residencia (50 estados + DC)
             </label>
             <select
               id="tb-state"
               value={stateCode}
               onChange={(e) => setStateCode((e.target as HTMLSelectElement).value)}
-              class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-xs font-semibold text-[#0B1528]"
+              class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2.5 text-xs font-semibold text-[#14181F] focus:border-[#163A5F] focus:bg-white focus:outline-none"
             >
               {US_STATES_2026.map((st) => (
                 <option key={st.code} value={st.code}>
@@ -377,15 +377,15 @@ export default function HysaVsTbillsComparator() {
 
           <div class="grid gap-3 sm:grid-cols-2">
             <div>
-              <span class="block text-xs font-semibold text-[#0B1528]">Filing Status (IRS)</span>
+              <span class="block text-xs font-semibold text-[#14181F]">Filing Status (IRS)</span>
               <div class="mt-1.5 grid grid-cols-2 gap-1.5">
                 <button
                   type="button"
                   onClick={() => setFilingStatus('single')}
-                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                     filingStatus === 'single'
-                      ? 'border-indigo-600 bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                   }`}
                 >
                   Single
@@ -393,10 +393,10 @@ export default function HysaVsTbillsComparator() {
                 <button
                   type="button"
                   onClick={() => setFilingStatus('married_joint')}
-                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold transition ${
+                  class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
                     filingStatus === 'married_joint'
-                      ? 'border-indigo-600 bg-[#0B1528] text-white'
-                      : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100'
+                      ? 'border-[#163A5F] bg-[#163A5F] text-white'
+                      : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                   }`}
                 >
                   Married Joint
@@ -405,7 +405,7 @@ export default function HysaVsTbillsComparator() {
             </div>
 
             <div>
-              <label for="tb-income" class="block text-xs font-semibold text-[#0B1528]">
+              <label for="tb-income" class="block text-xs font-semibold text-[#14181F]">
                 Ingreso anual (Tramo IRS)
               </label>
               <input
@@ -416,17 +416,17 @@ export default function HysaVsTbillsComparator() {
                 step={5000}
                 value={annualIncome}
                 onInput={(e) => setAnnualIncome(Number((e.target as HTMLInputElement).value))}
-                class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2 text-xs font-bold text-[#0B1528] tabular-nums"
+                class="mt-1.5 w-full rounded-lg border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-xs font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
               />
             </div>
           </div>
 
           <div>
             <div class="flex items-center justify-between gap-2">
-              <label for="tb-local" class="text-xs font-semibold text-[#0B1528]">
+              <label for="tb-local" class="text-xs font-semibold text-[#14181F]">
                 Impuesto local / municipal opcional (ej. NYC ~3.8%)
               </label>
-              <span class="text-xs font-bold text-slate-700 tabular-nums">
+              <span class="font-mono text-xs font-semibold text-[#14181F] tabular-nums">
                 {formatPercent(localTaxPct)}
               </span>
             </div>
@@ -441,9 +441,9 @@ export default function HysaVsTbillsComparator() {
               class="fintech-slider mt-1.5 w-full"
               aria-label="Porcentaje de impuesto local adicional"
             />
-            <p class="mt-1 text-[11px] text-slate-500">
-              Tramo detectado: <strong>{Math.round(calc.fedMarginal * 100)}% Federal</strong> +{' '}
-              <strong>{formatPercent(calc.combinedStateLocalRate * 100)} Estatal/Local</strong>
+            <p class="mt-1 text-[11px] text-[#4B5563]">
+              Tramo detectado: <strong class="font-mono text-[#14181F]">{Math.round(calc.fedMarginal * 100)}% Federal</strong> +{' '}
+              <strong class="font-mono text-[#14181F]">{formatPercent(calc.combinedStateLocalRate * 100)} Estatal/Local</strong>
             </p>
           </div>
         </div>
@@ -452,35 +452,35 @@ export default function HysaVsTbillsComparator() {
         <div class="space-y-6 lg:col-span-7">
           <div
             data-result-panel="true"
-            class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6"
+            class="editorial-card rounded-2xl border-t-4 border-t-[#1F6E4A] p-5 sm:p-6"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+              <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
                 After-Tax Yield · {calc.stateInfo.name} ({stateCode}) · {calc.months} Meses
               </span>
-              <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-semibold text-emerald-300 tabular-nums">
+              <span class="font-mono rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-2.5 py-1 text-xs font-semibold text-[#1F6E4A] tabular-nums">
                 Tax-Equivalent Yield: {formatPercent(calc.taxEquivalentYieldPct)} APY
               </span>
             </div>
 
             {/* Veredicto dinámico + cifra principal */}
-            <div class="mt-4 flex flex-col gap-2 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+            <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p class="text-xs text-slate-400">
+                <p class="text-xs text-[#4B5563]">
                   {calc.winner === 'hysa'
                     ? 'Rendimiento neto ganador (HYSA / CD)'
                     : 'Rendimiento neto en US Treasury Bills'}
                 </p>
                 <p
                   data-primary-value="true"
-                  class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl"
+                  class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
                 >
                   {formatCurrency(calc.winner === 'hysa' ? calc.hysaNet : calc.tbillNet)}
                 </p>
               </div>
               <div class="text-left sm:text-right">
-                <p class="text-xs text-slate-400">Impuesto estatal/local ahorrado en T-Bill</p>
-                <p class="text-xl font-bold text-emerald-300 tabular-nums">
+                <p class="text-xs text-[#4B5563]">Impuesto estatal/local ahorrado en T-Bill</p>
+                <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                   +{formatCurrency(calc.tbillStateTaxSaved)}
                 </p>
               </div>
@@ -490,17 +490,17 @@ export default function HysaVsTbillsComparator() {
             <div
               class={`mt-4 rounded-xl border px-4 py-3 ${
                 calc.winner === 'tbill'
-                  ? 'border-emerald-500/35 bg-emerald-500/10'
+                  ? 'border-[#D4E7DC] bg-[#ECF5F0]'
                   : calc.winner === 'hysa'
-                    ? 'border-indigo-400/35 bg-indigo-500/15'
-                    : 'border-slate-700 bg-slate-800/60'
+                    ? 'border-[#D5DFEA] bg-[#EEF3F8]'
+                    : 'border-[#E5E2DA] bg-[#F1EFEA]'
               }`}
             >
-              <p class="text-xs font-bold text-white">
+              <p class="text-xs font-bold text-[#14181F]">
                 {calc.winner === 'tbill' && (
                   <>
                     Veredicto: Los US Treasury Bills te dejan{' '}
-                    <span class="text-emerald-300 tabular-nums">
+                    <span class="font-mono text-[#1F6E4A] tabular-nums">
                       +{formatCurrency(Math.abs(calc.netDiffDollars))} USD netos más
                     </span>{' '}
                     que la HYSA en {calc.months} meses.
@@ -509,7 +509,7 @@ export default function HysaVsTbillsComparator() {
                 {calc.winner === 'hysa' && (
                   <>
                     Veredicto: La cuenta HYSA / CD supera al T-Bill por{' '}
-                    <span class="text-indigo-300 tabular-nums">
+                    <span class="font-mono text-[#163A5F] tabular-nums">
                       +{formatCurrency(Math.abs(calc.netDiffDollars))} USD netos
                     </span>{' '}
                     en {calc.months} meses.
@@ -519,12 +519,12 @@ export default function HysaVsTbillsComparator() {
                   <>Veredicto: Empate práctico después de impuestos entre ambos instrumentos.</>
                 )}
               </p>
-              <p class="mt-1 text-xs leading-relaxed text-slate-300">
+              <p class="mt-1 text-xs leading-relaxed text-[#4B5563]">
                 En {calc.stateInfo.name} ({stateCode}), una cuenta bancaria HYSA o CD necesitaría pagar{' '}
-                <strong class="text-amber-300 tabular-nums">
+                <strong class="font-mono text-[#163A5F] tabular-nums">
                   {formatPercent(calc.taxEquivalentYieldPct)} APY
                 </strong>{' '}
-                para igualar el retorno neto de un T-Bill al {formatPercent(tbillYield)}.
+                para igualar el retorno neto de un T-Bill al <span class="font-mono">{formatPercent(tbillYield)}</span>.
               </p>
             </div>
 
@@ -535,13 +535,13 @@ export default function HysaVsTbillsComparator() {
                 {
                   label: `US Treasury Bill (${formatPercent(tbillYield)} bruto -> ${formatPercent(calc.tbillAfterTaxYieldPct)} neto)`,
                   value: calc.tbillNet,
-                  color: 'bg-emerald-400',
+                  color: 'bg-[#1F6E4A]',
                   caption: 'Exento 100% de impuestos estatales y locales (31 U.S.C. § 3124)',
                 },
                 {
                   label: `HYSA / CD Bancario (${formatPercent(hysaApy)} bruto -> ${formatPercent(calc.hysaAfterTaxApyPct)} neto)`,
                   value: calc.hysaNet,
-                  color: 'bg-indigo-400',
+                  color: 'bg-[#163A5F]',
                   caption: `Paga ${Math.round(calc.fedMarginal * 100)}% IRS Federal + ${formatPercent(calc.combinedStateLocalRate * 100)} Estatal/Local`,
                 },
               ]}
@@ -551,12 +551,12 @@ export default function HysaVsTbillsComparator() {
               title="Adónde va el interés bruto de una HYSA en tu estado"
               formatValue={formatCurrency}
               segments={[
-                { label: 'Ganancia Neta HYSA', value: calc.hysaNet, color: 'bg-indigo-500' },
-                { label: 'IRS Federal Tax', value: calc.hysaFedTax, color: 'bg-amber-400' },
+                { label: 'Ganancia Neta HYSA', value: calc.hysaNet, color: 'bg-[#1F6E4A]' },
+                { label: 'IRS Federal Tax', value: calc.hysaFedTax, color: 'bg-[#163A5F]' },
                 {
                   label: `State/Local Tax (${stateCode})`,
                   value: calc.hysaStateLocalTax,
-                  color: 'bg-rose-400',
+                  color: 'bg-[#9F1239]',
                 },
               ]}
             />
@@ -565,45 +565,45 @@ export default function HysaVsTbillsComparator() {
           {/* COMPARACIÓN LADO A LADO */}
           <div class="grid gap-4 sm:grid-cols-2">
             <article
-              class={`rounded-2xl border p-5 shadow-xs ${
+              class={`editorial-card rounded-2xl p-5 ${
                 calc.winner === 'tbill'
-                  ? 'border-emerald-300 bg-white ring-2 ring-emerald-500/20'
-                  : 'border-[#E2E8F0] bg-white'
+                  ? 'border-[#1F6E4A] ring-2 ring-[#1F6E4A]/15'
+                  : ''
               }`}
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold tracking-wider text-emerald-700 uppercase">
+                <span class="text-[11px] font-bold tracking-wider text-[#1F6E4A] uppercase">
                   U.S. Treasury Bills
                 </span>
                 {calc.winner === 'tbill' && (
-                  <span class="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[10px] font-extrabold text-emerald-800 ring-1 ring-emerald-200">
+                  <span class="rounded-full bg-[#ECF5F0] px-2.5 py-0.5 text-[10px] font-bold text-[#1F6E4A] ring-1 ring-[#D4E7DC]">
                     Ganador Fiscal
                   </span>
                 )}
               </div>
-              <p class="mt-2 text-2xl font-extrabold text-[#0B1528] tabular-nums">
+              <p class="font-mono mt-2 text-2xl font-semibold text-[#14181F] tabular-nums">
                 +{formatCurrency(calc.tbillNet)}
               </p>
-              <p class="text-xs text-slate-500">
-                Neto después de impuestos ({formatPercent(calc.tbillAfterTaxYieldPct)} efectivo)
+              <p class="text-xs text-[#4B5563]">
+                Neto después de impuestos (<span class="font-mono">{formatPercent(calc.tbillAfterTaxYieldPct)}</span> efectivo)
               </p>
 
-              <dl class="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs tabular-nums">
+              <dl class="mt-4 space-y-2 border-t border-[#E5E2DA] pt-3 text-xs tabular-nums">
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">Interés bruto ({calc.months}m):</dt>
-                  <dd class="font-semibold text-[#0B1528]">{formatCurrency(calc.tbillGross)}</dd>
+                  <dt class="text-[#4B5563]">Interés bruto ({calc.months}m):</dt>
+                  <dd class="font-mono font-semibold text-[#14181F]">{formatCurrency(calc.tbillGross)}</dd>
                 </div>
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">Federal Tax ({Math.round(calc.fedMarginal * 100)}%):</dt>
-                  <dd class="font-semibold text-rose-600">-{formatCurrency(calc.tbillFedTax)}</dd>
+                  <dt class="text-[#4B5563]">Federal Tax ({Math.round(calc.fedMarginal * 100)}%):</dt>
+                  <dd class="font-mono font-semibold text-[#9F1239]">-{formatCurrency(calc.tbillFedTax)}</dd>
                 </div>
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">State & Local Tax ({stateCode}):</dt>
-                  <dd class="font-bold text-emerald-700">$0.00 (Exento)</dd>
+                  <dt class="text-[#4B5563]">State & Local Tax ({stateCode}):</dt>
+                  <dd class="font-mono font-bold text-[#1F6E4A]">$0.00 (Exento)</dd>
                 </div>
-                <div class="flex justify-between border-t border-slate-100 pt-2">
-                  <dt class="font-semibold text-[#0B1528]">Tax-Equivalent APY:</dt>
-                  <dd class="font-extrabold text-indigo-700">
+                <div class="flex justify-between border-t border-[#E5E2DA] pt-2">
+                  <dt class="font-semibold text-[#14181F]">Tax-Equivalent APY:</dt>
+                  <dd class="font-mono font-bold text-[#163A5F]">
                     {formatPercent(calc.taxEquivalentYieldPct)}
                   </dd>
                 </div>
@@ -611,49 +611,49 @@ export default function HysaVsTbillsComparator() {
             </article>
 
             <article
-              class={`rounded-2xl border p-5 shadow-xs ${
+              class={`editorial-card rounded-2xl p-5 ${
                 calc.winner === 'hysa'
-                  ? 'border-indigo-300 bg-white ring-2 ring-indigo-500/20'
-                  : 'border-[#E2E8F0] bg-white'
+                  ? 'border-[#163A5F] ring-2 ring-[#163A5F]/15'
+                  : ''
               }`}
             >
               <div class="flex items-center justify-between gap-2">
-                <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
+                <span class="text-[11px] font-bold tracking-wider text-[#163A5F] uppercase">
                   HYSA / CD (Member FDIC)
                 </span>
                 {calc.winner === 'hysa' && (
-                  <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-800 ring-1 ring-indigo-200">
+                  <span class="rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[10px] font-bold text-[#163A5F] ring-1 ring-[#D5DFEA]">
                     Ganador Neto
                   </span>
                 )}
               </div>
-              <p class="mt-2 text-2xl font-extrabold text-[#0B1528] tabular-nums">
+              <p class="font-mono mt-2 text-2xl font-semibold text-[#14181F] tabular-nums">
                 +{formatCurrency(calc.hysaNet)}
               </p>
-              <p class="text-xs text-slate-500">
-                Neto después de impuestos ({formatPercent(calc.hysaAfterTaxApyPct)} efectivo)
+              <p class="text-xs text-[#4B5563]">
+                Neto después de impuestos (<span class="font-mono">{formatPercent(calc.hysaAfterTaxApyPct)}</span> efectivo)
               </p>
 
-              <dl class="mt-4 space-y-2 border-t border-slate-100 pt-3 text-xs tabular-nums">
+              <dl class="mt-4 space-y-2 border-t border-[#E5E2DA] pt-3 text-xs tabular-nums">
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">Interés bruto ({calc.months}m):</dt>
-                  <dd class="font-semibold text-[#0B1528]">{formatCurrency(calc.hysaGross)}</dd>
+                  <dt class="text-[#4B5563]">Interés bruto ({calc.months}m):</dt>
+                  <dd class="font-mono font-semibold text-[#14181F]">{formatCurrency(calc.hysaGross)}</dd>
                 </div>
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">Federal Tax ({Math.round(calc.fedMarginal * 100)}%):</dt>
-                  <dd class="font-semibold text-rose-600">-{formatCurrency(calc.hysaFedTax)}</dd>
+                  <dt class="text-[#4B5563]">Federal Tax ({Math.round(calc.fedMarginal * 100)}%):</dt>
+                  <dd class="font-mono font-semibold text-[#9F1239]">-{formatCurrency(calc.hysaFedTax)}</dd>
                 </div>
                 <div class="flex justify-between">
-                  <dt class="text-slate-500">
+                  <dt class="text-[#4B5563]">
                     State/Local ({formatPercent(calc.combinedStateLocalRate * 100)}):
                   </dt>
-                  <dd class="font-semibold text-rose-600">
+                  <dd class="font-mono font-semibold text-[#9F1239]">
                     -{formatCurrency(calc.hysaStateLocalTax)}
                   </dd>
                 </div>
-                <div class="flex justify-between border-t border-slate-100 pt-2">
-                  <dt class="font-semibold text-[#0B1528]">Liquidez / Garantía:</dt>
-                  <dd class="font-bold text-slate-700">ACH Diario · FDIC $250k</dd>
+                <div class="flex justify-between border-t border-[#E5E2DA] pt-2">
+                  <dt class="font-semibold text-[#14181F]">Liquidez / Garantía:</dt>
+                  <dd class="font-semibold text-[#4B5563]">ACH Diario · FDIC $250k</dd>
                 </div>
               </dl>
             </article>

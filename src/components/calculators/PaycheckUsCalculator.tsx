@@ -82,13 +82,13 @@ export default function PaycheckUsCalculator() {
 
   return (
     <div class="grid gap-6 lg:grid-cols-12">
-      <div class="space-y-4 rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-xs sm:p-6 lg:col-span-5">
+      <div class="editorial-card space-y-4 rounded-2xl p-5 sm:p-6 lg:col-span-5">
         <div>
           <div class="flex items-center justify-between gap-2">
-            <label for="paycheck-gross" class="text-sm font-semibold text-[#0B1528]">
+            <label for="paycheck-gross" class="text-sm font-semibold text-[#14181F]">
               Salario anual bruto (USD)
             </label>
-            <span class="text-xs font-bold text-indigo-700 tabular-nums">
+            <span class="font-mono text-xs font-semibold text-[#163A5F] tabular-nums">
               {formatCurrency(result.gross)}
             </span>
           </div>
@@ -100,19 +100,19 @@ export default function PaycheckUsCalculator() {
             step={1000}
             value={annualSalary}
             onInput={(e) => setAnnualSalary(Number((e.target as HTMLInputElement).value))}
-            class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3.5 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
         </div>
 
         <div class="grid gap-3 sm:grid-cols-2">
           <div>
-            <span class="block text-xs font-semibold text-[#0B1528]">Estado civil (IRS)</span>
+            <span class="block text-xs font-semibold text-[#14181F]">Estado civil (IRS)</span>
             <div class="mt-1.5 grid grid-cols-2 gap-1.5">
               <button
                 type="button"
                 onClick={() => setFilingStatus('single')}
-                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold ${
-                  filingStatus === 'single' ? 'border-indigo-600 bg-[#0B1528] text-white' : 'border-slate-200 bg-slate-50 text-slate-700'
+                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                  filingStatus === 'single' ? 'border-[#163A5F] bg-[#163A5F] text-white' : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                 }`}
               >
                 Single
@@ -120,8 +120,8 @@ export default function PaycheckUsCalculator() {
               <button
                 type="button"
                 onClick={() => setFilingStatus('married')}
-                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold ${
-                  filingStatus === 'married' ? 'border-indigo-600 bg-[#0B1528] text-white' : 'border-slate-200 bg-slate-50 text-slate-700'
+                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                  filingStatus === 'married' ? 'border-[#163A5F] bg-[#163A5F] text-white' : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                 }`}
               >
                 Married
@@ -130,13 +130,13 @@ export default function PaycheckUsCalculator() {
           </div>
 
           <div>
-            <span class="block text-xs font-semibold text-[#0B1528]">Frecuencia de pago</span>
+            <span class="block text-xs font-semibold text-[#14181F]">Frecuencia de pago</span>
             <div class="mt-1.5 grid grid-cols-2 gap-1.5">
               <button
                 type="button"
                 onClick={() => setPayPeriod('biweekly')}
-                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold ${
-                  payPeriod === 'biweekly' ? 'border-indigo-600 bg-[#0B1528] text-white' : 'border-slate-200 bg-slate-50 text-slate-700'
+                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                  payPeriod === 'biweekly' ? 'border-[#163A5F] bg-[#163A5F] text-white' : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                 }`}
               >
                 Biweekly
@@ -144,8 +144,8 @@ export default function PaycheckUsCalculator() {
               <button
                 type="button"
                 onClick={() => setPayPeriod('monthly')}
-                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-bold ${
-                  payPeriod === 'monthly' ? 'border-indigo-600 bg-[#0B1528] text-white' : 'border-slate-200 bg-slate-50 text-slate-700'
+                class={`cursor-pointer rounded-lg border px-2.5 py-2 text-xs font-semibold transition-colors ${
+                  payPeriod === 'monthly' ? 'border-[#163A5F] bg-[#163A5F] text-white' : 'border-[#E5E2DA] bg-[#F1EFEA] text-[#14181F] hover:border-[#163A5F]'
                 }`}
               >
                 Monthly
@@ -155,13 +155,13 @@ export default function PaycheckUsCalculator() {
         </div>
 
         <div>
-          <label for="paycheck-state-preset" class="block text-xs font-semibold text-[#0B1528]">
+          <label for="paycheck-state-preset" class="block text-xs font-semibold text-[#14181F]">
             Referencia de impuesto estatal (%)
           </label>
           <select
             id="paycheck-state-preset"
             onChange={(e) => setStateTaxPct(Number((e.target as HTMLSelectElement).value))}
-            class="mt-1.5 w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-semibold text-[#0B1528]"
+            class="mt-1.5 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-xs font-semibold text-[#14181F] focus:border-[#163A5F] focus:bg-white focus:outline-none"
           >
             {STATE_PRESETS.map((s) => (
               <option key={s.name} value={s.tax} selected={stateTaxPct === s.tax}>
@@ -177,32 +177,38 @@ export default function PaycheckUsCalculator() {
             value={stateTaxPct}
             onInput={(e) => setStateTaxPct(Number((e.target as HTMLInputElement).value))}
             aria-label="Porcentaje estatal personalizado"
-            class="mt-2 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-semibold text-[#0B1528] tabular-nums"
+            class="mt-2 w-full rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#14181F] tabular-nums focus:border-[#163A5F] focus:bg-white focus:outline-none"
           />
         </div>
       </div>
 
       <div class="space-y-6 lg:col-span-7">
-        <div class="rounded-2xl border border-slate-800 bg-[#0B1528] p-5 text-white shadow-sm sm:p-6">
+        <div
+          data-result-panel="true"
+          class="editorial-card rounded-2xl border-t-4 border-t-[#163A5F] p-5 sm:p-6"
+        >
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-semibold tracking-wider text-amber-400 uppercase">
+            <span class="text-xs font-semibold tracking-wider text-[#163A5F] uppercase">
               Take-Home Pay · {result.periodLabel}
             </span>
-            <span class="rounded-full bg-slate-800 px-2.5 py-1 text-xs font-medium text-indigo-300 tabular-nums">
+            <span class="font-mono rounded-full border border-[#E5E2DA] bg-[#F1EFEA] px-2.5 py-1 text-xs font-semibold text-[#14181F] tabular-nums">
               Carga fiscal efectiva: {formatPercent(result.effectiveRatePct)}
             </span>
           </div>
 
-          <div class="mt-4 flex flex-col gap-1 border-b border-slate-800 pb-5 sm:flex-row sm:items-end sm:justify-between">
+          <div class="mt-4 flex flex-col gap-2 border-b border-[#E5E2DA] pb-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p class="text-xs text-slate-400">Sueldo neto por paycheck</p>
-              <p class="mt-1 text-3xl font-extrabold tracking-tight text-amber-400 tabular-nums sm:text-4xl">
+              <p class="text-xs text-[#4B5563]">Sueldo neto por paycheck</p>
+              <p
+                data-primary-value="true"
+                class="font-mono mt-1 text-3xl font-semibold tracking-tight text-[#163A5F] tabular-nums sm:text-4xl"
+              >
                 {formatCurrency(result.netPerCheck)}
               </p>
             </div>
             <div class="text-left sm:text-right">
-              <p class="text-xs text-slate-400">Neto anual en mano</p>
-              <p class="text-xl font-bold text-white tabular-nums">
+              <p class="text-xs text-[#4B5563]">Neto anual en mano</p>
+              <p class="font-mono text-xl font-semibold text-[#1F6E4A] tabular-nums">
                 {formatCurrency(result.netAnnual)}/año
               </p>
             </div>
@@ -212,28 +218,28 @@ export default function PaycheckUsCalculator() {
             title="Destino de tu salario bruto anual"
             formatValue={formatCurrency}
             segments={[
-              { label: 'Neto en mano', value: result.netAnnual, color: 'bg-indigo-500' },
-              { label: 'Federal Tax (IRS)', value: result.federalTax, color: 'bg-amber-400' },
-              { label: 'FICA (7.65%) + State', value: result.ficaTax + result.stateTax, color: 'bg-rose-400' },
+              { label: 'Neto en mano', value: result.netAnnual, color: 'bg-[#1F6E4A]' },
+              { label: 'Federal Tax (IRS)', value: result.federalTax, color: 'bg-[#163A5F]' },
+              { label: 'FICA (7.65%) + State', value: result.ficaTax + result.stateTax, color: 'bg-[#B45309]' },
             ]}
           />
 
           <div class="mt-5 grid grid-cols-3 gap-3">
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">Federal Tax</p>
-              <p class="mt-1 text-sm font-bold text-amber-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">Federal Tax</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#163A5F] tabular-nums">
                 -{formatCurrency(result.federalTax)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">FICA (SS + Med)</p>
-              <p class="mt-1 text-sm font-bold text-rose-300 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">FICA (SS + Med)</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#9F1239] tabular-nums">
                 -{formatCurrency(result.ficaTax)}
               </p>
             </div>
-            <div class="rounded-xl bg-slate-800/80 p-3">
-              <p class="text-[11px] text-slate-400">State Tax</p>
-              <p class="mt-1 text-sm font-bold text-slate-200 tabular-nums">
+            <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-3">
+              <p class="text-[11px] text-[#4B5563]">State Tax</p>
+              <p class="font-mono mt-1 text-sm font-semibold text-[#14181F] tabular-nums">
                 -{formatCurrency(result.stateTax)}
               </p>
             </div>
