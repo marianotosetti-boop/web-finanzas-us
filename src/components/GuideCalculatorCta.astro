@@ -6,6 +6,7 @@ export interface Props {
 }
 
 const { href, ctaLabel, description } = Astro.props;
+const hasQuery = href.includes('?');
 ---
 
 <section
@@ -25,12 +26,23 @@ const { href, ctaLabel, description } = Astro.props;
       </p>
     </div>
 
-    <a
-      href={href}
-      class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
-    >
-      {ctaLabel}
-      <span aria-hidden="true">→</span>
-    </a>
+    {hasQuery ? (
+      <button
+        type="button"
+        onclick={`window.location.href='${href}'`}
+        class="inline-flex shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
+      >
+        {ctaLabel}
+        <span aria-hidden="true">→</span>
+      </button>
+    ) : (
+      <a
+        href={href}
+        class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
+      >
+        {ctaLabel}
+        <span aria-hidden="true">→</span>
+      </a>
+    )}
   </div>
 </section>

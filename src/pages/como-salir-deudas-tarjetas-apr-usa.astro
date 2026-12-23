@@ -9,7 +9,7 @@ const title = 'Cómo salir de deudas de tarjetas APR en Estados Unidos: Avalanch
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
   'Comparativa numérica en USD entre Método Avalancha, Bola de Nieve y solo mínimos para liquidar deudas de tarjetas de crédito del 22%–29% APR en EE. UU.';
-const canonicalPath = '/como-salir-deudas-tarjetas-apr-usa';
+const canonicalPath = '/como-salir-deudas-tarjetas-apr-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 const faqs = [
@@ -95,9 +95,9 @@ const breadcrumbSchema = {
     </div>
 
     <div class="mt-6">
-      <a href="/calculadora-deuda-tarjetas-apr?monto=11900" class="inline-flex items-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]">
+      <button type="button" onclick="window.location.href='/calculadora-deuda-tarjetas-apr/?monto=11900'" class="inline-flex items-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944] cursor-pointer">
         Simular mi plan personalizado de tarjetas →
-      </a>
+      </button>
     </div>
 
     <AffiliateComparisonBlock categoria="credit-cards" titulo="Tarjetas de referencia en EE. UU." />

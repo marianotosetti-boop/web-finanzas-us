@@ -5,7 +5,13 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://focofinancierous.com',
-  integrations: [preact(), sitemap()],
+  trailingSlash: 'always',
+  integrations: [
+    preact(),
+    sitemap({
+      filter: (page) => !page.includes('/404'),
+    }),
+  ],
   vite: {
     plugins: [tailwindcss()],
   },

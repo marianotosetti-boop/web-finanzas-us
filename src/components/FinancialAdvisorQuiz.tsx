@@ -88,7 +88,7 @@ function buildRecommendation(
       metricValue: `+${formatCurrency(gain)}`,
       secondaryLabel: 'APY referencial',
       secondaryValue: `${apy.toFixed(2)}%`,
-      calculatorHref: `/calculadora-hysa-cds?monto=${amount}&plazo=${months}&tasa=${apy}`,
+      calculatorHref: `/calculadora-hysa-cds/?monto=${amount}&plazo=${months}&tasa=${apy}`,
       calculatorLabel: 'Abrir Calculadora HYSA y CDs',
       guideHref: '/guias/mejores-cuentas-hysa-usa',
       guideLabel: 'Leer guía: Cuentas HYSA en EE. UU.',
@@ -105,7 +105,7 @@ function buildRecommendation(
         metricValue: '< 10%',
         secondaryLabel: 'Cuota anual objetivo',
         secondaryValue: '$0 Annual Fee',
-        calculatorHref: `/calculadora-deuda-tarjetas-apr?monto=${amount}`,
+        calculatorHref: `/calculadora-deuda-tarjetas-apr/?monto=${amount}`,
         calculatorLabel: 'Simular Plan de Tarjetas APR',
         guideHref: '/guias/como-construir-credito-desde-cero-usa',
         guideLabel: 'Leer guía: Construir crédito en EE. UU.',
@@ -119,7 +119,7 @@ function buildRecommendation(
       metricValue: `${formatCurrency(Math.max(300, Math.round(amount * 0.05)))}/mes`,
       secondaryLabel: 'APR promedio de mercado',
       secondaryValue: '22.4% – 28.9%',
-      calculatorHref: `/calculadora-deuda-tarjetas-apr?monto=${amount}`,
+      calculatorHref: `/calculadora-deuda-tarjetas-apr/?monto=${amount}`,
       calculatorLabel: 'Simular Avalancha vs. Bola de Nieve',
       guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa',
       guideLabel: 'Leer guía: Salir de deudas APR',
@@ -139,7 +139,7 @@ function buildRecommendation(
         metricValue: `${formatCurrency(monthlyPI)}/mes`,
         secondaryLabel: 'Precio vivienda ref.',
         secondaryValue: formatCurrency(homePrice),
-        calculatorHref: `/simulador-hipoteca-usa?monto=${homePrice}&plazo=30&tasa=${rate}`,
+        calculatorHref: `/simulador-hipoteca-usa/?monto=${homePrice}&plazo=30&tasa=${rate}`,
         calculatorLabel: 'Abrir Simulador de Hipoteca USA',
         guideHref: '/guias/hipoteca-fha-vs-convencional-usa',
         guideLabel: 'Leer guía: FHA vs. Convencional',
@@ -154,7 +154,7 @@ function buildRecommendation(
       metricValue: formatCurrency(amount),
       secondaryLabel: 'Horizonte recomendado',
       secondaryValue: '36 – 48 meses',
-      calculatorHref: `/calculadora-prestamo-auto?monto=${Math.min(amount, 45000)}&plazo=48&tasa=6.2`,
+      calculatorHref: `/calculadora-prestamo-auto/?monto=${Math.min(amount, 45000)}&plazo=48&tasa=6.2`,
       calculatorLabel: 'Abrir Calculadora de Auto Loan',
       guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa',
       guideLabel: 'Leer guía de deudas y crédito',
@@ -172,7 +172,7 @@ function buildRecommendation(
     metricValue: formatCurrency(projected),
     secondaryLabel: 'Aporte mensual sugerido',
     secondaryValue: `${formatCurrency(monthlySave)}/mes`,
-    calculatorHref: `/simulador-retiro-roth-ira-401k?monto=${amount}&tasa=8.0`,
+    calculatorHref: `/simulador-retiro-roth-ira-401k/?monto=${amount}&tasa=8.0`,
     calculatorLabel: 'Abrir Simulador Roth IRA y 401(k)',
     guideHref: '/guias/roth-ira-vs-401k-employer-match',
     guideLabel: 'Leer guía: Roth IRA vs. 401(k)',
@@ -369,13 +369,16 @@ export default function FinancialAdvisorQuiz() {
             </div>
 
             <div class="mt-6 flex flex-wrap gap-3">
-              <a
-                href={recommendation.calculatorHref}
-                class="inline-flex items-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
+              <button
+                type="button"
+                onClick={() => {
+                  window.location.href = recommendation.calculatorHref;
+                }}
+                class="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#163A5F] px-5 py-3 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944]"
               >
                 {recommendation.calculatorLabel}
                 <span aria-hidden="true">→</span>
-              </a>
+              </button>
               <a
                 href={recommendation.guideHref}
                 class="inline-flex items-center rounded-xl border border-[#E5E2DA] bg-white px-4 py-3 text-sm font-semibold text-[#14181F] transition-colors hover:border-[#163A5F] hover:text-[#163A5F]"

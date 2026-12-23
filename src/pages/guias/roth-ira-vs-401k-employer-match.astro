@@ -13,7 +13,7 @@ const title = 'Roth IRA vs. 401(k): Orden estratégico para invertir para tu ret
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
   'Aprende la diferencia fiscal entre 401(k) tradicional y Roth IRA en Estados Unidos, por qué capturar el 100% del employer match primero y cómo invertir en índices del S&P 500.';
-const canonicalPath = '/guias/roth-ira-vs-401k-employer-match';
+const canonicalPath = '/guias/roth-ira-vs-401k-employer-match/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 const articleSchema = {
@@ -43,7 +43,7 @@ const breadcrumbSchema = {
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
-        <a href="/guias" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
+        <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
         <span class="font-medium text-[#14181F]">Roth IRA vs. 401(k)</span>
       </nav>
       <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Retiro e IRS · Lectura de 6 min</span>
@@ -73,7 +73,7 @@ const breadcrumbSchema = {
 
     <AffiliateComparisonBlock categoria="investing" titulo="Cuentas Roth IRA y brókeres S&P 500 de referencia" />
     <RateAlertCard defaultInterest="Ahorro e Inversión" />
-    <GuideCalculatorCta href="/simulador-retiro-roth-ira-401k?monto=20000&tasa=8.0" ctaLabel="Simular mi Retiro Roth IRA y 401(k)" description="Proyecta cuánto patrimonio acumulas combinando tu 401(k), match laboral y Roth IRA." />
+    <GuideCalculatorCta href="/simulador-retiro-roth-ira-401k/?monto=20000&tasa=8.0" ctaLabel="Simular mi Retiro Roth IRA y 401(k)" description="Proyecta cuánto patrimonio acumulas combinando tu 401(k), match laboral y Roth IRA." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
       <RelatedCalculators currentPath={Astro.url.pathname} />

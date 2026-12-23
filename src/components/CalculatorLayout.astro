@@ -66,7 +66,12 @@ const {
   heroImage,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+const cleanCanonicalPath = (canonicalPath || '/').split('?')[0].split('#')[0] || '/';
+const normalizedCanonicalPath =
+  cleanCanonicalPath === '/'
+    ? '/'
+    : `${cleanCanonicalPath.startsWith('/') ? '' : '/'}${cleanCanonicalPath.replace(/\/+$/, '')}/`;
+const canonicalUrl = new URL(normalizedCanonicalPath, siteConfig.siteUrl).toString();
 const homeUrl = new URL('/', siteConfig.siteUrl).toString();
 
 const comparisonTitleMap: Record<AffiliateCategory, string> = {

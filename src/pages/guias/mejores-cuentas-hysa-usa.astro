@@ -13,7 +13,7 @@ const title = 'Cuentas HYSA en EE. UU.: Cómo funcionan, seguro FDIC y cuánto m
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
   'Aprende cómo aprovechar las High-Yield Savings Accounts (HYSA) en Estados Unidos, el seguro federal FDIC de $250,000 USD y la diferencia frente al 0.45% APY tradicional.';
-const canonicalPath = '/guias/mejores-cuentas-hysa-usa';
+const canonicalPath = '/guias/mejores-cuentas-hysa-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 const faqs = [
@@ -59,7 +59,7 @@ const breadcrumbSchema = {
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
-        <a href="/guias" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
+        <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
         <span class="font-medium text-[#14181F]">Cuentas HYSA y FDIC</span>
       </nav>
       <span class="inline-block rounded-full bg-[#ECF5F0] px-3 py-1 text-xs font-semibold text-[#1F6E4A]">Ahorro en USD · Lectura de 5 min</span>
@@ -89,7 +89,7 @@ const breadcrumbSchema = {
 
     <AffiliateComparisonBlock categoria="hysa" titulo="Cuentas HYSA y CDs de referencia en EE. UU." />
     <RateAlertCard defaultInterest="Ahorro e Inversión" />
-    <GuideCalculatorCta href="/calculadora-hysa-cds?monto=15000&plazo=24&tasa=4.5" ctaLabel="Calcular mi HYSA vs. Banco" description="Descubre cuántos dólares extra ganas moviendo tu fondo de emergencia a una cuenta HYSA." />
+    <GuideCalculatorCta href="/calculadora-hysa-cds/?monto=15000&plazo=24&tasa=4.5" ctaLabel="Calcular mi HYSA vs. Banco" description="Descubre cuántos dólares extra ganas moviendo tu fondo de emergencia a una cuenta HYSA." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
       <RelatedCalculators currentPath={Astro.url.pathname} />

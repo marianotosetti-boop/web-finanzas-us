@@ -13,7 +13,7 @@ const title = 'Cómo salir de deudas de tarjetas APR en EE. UU.: Método Avalanc
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
   'Estrategia matemática en dólares para eliminar deudas de tarjetas de crédito con APR del 20%–29% en Estados Unidos y recuperar tu puntaje FICO.';
-const canonicalPath = '/guias/como-salir-deudas-tarjetas-apr-usa';
+const canonicalPath = '/guias/como-salir-deudas-tarjetas-apr-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 const articleSchema = {
@@ -43,7 +43,7 @@ const breadcrumbSchema = {
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
-        <a href="/guias" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
+        <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
         <span class="font-medium text-[#14181F]">Salir de deudas APR</span>
       </nav>
       <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Deudas APR · Lectura de 5 min</span>
@@ -73,7 +73,7 @@ const breadcrumbSchema = {
 
     <AffiliateComparisonBlock categoria="credit-cards" titulo="Opciones de tarjetas en EE. UU." />
     <RateAlertCard defaultInterest="Tarjetas" />
-    <GuideCalculatorCta href="/calculadora-deuda-tarjetas-apr" ctaLabel="Simular Avalancha vs. Bola de Nieve" description="Introduce tus saldos y tasas APR reales para ver cuántos meses y dólares ahorras." />
+    <GuideCalculatorCta href="/calculadora-deuda-tarjetas-apr/" ctaLabel="Simular Avalancha vs. Bola de Nieve" description="Introduce tus saldos y tasas APR reales para ver cuántos meses y dólares ahorras." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
       <RelatedCalculators currentPath={Astro.url.pathname} />

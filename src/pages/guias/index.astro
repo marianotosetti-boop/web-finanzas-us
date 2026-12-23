@@ -9,48 +9,48 @@ const seoDescription =
 
 const guides = [
   {
-    slug: '/guias/mejores-cuentas-hysa-usa',
+    slug: '/guias/mejores-cuentas-hysa-usa/',
     category: 'Ahorro y FDIC',
     readingTime: '5 min de lectura',
     title: 'Cuentas HYSA en EE. UU.: Cómo funcionan y por qué superan al banco tradicional',
     excerpt: 'Cómo protege la FDIC hasta $250,000 USD, qué es el APY y cuánto pierdes dejando tu reserva al 0.45%.',
-    calculatorHref: '/calculadora-hysa-cds',
+    calculatorHref: '/calculadora-hysa-cds/',
     calculatorLabel: 'Calcular HYSA y CDs',
   },
   {
-    slug: '/guias/como-construir-credito-desde-cero-usa',
+    slug: '/guias/como-construir-credito-desde-cero-usa/',
     category: 'Puntaje FICO',
     readingTime: '6 min de lectura',
     title: 'Cómo construir tu historial de crédito desde cero en Estados Unidos',
     excerpt: 'Los 5 factores del FICO Score, la regla del 10% de utilización y cómo empezar con tarjetas aseguradas.',
-    calculatorHref: '/calculadora-deuda-tarjetas-apr',
+    calculatorHref: '/calculadora-deuda-tarjetas-apr/',
     calculatorLabel: 'Simular Plan de Tarjetas',
   },
   {
-    slug: '/guias/hipoteca-fha-vs-convencional-usa',
+    slug: '/guias/hipoteca-fha-vs-convencional-usa/',
     category: 'Vivienda y PITI',
     readingTime: '6 min de lectura',
     title: 'Hipoteca FHA vs. Convencional en EE. UU.: Down payment, PMI y gastos mensuales',
     excerpt: 'Cuándo conviene entrar con 3.5% en préstamo FHA o ahorrar el 20% para evitar el PMI.',
-    calculatorHref: '/simulador-hipoteca-usa',
+    calculatorHref: '/simulador-hipoteca-usa/',
     calculatorLabel: 'Simular Hipoteca USA',
   },
   {
-    slug: '/guias/como-salir-deudas-tarjetas-apr-usa',
+    slug: '/guias/como-salir-deudas-tarjetas-apr-usa/',
     category: 'Deudas APR',
     readingTime: '5 min de lectura',
     title: 'Cómo salir de deudas de tarjetas de crédito APR en Estados Unidos',
     excerpt: 'Comparativa práctica entre Método Avalancha y Bola de Nieve frente al pago mínimo.',
-    calculatorHref: '/calculadora-deuda-tarjetas-apr',
+    calculatorHref: '/calculadora-deuda-tarjetas-apr/',
     calculatorLabel: 'Simular Avalancha vs. Bola de Nieve',
   },
   {
-    slug: '/guias/roth-ira-vs-401k-employer-match',
+    slug: '/guias/roth-ira-vs-401k-employer-match/',
     category: 'Retiro e IRS',
     readingTime: '6 min de lectura',
     title: 'Roth IRA vs. 401(k): Orden estratégico para invertir y ahorrar impuestos en EE. UU.',
     excerpt: 'Cómo capturar el 100% del employer match y aprovechar el crecimiento libre de impuestos del Roth IRA.',
-    calculatorHref: '/simulador-retiro-roth-ira-401k',
+    calculatorHref: '/simulador-retiro-roth-ira-401k/',
     calculatorLabel: 'Simular Roth IRA y 401(k)',
   },
 ];
@@ -60,20 +60,20 @@ const collectionSchema = {
   '@type': 'CollectionPage',
   name: seoTitle,
   description: seoDescription,
-  url: new URL('/guias', siteConfig.siteUrl).toString(),
+  url: new URL('/guias/', siteConfig.siteUrl).toString(),
 };
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
-    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 1, name: 'Inicio', item: new URL('/', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias/', siteConfig.siteUrl).toString() },
   ],
 };
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/guias" jsonLd={[collectionSchema, breadcrumbSchema]}>
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath="/guias/" jsonLd={[collectionSchema, breadcrumbSchema]}>
   <section class="border-b border-[#E5E2DA] bg-[#F7F6F2] py-12 sm:py-16">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
@@ -125,16 +125,16 @@ const breadcrumbSchema = {
         Comparativas y escenarios populares
       </h2>
       <div class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <a href="/cuanto-rinden-50k-en-hysa-usa" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
+        <a href="/cuanto-rinden-50k-en-hysa-usa/" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
           Cuánto rinden $10k y $50k en HYSA →
         </a>
-        <a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
+        <a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa/" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
           Tarjetas sin Annual Fee y Credit Builder →
         </a>
-        <a href="/como-salir-deudas-tarjetas-apr-usa" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
+        <a href="/como-salir-deudas-tarjetas-apr-usa/" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
           Salir de deudas APR (Avalancha) →
         </a>
-        <a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
+        <a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa/" class="editorial-card editorial-card-hover rounded-2xl p-4 text-sm font-semibold text-[#14181F] hover:text-[#163A5F]">
           Cuánto acumulas en Roth IRA y 401(k) →
         </a>
       </div>

@@ -13,7 +13,7 @@ const title = 'Hipoteca FHA vs. Convencional en EE. UU.: Down payment, PMI y cos
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
   'Diferencias clave entre préstamo hipotecario FHA (3.5% down payment) y Convencional en Estados Unidos: puntaje FICO mínimo, seguro hipotecario PMI/MIP y regla del 28% DTI.';
-const canonicalPath = '/guias/hipoteca-fha-vs-convencional-usa';
+const canonicalPath = '/guias/hipoteca-fha-vs-convencional-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
 const articleSchema = {
@@ -43,7 +43,7 @@ const breadcrumbSchema = {
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
-        <a href="/guias" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
+        <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
         <span class="font-medium text-[#14181F]">FHA vs. Convencional</span>
       </nav>
       <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Hipotecas EE. UU. · Lectura de 6 min</span>
@@ -73,7 +73,7 @@ const breadcrumbSchema = {
 
     <AffiliateComparisonBlock categoria="mortgage" titulo="Opciones hipotecarias de referencia en EE. UU." />
     <RateAlertCard defaultInterest="Hipotecas y Créditos" />
-    <GuideCalculatorCta href="/simulador-hipoteca-usa?monto=380000&plazo=30&tasa=6.5" ctaLabel="Simular mi Hipoteca USA" description="Calcula Principal, Interés, Property Tax, Seguro, HOA y PMI en segundos." />
+    <GuideCalculatorCta href="/simulador-hipoteca-usa/?monto=380000&plazo=30&tasa=6.5" ctaLabel="Simular mi Hipoteca USA" description="Calcula Principal, Interés, Property Tax, Seguro, HOA y PMI en segundos." />
     <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
       <RelatedCalculators currentPath={Astro.url.pathname} />

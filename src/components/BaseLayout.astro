@@ -30,19 +30,24 @@ const {
   noindex = false,
 } = Astro.props;
 
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? siteConfig.siteUrl).toString();
+const cleanCanonicalPath = (canonicalPath || '/').split('?')[0].split('#')[0] || '/';
+const normalizedCanonicalPath =
+  cleanCanonicalPath === '/'
+    ? '/'
+    : `${cleanCanonicalPath.startsWith('/') ? '' : '/'}${cleanCanonicalPath.replace(/\/+$/, '')}/`;
+const canonicalUrl = new URL(normalizedCanonicalPath, Astro.site ?? siteConfig.siteUrl).toString();
 const ogImageUrl = new URL('/og-card.svg', Astro.site ?? siteConfig.siteUrl).toString();
 const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 
 const navItems = [
-  { href: '/simulador-paycheck-impuestos-401k-usa', label: 'Paycheck 2026' },
-  { href: '/comparador-hysa-vs-treasury-bills-usa', label: 'HYSA vs T-Bills' },
-  { href: '/calculadora-hysa-cds', label: 'HYSA y CDs' },
-  { href: '/simulador-hipoteca-usa', label: 'Hipoteca' },
-  { href: '/calculadora-deuda-tarjetas-apr', label: 'Tarjetas APR' },
-  { href: '/simulador-retiro-roth-ira-401k', label: 'Roth IRA / 401k' },
-  { href: '/calculadora-interes-compuesto-sp500', label: 'S&P 500' },
+  { href: '/simulador-paycheck-impuestos-401k-usa/', label: 'Paycheck 2026' },
+  { href: '/comparador-hysa-vs-treasury-bills-usa/', label: 'HYSA vs T-Bills' },
+  { href: '/calculadora-hysa-cds/', label: 'HYSA y CDs' },
+  { href: '/simulador-hipoteca-usa/', label: 'Hipoteca' },
+  { href: '/calculadora-deuda-tarjetas-apr/', label: 'Tarjetas APR' },
+  { href: '/simulador-retiro-roth-ira-401k/', label: 'Roth IRA / 401k' },
+  { href: '/calculadora-interes-compuesto-sp500/', label: 'S&P 500' },
 ];
 
 const isNavActive = (href: string) => currentPath === href || currentPath.startsWith(href + '/');
@@ -127,7 +132,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
             ))
           }
           <a
-            href="/recomendador"
+            href="/recomendador/"
             aria-current={isNavActive('/recomendador') ? 'page' : undefined}
             class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-colors ${
               isNavActive('/recomendador')
@@ -138,7 +143,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
             Recomendador
           </a>
           <a
-            href="/guias"
+            href="/guias/"
             aria-current={isNavActive('/guias') ? 'page' : undefined}
             class={`ml-1 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-xs font-semibold border transition-colors ${
               isNavActive('/guias')
@@ -189,14 +194,14 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
               }
               <div class="my-1.5 border-t border-[#E5E2DA]"></div>
               <a
-                href="/recomendador"
+                href="/recomendador/"
                 aria-current={isNavActive('/recomendador') ? 'page' : undefined}
                 class="rounded-lg bg-[#163A5F] px-3 py-2 text-sm font-semibold text-white transition-colors hover:bg-[#0F2944]"
               >
                 Recomendador Financiero
               </a>
               <a
-                href="/guias"
+                href="/guias/"
                 aria-current={isNavActive('/guias') ? 'page' : undefined}
                 class="rounded-lg bg-[#F1EFEA] px-3 py-2 text-sm font-semibold text-[#163A5F] transition-colors hover:bg-[#E5E2DA]"
               >
@@ -211,7 +216,7 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
                 App Gratis (Mi Panel) ↗
               </a>
               <a
-                href="/sobre-nosotros"
+                href="/sobre-nosotros/"
                 aria-current={isNavActive('/sobre-nosotros') ? 'page' : undefined}
                 class="rounded-lg px-3 py-2 text-sm text-[#4B5563] hover:bg-[#F1EFEA] hover:text-[#14181F]"
               >
@@ -243,39 +248,39 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
           <div>
             <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Calculadoras US</h3>
             <ul class="mt-3.5 space-y-2.5 text-xs">
-              <li><a href="/simulador-paycheck-impuestos-401k-usa" class="font-semibold text-[#163A5F] transition hover:text-[#0F2944] hover:underline">Paycheck, Tax & 401(k)/HSA 2026</a></li>
-              <li><a href="/comparador-hysa-vs-treasury-bills-usa" class="font-semibold text-[#1F6E4A] transition hover:underline">HYSA vs. US Treasury Bills (After-Tax)</a></li>
-              <li><a href="/calculadora-hysa-cds" class="transition hover:text-[#163A5F]">Cuentas HYSA y CDs</a></li>
-              <li><a href="/simulador-hipoteca-usa" class="transition hover:text-[#163A5F]">Hipoteca USA (P&I, Tax y PMI)</a></li>
-              <li><a href="/calculadora-deuda-tarjetas-apr" class="transition hover:text-[#163A5F]">Pago de Tarjetas APR</a></li>
-              <li><a href="/simulador-retiro-roth-ira-401k" class="transition hover:text-[#163A5F]">Retiro Roth IRA y 401(k)</a></li>
-              <li><a href="/calculadora-prestamo-auto" class="transition hover:text-[#163A5F]">Préstamo de Auto (Auto Loan)</a></li>
-              <li><a href="/calculadora-sueldo-neto-usa" class="transition hover:text-[#163A5F]">Paycheck / Sueldo Neto USA</a></li>
-              <li><a href="/calculadora-interes-compuesto-sp500" class="transition hover:text-[#163A5F]">Interés Compuesto S&P 500</a></li>
+              <li><a href="/simulador-paycheck-impuestos-401k-usa/" class="font-semibold text-[#163A5F] transition hover:text-[#0F2944] hover:underline">Paycheck, Tax & 401(k)/HSA 2026</a></li>
+              <li><a href="/comparador-hysa-vs-treasury-bills-usa/" class="font-semibold text-[#1F6E4A] transition hover:underline">HYSA vs. US Treasury Bills (After-Tax)</a></li>
+              <li><a href="/calculadora-hysa-cds/" class="transition hover:text-[#163A5F]">Cuentas HYSA y CDs</a></li>
+              <li><a href="/simulador-hipoteca-usa/" class="transition hover:text-[#163A5F]">Hipoteca USA (P&I, Tax y PMI)</a></li>
+              <li><a href="/calculadora-deuda-tarjetas-apr/" class="transition hover:text-[#163A5F]">Pago de Tarjetas APR</a></li>
+              <li><a href="/simulador-retiro-roth-ira-401k/" class="transition hover:text-[#163A5F]">Retiro Roth IRA y 401(k)</a></li>
+              <li><a href="/calculadora-prestamo-auto/" class="transition hover:text-[#163A5F]">Préstamo de Auto (Auto Loan)</a></li>
+              <li><a href="/calculadora-sueldo-neto-usa/" class="transition hover:text-[#163A5F]">Paycheck / Sueldo Neto USA</a></li>
+              <li><a href="/calculadora-interes-compuesto-sp500/" class="transition hover:text-[#163A5F]">Interés Compuesto S&P 500</a></li>
             </ul>
           </div>
 
           <div>
             <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Guías y Comparativas</h3>
             <ul class="mt-3.5 space-y-2.5 text-xs">
-              <li><a href="/recomendador" class="transition hover:text-[#163A5F]">Recomendador Financiero</a></li>
-              <li><a href="/guias" class="transition hover:text-[#163A5F]">Todas las Guías EE. UU.</a></li>
-              <li><a href="/cuanto-rinden-50k-en-hysa-usa" class="transition hover:text-[#163A5F]">Cuánto rinden $10k y $50k en HYSA</a></li>
-              <li><a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa" class="transition hover:text-[#163A5F]">Tarjetas sin Annual Fee y Credit Builder</a></li>
-              <li><a href="/como-salir-deudas-tarjetas-apr-usa" class="transition hover:text-[#163A5F]">Salir de deudas APR en EE. UU.</a></li>
-              <li><a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa" class="transition hover:text-[#163A5F]">Roth IRA vs. 401(k) en 2026</a></li>
+              <li><a href="/recomendador/" class="transition hover:text-[#163A5F]">Recomendador Financiero</a></li>
+              <li><a href="/guias/" class="transition hover:text-[#163A5F]">Todas las Guías EE. UU.</a></li>
+              <li><a href="/cuanto-rinden-50k-en-hysa-usa/" class="transition hover:text-[#163A5F]">Cuánto rinden $10k y $50k en HYSA</a></li>
+              <li><a href="/mejores-tarjetas-sin-anualidad-credit-builder-usa/" class="transition hover:text-[#163A5F]">Tarjetas sin Annual Fee y Credit Builder</a></li>
+              <li><a href="/como-salir-deudas-tarjetas-apr-usa/" class="transition hover:text-[#163A5F]">Salir de deudas APR en EE. UU.</a></li>
+              <li><a href="/cuanto-ahorrar-roth-ira-401k-retiro-usa/" class="transition hover:text-[#163A5F]">Roth IRA vs. 401(k) en 2026</a></li>
             </ul>
           </div>
 
           <div>
             <h3 class="text-xs font-bold tracking-wider text-[#14181F] uppercase">Transparencia y Legal</h3>
             <ul class="mt-3.5 space-y-2.5 text-xs">
-              <li><a href="/sobre-nosotros" class="transition hover:text-[#163A5F]">Sobre Nosotros</a></li>
-              <li><a href="/aviso-legal" class="transition hover:text-[#163A5F]">Aviso Legal</a></li>
-              <li><a href="/politica-privacidad" class="transition hover:text-[#163A5F]">Privacy Policy / Privacidad</a></li>
-              <li><a href="/divulgacion-afiliados" class="transition hover:text-[#163A5F]">FTC Affiliate Disclosure</a></li>
-              <li><a href="/politica-cookies" class="transition hover:text-[#163A5F]">Cookie Policy</a></li>
-              <li><a href="/contacto" class="transition hover:text-[#163A5F]">Contacto</a></li>
+              <li><a href="/sobre-nosotros/" class="transition hover:text-[#163A5F]">Sobre Nosotros</a></li>
+              <li><a href="/aviso-legal/" class="transition hover:text-[#163A5F]">Aviso Legal</a></li>
+              <li><a href="/politica-privacidad/" class="transition hover:text-[#163A5F]">Privacy Policy / Privacidad</a></li>
+              <li><a href="/divulgacion-afiliados/" class="transition hover:text-[#163A5F]">FTC Affiliate Disclosure</a></li>
+              <li><a href="/politica-cookies/" class="transition hover:text-[#163A5F]">Cookie Policy</a></li>
+              <li><a href="/contacto/" class="transition hover:text-[#163A5F]">Contacto</a></li>
             </ul>
           </div>
         </div>
