@@ -1,6 +1,11 @@
 import { useMemo, useState } from 'preact/hooks';
 import BreakdownBar from '../charts/BreakdownBar';
 import { formatCurrency, formatPercent } from '../../utils/formatters';
+import {
+  computeFederalIncomeTax2026,
+  computeFicaTax2026,
+  type FilingStatus2026,
+} from '../../utils/usTax2026';
 
 type FilingStatus = 'single' | 'married';
 type PayPeriod = 'biweekly' | 'monthly';
@@ -12,40 +17,6 @@ const STATE_PRESETS = [
   { name: 'California / New York (~6.5% efectivo est.)', tax: 6.5 },
 ];
 
-function computeFederalTax2026(annualGross: number, status: FilingStatus): number {
-  const stdDeduction = status === 'married' ? 30000 : 15000;
-  const taxable = Math.max(0, annualGross - stdDeduction);
-  const brackets =
-    status === 'married'
-      ? [
-          { cap: 23850, rate: 0.1 },
-          { cap: 96950, rate: 0.12 },
-          { cap: 206700, rate: 0.22 },
-          { cap: 394600, rate: 0.24 },
-          { cap: 501050, rate: 0.32 },
-          { cap: 751600, rate: 0.35 },
-          { cap: Infinity, rate: 0.37 },
-        ]
-      : [
-          { cap: 11925, rate: 0.1 },
-          { cap: 48475, rate: 0.12 },
-          { cap: 103350, rate: 0.22 },
-          { cap: 197300, rate: 0.24 },
-          { cap: 250525, rate: 0.32 },
-          { cap: 626350, rate: 0.35 },
-          { cap: Infinity, rate: 0.37 },
-        ];
-
-  let tax = 0;
-  let prev = 0;
-  for (const b of brackets) {
-    if (taxable <= prev) break;
-    tax += (Math.min(taxable, b.cap) - prev) * b.rate;
-    prev = b.cap;
-  }
-  return tax;
-}
-
 export default function PaycheckUsCalculator() {
   const [annualSalary, setAnnualSalary] = useState<number>(65000);
   const [filingStatus, setFilingStatus] = useState<FilingStatus>('single');
@@ -54,11 +25,9 @@ export default function PaycheckUsCalculator() {
 
   const result = useMemo(() => {
     const gross = Math.max(5000, Number.isFinite(annualSalary) ? annualSalary : 65000);
-    const federalTax = computeFederalTax2026(gross, filingStatus);
-    // FICA: Social Security 6.2% (hasta ~$176,100) + Medicare 1.45%
-    const ssTax = Math.min(gross, 176100) * 0.062;
-    const medicareTax = gross * 0.0145;
-    const ficaTax = ssTax + medicareTax;
+    const status2026: FilingStatus2026 = filingStatus === 'married' ? 'married_joint' : 'single';
+    const { federalTax } = computeFederalIncomeTax2026(gross, status2026);
+    const { totalFicaTax: ficaTax } = computeFicaTax2026(gross, 0, status2026);
     const stateTax = gross * (Math.max(0, Number.isFinite(stateTaxPct) ? stateTaxPct : 0) / 100);
 
     const totalTax = federalTax + ficaTax + stateTax;

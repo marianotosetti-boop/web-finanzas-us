@@ -1,3 +1,5 @@
+// Fuente única de verdad fiscal 2026: src/data/us-tax-2026.json
+// Revisión programada: enero 2027 con tablas oficiales IRS y SSA.
 import taxData from '../data/us-tax-2026.json';
 
 export type FilingStatus2026 = 'single' | 'married_joint';

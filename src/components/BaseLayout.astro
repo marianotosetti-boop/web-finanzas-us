@@ -325,5 +325,73 @@ const isNavActive = (href: string) => currentPath === href || currentPath.starts
         els.forEach((el) => io.observe(el));
       })();
     </script>
+
+    <script is:inline>
+      (() => {
+        const dispatchTrack = (eventName, payload) => {
+          try {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', eventName, payload);
+            }
+          } catch {}
+          try {
+            if (Array.isArray(window.dataLayer)) {
+              window.dataLayer.push({ event: eventName, ...payload });
+            }
+          } catch {}
+          try {
+            window.dispatchEvent(
+              new CustomEvent('ff:track', { detail: { event: eventName, ...payload } })
+            );
+          } catch {}
+        };
+
+        document.addEventListener(
+          'click',
+          (ev) => {
+            try {
+              const target = ev.target instanceof Element ? ev.target : null;
+              if (!target) return;
+              const sourcePage = window.location.pathname || '/';
+
+              const actionEl = target.closest('[data-track-action]');
+              if (actionEl) {
+                const action = (actionEl.getAttribute('data-track-action') || '').trim();
+                if (action) {
+                  dispatchTrack('calculator_action', { action, source_page: sourcePage });
+                }
+              }
+
+              const linkEl = target.closest('a[href]');
+              if (linkEl) {
+                const rel = (linkEl.getAttribute('rel') || '').toLowerCase();
+                const explicitPartner = (linkEl.getAttribute('data-aff-partner') || '').trim();
+                const isSponsored = /\bsponsored\b/.test(rel);
+                if (isSponsored || explicitPartner) {
+                  let partner = explicitPartner;
+                  if (!partner) {
+                    try {
+                      partner = new URL(linkEl.href, window.location.origin).hostname.replace(/^www\./, '');
+                    } catch {
+                      partner = 'unknown';
+                    }
+                  }
+                  const linkText = (linkEl.textContent || '')
+                    .replace(/\s+/g, ' ')
+                    .trim()
+                    .slice(0, 60);
+                  dispatchTrack('affiliate_click', {
+                    partner,
+                    source_page: sourcePage,
+                    link_text: linkText,
+                  });
+                }
+              }
+            } catch {}
+          },
+          { passive: true }
+        );
+      })();
+    </script>
   </body>
 </html>
