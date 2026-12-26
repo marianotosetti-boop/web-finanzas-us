@@ -62,13 +62,55 @@ const breadcrumbSchema = {
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[#14181F]">1. Diferencia fiscal: Pre-Tax (401k) vs. Tax-Free Growth (Roth IRA)</h2>
-        <p>Las aportaciones tradicionales al 401(k) reducen tu ingreso gravable del año actual, mientras que en el Roth IRA aportas dólares que ya pagaron impuestos pero todas las ganancias acumuladas se retiran 100% libres de impuestos en la jubilación.</p>
+        <p>Las aportaciones tradicionales al <strong>401(k)</strong> reducen tu ingreso gravable del año actual y tributan al retirar en la jubilación, mientras que en el <strong>Roth IRA</strong> aportas dólares después de impuestos y tanto el crecimiento compuesto como los retiros calificados (59.5 años y regla de 5 años) quedan libres de impuestos federales.</p>
+        <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+              <tr>
+                <th class="px-3.5 py-2.5">Característica</th>
+                <th class="px-3.5 py-2.5">401(k) Tradicional</th>
+                <th class="px-3.5 py-2.5">Roth IRA</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E2DA]">
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Límite IRS 2026</td><td class="font-mono px-3.5 py-2.5">$24,500 USD (empleado)</td><td class="font-mono px-3.5 py-2.5">$7,500 USD ($8,600 si 50+)</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Employer match</td><td class="px-3.5 py-2.5">Sí, según plan del empleador</td><td class="px-3.5 py-2.5">No (cuenta individual)</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Impuesto al retirar</td><td class="px-3.5 py-2.5">Ingreso ordinario + RMDs</td><td class="px-3.5 py-2.5">$0 federal calificado (sin RMDs)</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
+
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Por qué no dejar nunca el Employer Match sobre la mesa</h2>
+        <h2 class="text-xl font-bold text-[#14181F]">2. Ejemplo numérico en USD: combinar Employer Match + Roth IRA</h2>
         <AdSlot slotId="guia-mid" />
-        <p>Si tu empleador iguala dólar por dólar hasta el 4% de tu salario y solo aportas 2%, estás renunciando literalmente a dinero gratis de compensación laboral y a décadas de interés compuesto sobre ese aporte.</p>
+        <p>Supón un salario anual de <strong>$75,000 USD</strong> donde tu empleador iguala dólar por dólar hasta el 4% (<em>100% match</em>). Si aportas 4% a tu 401(k) (<strong>$3,000/año</strong>), tu empresa suma otros <strong>$3,000/año</strong> de compensación adicional: $6,000 anuales trabajando desde el día uno. Si además destinas <strong>$400/mes</strong> ($4,800/año) a un Roth IRA invertido en un fondo indexado del S&amp;P 500 con comisión baja (<em>expense ratio</em> menor al 0.10%), inviertes <strong>$10,800/año</strong> ($900/mes). Al 8% anual compuesto durante 25 años, el conjunto supera los <strong>$855,000 USD</strong>, con más de $380,000 USD en tu Roth IRA disponibles libres de impuestos federales.</p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre Roth IRA y 401(k)</h2>
+        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Qué pasa si cambio de trabajo con saldo en mi 401(k)?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">Tus aportes propios siempre te pertenecen al 100% y el <em>employer match</em> depende del calendario de <em>vesting</em> de tu empresa. Al salir, puedes hacer un <em>direct rollover</em> hacia un Rollover IRA o al plan de tu nuevo empleador sin pagar impuestos ni la penalización del 10% por retiro anticipado.</p>
+          </details>
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Puedo retirar mis aportes del Roth IRA antes de los 59.5 años?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">Sí. Las contribuciones originales (el capital que tú depositaste) pueden retirarse en cualquier momento sin impuestos ni penalización, aunque las ganancias acumuladas deben permanecer hasta cumplir 59.5 años y la regla de los 5 años para quedar exentas.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
+        <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
+        <p class="mt-1.5">IRS (<em>Publication 590-A/590-B</em> y límites anuales de planes 401(k)/IRA), Federal Reserve y SEC (Investor.gov sobre fondos indexados y comisiones).</p>
+      </div>
     </div>
 
     <AffiliateComparisonBlock categoria="investing" titulo="Cuentas Roth IRA y brókeres S&P 500 de referencia" />

@@ -62,13 +62,60 @@ const breadcrumbSchema = {
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[#14181F]">1. Cuándo conviene FHA y cuándo Convencional</h2>
-        <p>Si tu FICO Score está entre 580 y 660 o cuentas con poco enganche inicial, FHA suele aprobar más fácil. Si superas 700–740 de FICO, una hipoteca convencional ofrece menor costo de seguro y la posibilidad de cancelar el PMI sin refinanciar.</p>
+        <p>Si tu FICO Score está entre 580 y 660 o cuentas con poco enganche inicial, una hipoteca <strong>FHA</strong> respaldada por la Federal Housing Administration suele aprobar con mayor flexibilidad. Si superas 700–740 de FICO, una hipoteca <strong>Convencional</strong> ofrece menor costo total de seguro y te permite cancelar el PMI sin tener que refinanciar.</p>
+        <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+              <tr>
+                <th class="px-3.5 py-2.5">Criterio</th>
+                <th class="px-3.5 py-2.5">Hipoteca FHA</th>
+                <th class="px-3.5 py-2.5">Hipoteca Convencional</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E2DA]">
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Down payment mínimo</td><td class="px-3.5 py-2.5">3.5% (FICO 580+)</td><td class="px-3.5 py-2.5">3%–5% (20% evita PMI)</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Seguro hipotecario</td><td class="px-3.5 py-2.5">Upfront MIP (1.75%) + Annual MIP</td><td class="px-3.5 py-2.5">PMI privado según FICO y LTV</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Cancelación del seguro</td><td class="px-3.5 py-2.5">Toda la vida del préstamo si enganche &lt; 10%</td><td class="px-3.5 py-2.5">Solicitable al 20% equity; automática al 22%</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
+
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Closing costs y regla del 28% front-end DTI</h2>
+        <h2 class="text-xl font-bold text-[#14181F]">2. Ejemplo numérico en USD: casa de $380,000 a 30 años (6.50%)</h2>
         <AdSlot slotId="guia-mid" />
-        <p>Reserva entre 2% y 5% adicional del precio de la casa para Closing Costs (originación, tasación, seguro de título y escrow inicial) y procura que tu pago PITI total no supere el 28% de tus ingresos brutos mensuales.</p>
+        <p>En una vivienda de <strong>$380,000 USD</strong> al <strong>6.50%</strong> fijo a 30 años:</p>
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong>Con FHA (3.5% = $13,300 de enganche):</strong> financias $366,700 más un <em>Upfront MIP</em> de <strong>$6,417</strong> (1.75%), pagas unos <strong>$2,358/mes</strong> de capital e interés más ~<strong>$168/mes</strong> de MIP mensual, además de <em>Property Taxes</em> (~$380/mes) y seguro de vivienda (~$140/mes) = ~<strong>$3,046/mes</strong> PITI.</li>
+          <li><strong>Con Convencional (5% = $19,000 de enganche, FICO 740):</strong> financias $361,000 sin cargo <em>upfront</em>, pagas ~<strong>$2,282/mes</strong> de P&amp;I más ~<strong>$155/mes</strong> de PMI (eliminable al alcanzar 20% de equity), sumando ~<strong>$2,957/mes</strong> PITI.</li>
+        </ul>
+        <p>Reserva además entre <strong>2% y 5%</strong> ($7,600 a $19,000 USD) para <em>Closing Costs</em> (tasación, originación, seguro de título y depósito de <em>escrow</em>) y procura que tu pago PITI no supere el <strong>28%</strong> de tu ingreso bruto mensual (<em>front-end DTI</em>).</p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre FHA y Convencional</h2>
+        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Puedo eliminar el MIP de una hipoteca FHA más adelante?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">Si diste menos del 10% de <em>down payment</em>, el MIP permanece durante toda la vida del préstamo FHA. La vía habitual para eliminarlo es refinanciar a una hipoteca convencional una vez que alcances 20% de <em>equity</em> y un FICO competitivo.</p>
+          </details>
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Qué documento debo exigir para comparar ofertas entre lenders?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">Solicita siempre el <strong>Loan Estimate</strong> oficial de 3 páginas a al menos tres prestamistas el mismo día para comparar tasa de interés, APR real, puntos de descuento y <em>closing costs</em> en formato estandarizado por el CFPB.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
+        <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
+        <p class="mt-1.5">FHA / HUD (Handbook 4000.1 sobre enganche y primas MIP), CFPB (<em>Loan Estimate</em>, <em>Closing Disclosure</em> y cancelación de PMI bajo la <em>Homeowners Protection Act</em>) y FHFA.</p>
+      </div>
     </div>
 
     <AffiliateComparisonBlock categoria="mortgage" titulo="Opciones hipotecarias de referencia en EE. UU." />

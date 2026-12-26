@@ -9,10 +9,10 @@ import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
 import { brandName, legalEntity, regulatoryDisclaimer, siteConfig } from '../../config/site.config';
 
-const title = 'Cómo salir de deudas de tarjetas APR en EE. UU.: Método Avalancha vs. Bola de Nieve';
+const title = 'Cómo salir de deudas de tarjetas APR en EE. UU.: interés diario, FICO y derechos CFPB';
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
-  'Estrategia matemática en dólares para eliminar deudas de tarjetas de crédito con APR del 20%–29% en Estados Unidos y recuperar tu puntaje FICO.';
+  'Entiende cómo se calcula el interés diario compuesto (Daily Periodic Rate) en tarjetas de EE. UU., su impacto en tu FICO Score, programas hardship y derechos ante el CFPB.';
 const canonicalPath = '/guias/como-salir-deudas-tarjetas-apr-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 
@@ -61,14 +61,46 @@ const breadcrumbSchema = {
 
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">1. Por qué los intereses APR crecen tan rápido</h2>
-        <p>En Estados Unidos las tarjetas calculan el interés con la tasa periódica diaria (APR / 365) sobre tu Average Daily Balance. Cuando solo cubres el 2%–3% mínimo, casi todo el pago se va a intereses y muy poco reduce tu deuda real.</p>
+        <h2 class="text-xl font-bold text-[#14181F]">1. Cómo se calcula el interés diario compuesto (Daily Periodic Rate)</h2>
+        <p>En Estados Unidos, la mayoría de las tarjetas aplica una <strong>Daily Periodic Rate (DPR)</strong> dividiendo el APR anual entre 365 y aplicándola cada día sobre tu <em>Average Daily Balance</em>. Si arrastras saldo de un mes a otro, pierdes el periodo de gracia (<em>grace period</em>) y los nuevos cargos empiezan a devengar intereses de inmediato.</p>
+        <p><strong>Ejemplo numérico en USD:</strong> con un saldo promedio de <strong>$4,500 USD</strong> al <strong>25.55% APR</strong>, tu tasa diaria es <strong>0.07%</strong> (25.55% ÷ 365), lo que equivale a <strong>$3.15 USD diarios</strong> o unos <strong>$94.50 USD</strong> en un ciclo de 30 días. Si tu pago mínimo es de $135 USD, el 70% se va solo a intereses y apenas reduces $40.50 del capital.</p>
       </section>
+
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. El efecto cascada al liquidar la primera tarjeta</h2>
+        <h2 class="text-xl font-bold text-[#14181F]">2. Impacto de la utilización en tu puntaje FICO</h2>
         <AdSlot slotId="guia-mid" />
-        <p>El secreto de ambos métodos está en nunca bajar tu presupuesto mensual total: al terminar la primera tarjeta, sumas su pago mínimo completo al ataque de la siguiente cuenta hasta quedar en cero.</p>
+        <p>La utilización de crédito (saldo dividido entre límite total) representa el <strong>30% de tu FICO Score</strong>. Llevar una tarjeta de $6,000 de límite con $4,500 de saldo (75% de uso) castiga tu perfil y encarece cualquier préstamo de auto o seguro. Al bajar primero la tarjeta con mayor porcentaje de uso por debajo del 30% —y luego del 10%—, tu puntaje suele recuperarse en 1 a 2 ciclos de reporte.</p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">3. Negociación de APR, hardship programs y derechos ante el CFPB</h2>
+        <p>Si atraviesas una caída de ingresos o un APR superior al 25%, llama al departamento de retención de tu banco para solicitar una <strong>reducción permanente o temporal del APR</strong>, o pregunta por un <strong>credit card hardship program</strong> (que puede reducir la tasa a un dígito por 6–12 meses a cambio de congelar la tarjeta). Bajo el <strong>Credit CARD Act</strong>, los emisores están obligados a mostrar en tu estado de cuenta cuánto tiempo y dinero te cuesta pagar solo el mínimo; y si una agencia de cobro incurre en prácticas abusivas, puedes presentar un reclamo formal ante el <strong>CFPB</strong>.</p>
+      </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre intereses APR y negociación</h2>
+        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Pedir un hardship program daña mi historial de crédito?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">El impacto suele ser mucho menor que acumular pagos atrasados de 30+ días o caer en <em>collections</em>. Confirma siempre por escrito cómo reportará el banco tu cuenta mientras dure el acuerdo.</p>
+          </details>
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Cuándo recuperas el periodo de gracia (grace period) sin intereses?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">Normalmente tras pagar el 100% del <em>statement balance</em> durante uno o dos ciclos consecutivos completos, dependiendo de los términos del emisor.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
+        <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
+        <p class="mt-1.5">CFPB (<em>Credit CARD Act</em>, derechos de consumidores y quejas formales) y Federal Reserve (<em>Consumer Credit G.19</em> sobre tasas APR promedio).</p>
+      </div>
     </div>
 
     <AffiliateComparisonBlock categoria="credit-cards" titulo="Opciones de tarjetas en EE. UU." />

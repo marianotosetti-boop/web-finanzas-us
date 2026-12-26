@@ -23,7 +23,11 @@ const faqs = [
   },
   {
     question: '¿Los intereses ganados en una HYSA pagan impuestos al IRS?',
-    answer: 'Sí. Si recibes $10 USD o más de intereses en el año, el banco emitirá el formulario 1099-INT y los intereses tributan como ingreso ordinario en tu declaración federal.',
+    answer: 'Sí. Si recibes $10 USD o más de intereses en el año, el banco emitirá el formulario 1099-INT y los intereses tributan como ingreso ordinario tanto en tu declaración federal como en la estatal (si tu estado cobra State Income Tax).',
+  },
+  {
+    question: '¿Cuál es la diferencia entre una HYSA y un Certificado de Depósito (CD)?',
+    answer: 'La HYSA ofrece liquidez diaria con APY variable que se ajusta cuando la Reserva Federal mueve tasas; un CD fija tu APY durante un plazo (3 a 60 meses), pero suele aplicar una penalización de intereses si retiras antes del vencimiento.',
   },
 ];
 
@@ -78,13 +82,37 @@ const breadcrumbSchema = {
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[#14181F]">1. Por qué las cuentas de ahorro tradicionales pagan tan poco</h2>
-        <p>Los grandes bancos con miles de sucursales físicas mantienen altos costos operativos y ofrecen tasas cercanas al 0.01%–0.45% APY. Al dejar $20,000 USD allí, apenas obtienes unos $90 USD al año frente a ~$900 USD en una HYSA al 4.50% APY.</p>
+        <p>Los grandes bancos con miles de sucursales físicas mantienen altos costos operativos y ofrecen tasas cercanas al 0.01%–0.45% APY. Al operar de forma 100% digital, los bancos online trasladan ese ahorro en estructura a tasas competitivas alineadas con la tasa de referencia de la Reserva Federal.</p>
+        <p><strong>Ejemplo numérico en USD (24 meses):</strong> si depositas un fondo de emergencia de <strong>$15,000 USD</strong> en un banco tradicional al <strong>0.45% APY</strong>, acumulas unos <strong>$135 USD</strong> en intereses tras dos años. Ese mismo saldo en una HYSA al <strong>4.50% APY</strong> con capitalización mensual genera alrededor de <strong>$1,408 USD</strong> brutos: una diferencia de <strong>+$1,273 USD</strong> sin asumir riesgo bursátil.</p>
       </section>
+
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[#14181F]">2. Qué revisar antes de abrir una HYSA o un CD</h2>
         <AdSlot slotId="guia-mid" />
-        <p>Confirma siempre que la institución muestre el sello oficial <strong>Member FDIC</strong> (o NCUA), verifica que no exista cargo mensual de mantenimiento ($0 monthly fee) y revisa si el APY requiere depósito directo o saldo mínimo.</p>
+        <p>Confirma siempre que la institución muestre el sello oficial <strong>Member FDIC</strong> (bancos) o <strong>NCUA</strong> (credit unions), que protege hasta <strong>$250,000 USD</strong> por depositante y por entidad. Revisa también que no exista cargo mensual de mantenimiento ($0 monthly fee), si el APY exige depósito directo o saldo mínimo, y recuerda apartar tu tramo marginal para el impuesto reportado en el <strong>IRS Form 1099-INT</strong>.</p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre cuentas HYSA</h2>
+        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
+          {
+            faqs.map((faq) => (
+              <details class="group p-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+                  <span>{faq.question}</span>
+                  <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+                </summary>
+                <p class="mt-2 text-sm leading-relaxed text-[#4B5563]">{faq.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </section>
+
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
+        <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
+        <p class="mt-1.5">FDIC (cobertura federal de depósitos y promedios nacionales de tasas), NCUA, Federal Reserve (Federal Funds Rate) e IRS (Form 1099-INT).</p>
+      </div>
     </div>
 
     <AffiliateComparisonBlock categoria="hysa" titulo="Cuentas HYSA y CDs de referencia en EE. UU." />

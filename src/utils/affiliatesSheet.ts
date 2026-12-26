@@ -105,7 +105,7 @@ export function parseAffiliatesCsv(csvText: string): AffiliateOffer[] {
       category: rawCategory,
       headline: get(idxHeadline),
       numericRate: Number.isFinite(parsedRate) ? parsedRate : 0,
-      badge: get(idxBadge) || 'Próximamente',
+      badge: get(idxBadge) || 'Referencia informativa',
       bullets,
       baseUrl: get(idxBaseUrl) || '#',
       active,

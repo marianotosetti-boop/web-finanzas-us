@@ -16,8 +16,8 @@ import { brandName, contactEmail, domain } from '../config/site.config';
       <section>
         <h2 class="text-lg font-bold text-[#14181F]">1. ¿Qué son las cookies?</h2>
         <p class="mt-2">
-          Las cookies y el almacenamiento local (`localStorage`) son pequeños archivos que tu
-          navegador guarda para recordar tus preferencias técnicas y mejorar tu experiencia en{' '}
+          Las cookies y el almacenamiento local (<code>localStorage</code>) son pequeños archivos
+          que tu navegador guarda para recordar tus preferencias técnicas y mejorar tu experiencia en{' '}
           <strong class="text-[#14181F]">{brandName}</strong>.
         </p>
       </section>
@@ -30,8 +30,10 @@ import { brandName, contactEmail, domain } from '../config/site.config';
             no volver a mostrarlo en cada visita.
           </li>
           <li>
-            <strong class="text-[#14181F]">Publicitarias y de medición:</strong> Utilizadas por redes publicitarias como
-            Google AdSense para mostrar anuncios relevantes y medir impresiones.
+            <strong class="text-[#14181F]">Publicitarias y cookies de terceros (Google AdSense):</strong>{' '}
+            Proveedores externos, incluido Google AdSense, utilizan cookies de terceros para mostrar
+            anuncios relevantes según tus visitas previas a este u otros sitios web y para medir
+            impresiones y rendimiento publicitario.
           </li>
         </ul>
       </section>
@@ -40,7 +42,25 @@ import { brandName, contactEmail, domain } from '../config/site.config';
         <h2 class="text-lg font-bold text-[#14181F]">3. Cómo gestionar o revocar tu consentimiento</h2>
         <p class="mt-2">
           Puedes borrar las cookies y el almacenamiento local desde la configuración de tu navegador
-          en cualquier momento, o restablecer tu preferencia desde el siguiente botón:
+          en cualquier momento, gestionar o desactivar la publicidad personalizada en{' '}
+          <a
+            href="https://myadcenter.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
+          >
+            myadcenter.google.com
+          </a>{' '}
+          y{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
+          >
+            aboutads.info/choices
+          </a>
+          , o restablecer tu preferencia local desde el siguiente botón:
         </p>
         <button
           id="reset-cookie-consent"

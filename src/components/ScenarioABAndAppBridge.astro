@@ -79,9 +79,9 @@ const { showAppBridge = true } = Astro.props;
     const appLink = document.getElementById('save-panel-app-link');
     if (!root || !pinBtn || !clearBtn || !diffBox || !valAEl || !valBEl || !diffBadge) return;
 
-    const country = root.getAttribute('data-country') || 'MX';
-    const loc = root.getAttribute('data-locale') || 'es-MX';
-    const curr = root.getAttribute('data-currency') || 'MXN';
+    const country = root.getAttribute('data-country') || 'US';
+    const loc = root.getAttribute('data-locale') || 'es-US';
+    const curr = root.getAttribute('data-currency') || 'USD';
     let pinnedA = null;
     let rafTimer = null;
 

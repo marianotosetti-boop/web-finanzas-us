@@ -30,29 +30,63 @@ import { brandName, contactEmail, domain, legalEntity } from '../config/site.con
           2. Sin registros ni recolección de datos financieros personales
         </h2>
         <p class="mt-2">
-          No solicitamos creación de cuentas, RFC, CURP, números de cuenta ni datos bancarios para
+          No solicitamos creación de cuentas, SSN, ITIN, números de cuenta ni datos bancarios para
           utilizar nuestras herramientas. Los parámetros de simulación que compartes mediante URL
           permanecen únicamente en tu barra de direcciones y en el enlace que decidas copiar.
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-bold text-slate-900">3. Datos de contacto y comunicación</h2>
+        <h2 class="text-lg font-bold text-slate-900">
+          3. Tratamiento de consultas y uso técnico/analítico
+        </h2>
         <p class="mt-2">
           Si nos escribes voluntariamente a{' '}
           <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
             {contactEmail}
           </a>
-          , utilizaremos tu dirección de correo únicamente para responder a tu solicitud y no será
-          compartida con terceros.
+          , utilizaremos tu dirección de correo y el contenido de tu mensaje únicamente para atender
+          tu consulta, corregir datos o responder solicitudes de privacidad, sin vender ni ceder esa
+          información a terceros. Asimismo, el sitio puede registrar métricas técnicas y de uso
+          agregadas (como páginas visitadas, tipo de dispositivo o rendimiento de carga) con fines
+          estrictamente técnicos y analíticos para mantener la estabilidad y mejorar las
+          calculadoras.
         </p>
       </section>
 
       <section>
-        <h2 class="text-lg font-bold text-slate-900">4. Publicidad, cookies y enlaces externos</h2>
+        <h2 class="text-lg font-bold text-slate-900">
+          4. Publicidad y cookies de terceros (Google AdSense)
+        </h2>
         <p class="mt-2">
-          Este sitio puede mostrar anuncios y utilizar cookies técnicas o de análisis previa
-          aceptación en el banner correspondiente. Consulta los detalles en nuestra{' '}
+          Este sitio utiliza servicios de publicidad de proveedores externos, incluido{' '}
+          <strong>Google AdSense</strong>, para financiar el acceso gratuito a nuestras
+          herramientas. Los proveedores terceros, incluido Google, utilizan cookies de terceros para
+          mostrar anuncios basados en tus visitas previas a {domain} o a otros sitios web en
+          Internet. El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios
+          relevantes según tu actividad de navegación.
+        </p>
+        <p class="mt-2">
+          Puedes gestionar o desactivar la publicidad personalizada en cualquier momento desde{' '}
+          <a
+            href="https://myadcenter.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-emerald-700 underline"
+          >
+            Mi Centro de Anuncios de Google (myadcenter.google.com)
+          </a>{' '}
+          o inhabilitar cookies publicitarias de múltiples proveedores terceros participantes a
+          través de{' '}
+          <a
+            href="https://www.aboutads.info/choices/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-semibold text-emerald-700 underline"
+          >
+            Digital Advertising Alliance (aboutads.info/choices)
+          </a>
+          . Consulta más detalles sobre categorías y revocación en nuestra{' '}
           <a href="/politica-cookies/" class="font-semibold text-emerald-700 underline">
             Política de Cookies
           </a>

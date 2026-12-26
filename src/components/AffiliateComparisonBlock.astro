@@ -43,7 +43,7 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
               : 'bg-[#F1EFEA] text-[#163A5F] ring-1 ring-[#E5E2DA]'
           }`}
         >
-          {hayActivas ? 'Ofertas verificadas' : 'Próximamente · Tasas referenciales'}
+          {hayActivas ? 'Ofertas verificadas' : 'Tasas referenciales de mercado'}
         </span>
       </div>
 
@@ -109,7 +109,7 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
                     </a>
                   ) : (
                     <span class="inline-flex items-center rounded-lg bg-[#F1EFEA] px-2.5 py-1 text-[11px] font-semibold text-[#163A5F] ring-1 ring-[#E5E2DA]">
-                      Próximamente enlaces verificados
+                      Comparativa informativa · Verifica tasas y condiciones vigentes en cada institución
                     </span>
                   )}
                 </div>
@@ -219,7 +219,7 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
               const cta =
                 o.url && o.url !== '#'
                   ? `<a href="${escapeHtml(o.url)}" target="_blank" rel="nofollow sponsored noopener" class="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#163A5F] px-4 py-2.5 text-sm font-semibold text-white shadow-2xs transition-colors hover:bg-[#0F2944] sm:w-auto sm:min-w-[180px]">Ver oferta oficial <span class="transition-transform duration-150 group-hover:translate-x-0.5" aria-hidden="true">→</span></a>`
-                  : '<span class="inline-flex items-center rounded-lg bg-[#F1EFEA] px-2.5 py-1 text-[11px] font-semibold text-[#163A5F] ring-1 ring-[#E5E2DA]">Próximamente</span>';
+                  : '<span class="inline-flex items-center rounded-lg bg-[#F1EFEA] px-2.5 py-1 text-[11px] font-semibold text-[#163A5F] ring-1 ring-[#E5E2DA]">Referencia informativa</span>';
               const badgeDestacado = o.destacado
                 ? '<span class="inline-flex items-center gap-1 rounded-full bg-[#EEF3F8] px-2.5 py-0.5 text-[11px] font-bold text-[#163A5F] ring-1 ring-[#D5DFEA]"><span class="h-1.5 w-1.5 rounded-full bg-[#163A5F]" aria-hidden="true"></span>Referencia destacada</span>'
                 : '';

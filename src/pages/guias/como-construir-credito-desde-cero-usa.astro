@@ -62,13 +62,57 @@ const breadcrumbSchema = {
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
         <h2 class="text-xl font-bold text-[#14181F]">1. Cómo se compone el FICO Score en Estados Unidos</h2>
-        <p>Los tres burós (Experian, Equifax y TransUnion) evalúan cinco variables: historial de pagos (35%), utilización del límite disponible (30%), antigüedad de cuentas (15%), mezcla de crédito (10%) y nuevas consultas o hard inquiries (10%).</p>
+        <p>Los tres burós principales (<strong>Experian, Equifax y TransUnion</strong>) recopilan tu comportamiento financiero para que el modelo FICO evalúe cinco variables con pesos distintos:</p>
+        <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+              <tr>
+                <th class="px-3.5 py-2.5">Factor FICO</th>
+                <th class="px-3.5 py-2.5">Peso</th>
+                <th class="px-3.5 py-2.5">Acción clave</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E2DA]">
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Historial de pagos</td><td class="font-mono px-3.5 py-2.5">35%</td><td class="px-3.5 py-2.5">Activar autopay y evitar cualquier atraso de 30+ días</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Utilización de crédito</td><td class="font-mono px-3.5 py-2.5">30%</td><td class="px-3.5 py-2.5">Reportar menos del 10%–30% del límite en la fecha de corte</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Antigüedad del historial</td><td class="font-mono px-3.5 py-2.5">15%</td><td class="px-3.5 py-2.5">Conservar abierta tu primera tarjeta sin anualidad</td></tr>
+              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Mezcla y nuevas consultas</td><td class="font-mono px-3.5 py-2.5">20%</td><td class="px-3.5 py-2.5">Espaciar solicitudes (<em>hard inquiries</em>) cada 6 meses</td></tr>
+            </tbody>
+          </table>
+        </div>
       </section>
+
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Estrategia práctica en los primeros 6 meses</h2>
+        <h2 class="text-xl font-bold text-[#14181F]">2. Estrategia práctica y ejemplo numérico en USD</h2>
         <AdSlot slotId="guia-mid" />
-        <p>Abre una Secured Card con $200–$500 USD de depósito, domicilia un gasto pequeño recurrente (como internet o teléfono) y programa autopay por el 100% del statement balance para nunca pagar intereses APR.</p>
+        <p>Abre una <strong>Secured Credit Card</strong> sin cuota anual (aceptan SSN o ITIN) con un depósito de <strong>$400 USD</strong>. Si gastas $240 en el mes y dejas que corte así, reportas una utilización del <strong>60%</strong>, lo que frena tu puntaje aunque pagues a tiempo. En cambio, si solo cargas un servicio fijo de <strong>$32 USD/mes</strong> (<strong>8% de utilización</strong>) y programas autopay por el 100% del <em>statement balance</em>, pagas <strong>$0 USD</strong> en intereses y construyes un historial óptimo para graduarte a una tarjeta tradicional en 6 a 12 meses.</p>
+        <p>Evita errores frecuentes durante tu primer año: no solicites tres o cuatro tarjetas al mismo tiempo (cada <em>hard inquiry</em> resta puntos temporalmente), no retires efectivo con la tarjeta (<em>cash advance</em>, que cobra comisión inmediata e interés desde el día uno sin periodo de gracia) y verifica cada trimestre que tus datos aparezcan correctamente en los tres burós nacionales.</p>
       </section>
+
+      <section class="space-y-3">
+        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes</h2>
+        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Debo dejar un saldo pequeño sin pagar para subir mi crédito?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">No, es un mito costoso. Pagar el 100% del <em>statement balance</em> antes del <em>due date</em> construye exactamente el mismo historial positivo sin regalar un solo dólar en intereses APR.</p>
+          </details>
+          <details class="group p-4">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
+              <span>¿Dónde puedo revisar mi reporte de crédito oficial gratis?</span>
+              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
+            </summary>
+            <p class="mt-2 text-sm text-[#4B5563]">A través de <strong>AnnualCreditReport.com</strong>, el único portal autorizado por ley federal para consultar semanalmente tus reportes de Equifax, Experian y TransUnion sin afectar tu puntaje.</p>
+          </details>
+        </div>
+      </section>
+
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
+        <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
+        <p class="mt-1.5">CFPB (guías de construcción de crédito y derechos bajo la <em>Fair Credit Reporting Act</em>), Federal Reserve y FTC / AnnualCreditReport.com.</p>
+      </div>
     </div>
 
     <AffiliateComparisonBlock categoria="credit-cards" titulo="Tarjetas Credit Builder y Cashback en EE. UU." />
