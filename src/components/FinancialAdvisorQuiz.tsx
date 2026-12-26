@@ -90,7 +90,7 @@ function buildRecommendation(
       secondaryValue: `${apy.toFixed(2)}%`,
       calculatorHref: `/calculadora-hysa-cds/?monto=${amount}&plazo=${months}&tasa=${apy}`,
       calculatorLabel: 'Abrir Calculadora HYSA y CDs',
-      guideHref: '/guias/mejores-cuentas-hysa-usa',
+      guideHref: '/guias/mejores-cuentas-hysa-usa/',
       guideLabel: 'Leer guía: Cuentas HYSA en EE. UU.',
       affiliateCategory: 'hysa',
     };
@@ -107,7 +107,7 @@ function buildRecommendation(
         secondaryValue: '$0 Annual Fee',
         calculatorHref: `/calculadora-deuda-tarjetas-apr/?monto=${amount}`,
         calculatorLabel: 'Simular Plan de Tarjetas APR',
-        guideHref: '/guias/como-construir-credito-desde-cero-usa',
+        guideHref: '/guias/como-construir-credito-desde-cero-usa/',
         guideLabel: 'Leer guía: Construir crédito en EE. UU.',
         affiliateCategory: 'credit-cards',
       };
@@ -121,7 +121,7 @@ function buildRecommendation(
       secondaryValue: '22.4% – 28.9%',
       calculatorHref: `/calculadora-deuda-tarjetas-apr/?monto=${amount}`,
       calculatorLabel: 'Simular Avalancha vs. Bola de Nieve',
-      guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa',
+      guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa/',
       guideLabel: 'Leer guía: Salir de deudas APR',
       affiliateCategory: 'credit-cards',
     };
@@ -141,7 +141,7 @@ function buildRecommendation(
         secondaryValue: formatCurrency(homePrice),
         calculatorHref: `/simulador-hipoteca-usa/?monto=${homePrice}&plazo=30&tasa=${rate}`,
         calculatorLabel: 'Abrir Simulador de Hipoteca USA',
-        guideHref: '/guias/hipoteca-fha-vs-convencional-usa',
+        guideHref: '/guias/hipoteca-fha-vs-convencional-usa/',
         guideLabel: 'Leer guía: FHA vs. Convencional',
         affiliateCategory: 'mortgage',
       };
@@ -156,7 +156,7 @@ function buildRecommendation(
       secondaryValue: '36 – 48 meses',
       calculatorHref: `/calculadora-prestamo-auto/?monto=${Math.min(amount, 45000)}&plazo=48&tasa=6.2`,
       calculatorLabel: 'Abrir Calculadora de Auto Loan',
-      guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa',
+      guideHref: '/guias/como-salir-deudas-tarjetas-apr-usa/',
       guideLabel: 'Leer guía de deudas y crédito',
       affiliateCategory: 'mortgage',
     };
@@ -174,7 +174,7 @@ function buildRecommendation(
     secondaryValue: `${formatCurrency(monthlySave)}/mes`,
     calculatorHref: `/simulador-retiro-roth-ira-401k/?monto=${amount}&tasa=8.0`,
     calculatorLabel: 'Abrir Simulador Roth IRA y 401(k)',
-    guideHref: '/guias/roth-ira-vs-401k-employer-match',
+    guideHref: '/guias/roth-ira-vs-401k-employer-match/',
     guideLabel: 'Leer guía: Roth IRA vs. 401(k)',
     affiliateCategory: 'investing',
   };

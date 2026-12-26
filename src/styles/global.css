@@ -201,16 +201,33 @@ input[type="range"].fintech-slider::-moz-range-thumb {
   .no-print,
   .site-header,
   .site-footer,
+  header nav,
+  nav[aria-label="Migas de pan"],
+  nav[aria-label="Breadcrumb"],
   [data-ad-slot],
   [data-affiliate-comparison],
   #mobile-result-bar,
   #cookie-consent-banner,
-  input[type="range"] {
+  input[type="range"],
+  button {
     display: none !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 
   .print-only-header {
     display: flex !important;
+  }
+
+  .print-only-brand {
+    display: block !important;
+  }
+
+  .editorial-card {
+    box-shadow: none !important;
   }
 
   main {
@@ -219,6 +236,9 @@ input[type="range"].fintech-slider::-moz-range-thumb {
     padding: 0 !important;
   }
 
+  [data-result-panel],
+  table,
+  tr,
   details {
     break-inside: avoid;
   }
