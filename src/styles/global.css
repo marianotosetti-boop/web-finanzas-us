@@ -24,6 +24,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
     font-family: var(--font-sans);
     background-color: var(--brand-bg);
     color: var(--brand-ink);
@@ -78,6 +79,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+.ad-slot-container:empty,
+.ad-slot-container:has(ins[data-ad-status="unfilled"]) {
+  display: none;
+}
+
+.ad-slot-container:has(ins[data-ad-status="filled"]) {
+  margin-block: 1.5rem;
+}
+
 /* Superficie editorial estándar */
 .editorial-card {
   background-color: var(--brand-surface);
@@ -117,10 +127,10 @@
     linear-gradient(135deg, #F1EFEA 0%, #EAE6DC 55%, #E3EAF1 100%);
 }
 
-/* Scroll reveal sutil */
+/* Scroll reveal sutil (visible por defecto para evitar pantallas vacías antes del scroll) */
 .reveal {
-  opacity: 0;
-  transform: translateY(14px);
+  opacity: 1;
+  transform: none;
   transition:
     opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -128,7 +138,7 @@
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -205,6 +215,7 @@ input[type="range"].fintech-slider::-moz-range-thumb {
   nav[aria-label="Migas de pan"],
   nav[aria-label="Breadcrumb"],
   [data-ad-slot],
+  .ad-slot-container,
   [data-affiliate-comparison],
   #mobile-result-bar,
   #cookie-consent-banner,

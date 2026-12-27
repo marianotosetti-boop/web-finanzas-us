@@ -1,81 +1,100 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
-import { brandName, contactEmail, domain, legalEntity } from '../config/site.config';
+import { brandName, contactEmail, domain } from '../config/site.config';
+
+const seoTitle = `Contacto | ${brandName} US`;
+const seoDescription = `Comunícate con la Redacción de ${brandName} US (${domain}) para reportar actualizaciones fiscales del IRS, corregir datos o proponer nuevas calculadoras en USD.`;
 ---
 
 <BaseLayout
-  title={`Contacto | ${brandName}`}
-  description={`Ponte en contacto con el equipo de ${brandName} (${domain}).`}
+  title={seoTitle}
+  description={seoDescription}
   canonicalPath="/contacto/"
 >
   <article class="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Contacto</h1>
-    <p class="mt-2 text-sm text-slate-600">
-      ¿Encontraste un error en algún cálculo, tienes sugerencias de nuevas calculadoras o deseas
-      contactar al equipo de {brandName}?
-    </p>
+    <header class="mb-8">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
+        <a href="/" class="transition-colors hover:text-[#163A5F]">Inicio</a>
+        <span class="mx-1.5 text-[#9CA3AF]">/</span>
+        <span class="font-medium text-[#14181F]">Contacto</span>
+      </nav>
+      <span class="inline-flex items-center rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-3 py-1 text-xs font-semibold text-[#1F6E4A]">
+        Canal editorial y de correcciones · EE. UU.
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-[#14181F] sm:text-4xl">
+        Contacto
+      </h1>
+      <p class="mt-2 text-sm leading-relaxed text-[#4B5563] sm:text-base">
+        ¿Detectaste un cambio fiscal del IRS, una diferencia en un cálculo o quieres sugerir una
+        nueva herramienta en dólares para la comunidad hispana en Estados Unidos?
+      </p>
+    </header>
 
-    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 shadow-xs sm:p-8">
-      <section>
-        <h2 class="text-base font-bold text-slate-900">¿En qué podemos ayudarte?</h2>
+    <div class="editorial-card space-y-6 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8">
+      <section aria-labelledby="contacto-motivos">
+        <h2 id="contacto-motivos" class="font-display text-lg font-bold text-[#14181F]">
+          ¿En qué podemos ayudarte?
+        </h2>
         <p class="mt-2">
-          El equipo editorial y técnico de <strong>{brandName} US</strong> revisa periódicamente los
-          parámetros públicos de Estados Unidos, pero tus reportes nos ayudan a mantener cada
-          simulador preciso y actualizado. Al escribirnos, incluye si es posible la URL exacta de la
-          calculadora o guía y la fuente oficial de referencia para agilizar la revisión. Puedes
-          contactarnos especialmente por:
+          La <strong class="text-[#14181F]">Redacción {brandName} US</strong> revisa periódicamente
+          los parámetros oficiales de Estados Unidos, pero los reportes de lectores nos permiten
+          mantener cada calculadora y guía al día. Para agilizar la verificación, incluye la URL
+          exacta de la página y, si aplica, la fuente oficial (IRS, SSA, FDIC, CFPB o departamento
+          estatal). Escríbenos especialmente por:
         </p>
-        <ul class="mt-3 list-disc space-y-1.5 pl-5">
+        <ul class="mt-3 list-disc space-y-2 pl-5">
           <li>
-            Actualizaciones en límites anuales del IRS para <strong>401(k)</strong>,{' '}
-            <strong>Roth/Traditional IRA</strong>, <strong>HSA</strong> o tramos federales y
-            estatales.
+            Actualizaciones en tramos federales del IRS, límites anuales de{' '}
+            <strong class="text-[#14181F]">401(k)</strong>,{' '}
+            <strong class="text-[#14181F]">Roth/Traditional IRA</strong>,{' '}
+            <strong class="text-[#14181F]">HSA</strong>, FICA o impuestos estatales.
           </li>
           <li>
-            Cambios relevantes en tasas referenciales de cuentas <strong>HYSA</strong>,{' '}
-            <strong>CDs</strong> o <strong>US Treasury Bills</strong>.
+            Reporte de errores técnicos en calculadoras, exportación de reportes o rangos
+            referenciales de <strong class="text-[#14181F]">HYSA</strong>,{' '}
+            <strong class="text-[#14181F]">CDs</strong> y <strong class="text-[#14181F]">US Treasury Bills</strong>.
           </li>
           <li>
-            Sugerencias de nuevas calculadoras en USD, corrección de datos o consultas sobre nuestra{' '}
-            <a href="/politica-privacidad/" class="font-semibold text-emerald-700 underline">
-              Política de Privacidad
-            </a>{' '}
-            y derechos sobre mensajes enviados.
+            Sugerencias de nuevas calculadoras en USD o solicitudes de derechos de privacidad bajo
+            nuestra{' '}
+            <a href="/politica-privacidad/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+              Política de Privacidad (CCPA/CPRA)
+            </a>.
           </li>
         </ul>
       </section>
 
-      <dl class="grid gap-4 border-t border-slate-200 pt-5 sm:grid-cols-2">
-        <div>
-          <dt class="font-semibold text-slate-900">Entidad responsable</dt>
-          <dd class="mt-1 text-slate-600">{legalEntity}</dd>
+      <dl class="grid gap-4 border-t border-[#E5E2DA] pt-5 sm:grid-cols-2">
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
+          <dt class="text-xs font-semibold tracking-wide text-[#4B5563] uppercase">Equipo editorial</dt>
+          <dd class="mt-1 font-semibold text-[#14181F]">Redacción {brandName} US</dd>
         </div>
-        <div>
-          <dt class="font-semibold text-slate-900">Correo electrónico</dt>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
+          <dt class="text-xs font-semibold tracking-wide text-[#4B5563] uppercase">Correo electrónico</dt>
           <dd class="mt-1">
             <a
               href={`mailto:${contactEmail}`}
-              class="font-semibold text-emerald-700 underline hover:text-emerald-600"
+              class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
             >
               {contactEmail}
             </a>
           </dd>
         </div>
-        <div>
-          <dt class="font-semibold text-slate-900">Plazo estimado de respuesta</dt>
-          <dd class="mt-1 text-slate-600">48 a 72 horas hábiles.</dd>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
+          <dt class="text-xs font-semibold tracking-wide text-[#4B5563] uppercase">Plazo estimado de respuesta</dt>
+          <dd class="mt-1 font-medium text-[#14181F]">48 a 72 horas hábiles</dd>
         </div>
-        <div>
-          <dt class="font-semibold text-slate-900">Sitio web</dt>
-          <dd class="mt-1 text-slate-600">{domain}</dd>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4">
+          <dt class="text-xs font-semibold tracking-wide text-[#4B5563] uppercase">Sitio web</dt>
+          <dd class="mt-1 font-medium text-[#14181F]">{domain}</dd>
         </div>
       </dl>
 
-      <div class="rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs leading-relaxed text-amber-950">
-        <strong>Aviso importante:</strong> {brandName} US ({domain}) es un medio estrictamente
-        informativo y educativo. No somos un asesor de inversiones registrado, contador público
-        certificado (CPA) ni firma legal, por lo que no respondemos consultas de asesoría
-        financiera, fiscal ni legal personalizada.
+      <div class="rounded-xl border border-[#E5E2DA] border-l-4 border-l-[#163A5F] bg-[#F1EFEA] p-4 text-xs leading-relaxed text-[#4B5563]">
+        <strong class="text-[#14181F]">Aviso importante:</strong> {brandName} US ({domain}) es una
+        publicación digital estrictamente educativa e informativa. No somos un asesor de inversiones
+        registrado ante la SEC/FINRA, contador público certificado (CPA) ni firma legal, por lo que
+        no podemos responder consultas de asesoría financiera, fiscal o jurídica personalizada.
       </div>
     </div>
   </article>

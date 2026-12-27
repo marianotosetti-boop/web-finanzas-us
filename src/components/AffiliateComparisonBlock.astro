@@ -12,8 +12,20 @@ export interface Props {
 
 const { categoria, titulo } = Astro.props;
 
-const ofertas = affiliateOffers.filter((oferta) => oferta.categoria === categoria);
-const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !== '#');
+const isRealAffiliateUrl = (url?: string) => {
+  const value = (url || '').trim();
+  if (!value || value === '#' || value.startsWith('#')) return false;
+  if (/placeholder|example\.com|todo/i.test(value)) return false;
+  return /^https?:\/\//i.test(value);
+};
+
+const ofertas = affiliateOffers.filter(
+  (oferta) =>
+    oferta.categoria === categoria &&
+    oferta.activo === true &&
+    isRealAffiliateUrl(oferta.urlDestino)
+);
+const hayActivas = ofertas.length > 0;
 ---
 
 {
@@ -199,14 +211,21 @@ const hayActivas = ofertas.some((oferta) => oferta.activo && oferta.urlDestino !
             const cat = get(iCat).toLowerCase();
             const actVal = get(iAct).toLowerCase();
             const activo = iAct === -1 ? false : actVal === 'true' || actVal === '1' || actVal === 'yes';
-            if (cat !== targetCategory || !activo) continue;
+            const url = get(iUrl);
+            const hasRealUrl =
+              url &&
+              url !== '#' &&
+              !url.startsWith('#') &&
+              !/placeholder|example\.com|todo/i.test(url) &&
+              /^https?:\/\//i.test(url);
+            if (cat !== targetCategory || !activo || !hasRealUrl) continue;
             parsed.push({
               nombre: get(iNombre),
               tasa: get(iTasa),
               comision: get(iCom) || 'Check terms',
               beneficio: get(iBen),
               destacado: get(iDest).toLowerCase() === 'true' || get(iDest) === '1',
-              url: get(iUrl) || '#',
+              url,
             });
           }
 

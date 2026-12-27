@@ -5,62 +5,94 @@ import {
   brandName,
   contactEmail,
   domain,
-  legalEntity,
 } from '../config/site.config';
+
+const seoTitle = `Divulgación de Afiliados (FTC Disclosure) | ${brandName} US`;
+const seoDescription = `Declaración de transparencia comercial conforme a las guías de la FTC (16 CFR Part 255) sobre publicidad, enlaces de afiliados e independencia editorial en ${brandName} US.`;
 ---
 
 <BaseLayout
-  title={`Divulgación de Afiliados | ${brandName}`}
-  description={`Declaración transparente sobre enlaces de afiliados, sostenibilidad y criterio editorial independiente en ${brandName} (${domain}).`}
+  title={seoTitle}
+  description={seoDescription}
   canonicalPath="/divulgacion-afiliados/"
 >
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">
-      Divulgación de Afiliados y Transparencia Comercial
-    </h1>
-    <p class="mt-2 text-sm text-slate-500">Operado por {legalEntity}</p>
+    <header class="mb-8">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
+        <a href="/" class="transition-colors hover:text-[#163A5F]">Inicio</a>
+        <span class="mx-1.5 text-[#9CA3AF]">/</span>
+        <span class="font-medium text-[#14181F]">Divulgación de Afiliados</span>
+      </nav>
+      <span class="inline-flex items-center rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-3 py-1 text-xs font-semibold text-[#1F6E4A]">
+        Transparencia comercial · FTC Guidelines (16 CFR Part 255)
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-[#14181F] sm:text-4xl">
+        Divulgación de Afiliados y Transparencia Comercial
+      </h1>
+      <p class="mt-2 text-sm text-[#4B5563]">
+        Publicación editorial independiente: <strong class="text-[#14181F]">{brandName} US</strong> ({domain})
+      </p>
+    </header>
 
-    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">1. Cómo se financia {brandName}</h2>
+    <div class="editorial-card space-y-7 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8">
+      <section aria-labelledby="ftc-financiacion">
+        <h2 id="ftc-financiacion" class="font-display text-lg font-bold text-[#14181F]">
+          1. Cómo se financia {brandName} US (Cumplimiento FTC)
+        </h2>
         <p class="mt-2">{affiliateDisclosure}</p>
         <p class="mt-2">
-          Cuando algún bloque comparativo contiene enlaces comerciales activos hacia instituciones
-          financieras en Estados Unidos, estos se identifican claramente con los atributos{' '}
-          <code>rel="nofollow sponsored"</code> conforme a las directrices de divulgación de la FTC (Federal Trade Commission).
+          En cumplimiento de las <strong class="text-[#14181F]">FTC Endorsement Guides (16 CFR Part 255)</strong>{' '}
+          de Estados Unidos, te informamos de manera clara y visible cuando una sección contiene
+          publicidad display (como Google AdSense) o enlaces comerciales activos hacia proveedores
+          financieros. Todos los enlaces comerciales o patrocinados activos se marcan técnicamente
+          con los atributos <code>rel="nofollow sponsored"</code> y solo se muestran cuando existe
+          una oferta real verificada.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">
+      <section aria-labelledby="ftc-costo" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="ftc-costo" class="font-display text-lg font-bold text-[#14181F]">
           2. Sin costo adicional para el usuario
         </h2>
         <p class="mt-2">
-          El uso de las calculadoras de <strong>{brandName}</strong> ({domain}) es 100% gratuito.
-          Si decides solicitar o contratar un producto financiero a través de un enlace comercial,
-          las tasas, comisiones y condiciones que recibas serán iguales o equivalentes a las
-          ofrecidas directamente por la institución, sin ningún cargo extra por nuestra mediación.
+          El uso de todas las calculadoras, comparadores y guías de{' '}
+          <strong class="text-[#14181F]">{brandName} US</strong> es 100% gratuito. Si en algún
+          momento decides solicitar una cuenta de ahorros HYSA, tarjeta, bróker o servicio
+          financiero a través de un enlace comercial activo, recibirás las condiciones vigentes de
+          la institución sin ningún recargo adicional por nuestra intermediación.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">3. Independencia editorial absoluta</h2>
+      <section aria-labelledby="ftc-independencia" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="ftc-independencia" class="font-display text-lg font-bold text-[#14181F]">
+          3. Independencia editorial y precisión matemática
+        </h2>
         <p class="mt-2">
-          Nuestras fórmulas matemáticas, simuladores de impuestos IRS/FICA, APY/APR, hipotecas y guías educativas se
-          desarrollan con criterios objetivos basados en fuentes públicas oficiales (Federal Reserve, IRS,
-          CFPB y FDIC). Ningún acuerdo comercial ni red de afiliados altera los resultados numéricos ni
-          las recomendaciones matemáticas mostradas por las herramientas.
+          Nuestras fórmulas de Paycheck IRS 2026, impuestos estatales, FICA, APY/APR, amortización
+          hipotecaria PITI/PMI y proyecciones de Roth IRA / 401(k) se construyen con criterios
+          matemáticos objetivos respaldados por fuentes públicas oficiales (IRS, SSA, Federal
+          Reserve, CFPB, FDIC y U.S. Treasury). Ninguna relación publicitaria ni acuerdo de
+          afiliación altera los cálculos ni impide señalar comisiones, límites o riesgos de un
+          producto financiero.
+        </p>
+        <p class="mt-2">
+          Puedes conocer en detalle nuestro proceso de verificación en{' '}
+          <a href="/sobre-nosotros/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+            Sobre Nosotros y Política Editorial
+          </a>.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">4. Dudas o aclaraciones</h2>
+      <section aria-labelledby="ftc-contacto" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="ftc-contacto" class="font-display text-lg font-bold text-[#14181F]">
+          4. Preguntas sobre transparencia comercial
+        </h2>
         <p class="mt-2">
-          Para cualquier consulta sobre nuestras políticas de transparencia comercial, escríbenos a{' '}
-          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+          Si tienes dudas sobre cómo etiquetamos anuncios o enlaces comerciales en {domain},
+          escríbenos a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
             {contactEmail}
-          </a>
-          .
+          </a>.
         </p>
       </section>
     </div>

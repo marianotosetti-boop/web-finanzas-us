@@ -7,10 +7,33 @@ import { brandName, regulatoryDisclaimer, siteConfig } from '../config/site.conf
 const h1 = 'Recomendador Financiero Interactivo en EE. UU.';
 const seoTitle = `${h1} | ${brandName}`;
 const seoDescription =
-  'Responde 4 preguntas rápidas y obtén un plan financiero personalizado en dólares (USD) con el simulador exacto y guía recomendada para Estados Unidos.';
+  'Responde 4 preguntas rápidas y obtén un plan financiero personalizado en dólares (USD) con el simulador exacto, criterios de decisión por objetivo y guía recomendada para Estados Unidos.';
 const canonicalPath = '/recomendador/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
 const homeUrl = new URL('/', siteConfig.siteUrl).toString();
+
+const faqs = [
+  {
+    question: '¿Qué conviene priorizar primero en EE. UU.: pagar tarjetas APR o ahorrar en una HYSA?',
+    answer:
+      'Una vez que cuentas con un colchón mínimo inicial ($1,000 a $2,000 USD para imprevistos), liquidar tarjetas con 22%–29% APR suele ofrecer un retorno garantizado muy superior al 4.0%–4.75% APY bruto de una HYSA. Cada dólar aplicado a deuda cara evita intereses diarios compuestos que además no son deducibles.',
+  },
+  {
+    question: '¿Cuándo conviene elegir US Treasury Bills en lugar de una cuenta HYSA?',
+    answer:
+      'Si vives en un estado con impuesto estatal alto sobre la renta (como California, Nueva York, Nueva Jersey, Illinois o Massachusetts) y tienes un horizonte definido de 4 a 52 semanas, los T-Bills están exentos de State & Local Income Tax. Ese ahorro fiscal suele hacer que su rendimiento neto (After-Tax) supere al de una HYSA con tasa nominal ligeramente mayor.',
+  },
+  {
+    question: '¿Cómo sé si me conviene una hipoteca FHA o una convencional?',
+    answer:
+      'La hipoteca FHA facilita el acceso con 3.5% de down payment y requisitos de puntaje FICO más flexibles, pero incluye seguro hipotecario MIP que suele mantenerse durante toda la vida del préstamo si das menos del 10%. La hipoteca convencional premia puntajes FICO más altos y permite cancelar el PMI al alcanzar 20% de equity.',
+  },
+  {
+    question: '¿Este recomendador guarda mis respuestas o pide datos bancarios?',
+    answer:
+      'No. El cuestionario se ejecuta 100% de forma local en tu navegador, no solicita correo, SSN, ITIN ni acceso a cuentas bancarias, y sirve como orientación educativa para dirigirte al simulador matemático adecuado.',
+  },
+];
 
 const webAppSchema = {
   '@context': 'https://schema.org',
@@ -21,7 +44,7 @@ const webAppSchema = {
   applicationCategory: 'FinanceApplication',
   operatingSystem: 'All',
   offers: { '@type': 'Offer', price: '0', priceCurrency: siteConfig.currency },
-  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+  publisher: { '@type': 'Organization', name: `${brandName} US`, url: siteConfig.siteUrl },
 };
 
 const breadcrumbSchema = {
@@ -32,13 +55,23 @@ const breadcrumbSchema = {
     { '@type': 'ListItem', position: 2, name: 'Recomendador Financiero', item: canonicalUrl },
   ],
 };
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: { '@type': 'Answer', text: item.answer },
+  })),
+};
 ---
 
 <BaseLayout
   title={seoTitle}
   description={seoDescription}
   canonicalPath={canonicalPath}
-  jsonLd={[webAppSchema, breadcrumbSchema]}
+  jsonLd={[webAppSchema, breadcrumbSchema, faqSchema]}
 >
   <div class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <header class="mb-8">
@@ -76,7 +109,205 @@ const breadcrumbSchema = {
       </div>
     </div>
 
-    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+    <article class="editorial-card mt-12 space-y-10 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8">
+      <section aria-labelledby="criterios-decision-heading">
+        <h2 id="criterios-decision-heading" class="font-display text-xl font-bold text-[#14181F] sm:text-2xl">
+          Cómo elegir tu próximo paso financiero en Estados Unidos (criterios por objetivo)
+        </h2>
+        <p class="mt-2.5">
+          Antes de mover dinero entre cuentas bancarias, abrir una tarjeta o cambiar tus retenciones
+          de nómina, conviene ordenar tus prioridades según el costo real de intereses, los
+          impuestos federales/estatales y tu horizonte de liquidez en dólares:
+        </p>
+
+        <div class="mt-5 grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+            <h3 class="text-sm font-bold text-[#14181F]">1. Deudas de tarjetas APR (20%–29%)</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              Si arrastras saldo mes a mes, el interés diario compuesto (<em>Daily Periodic Rate</em>)
+              y una utilización superior al 30% frenan tu presupuesto y tu FICO Score. Compara el{' '}
+              <strong class="text-[#14181F]">Método Avalancha</strong> (mayor APR primero, máximo
+              ahorro matemático) frente a la <strong class="text-[#14181F]">Bola de Nieve</strong>{' '}
+              (saldo menor primero para liberar flujo rápido).
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+            <h3 class="text-sm font-bold text-[#14181F]">2. Fondo de emergencia: HYSA vs. T-Bills</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              Para liquidez inmediata (3 a 6 meses de gastos), una{' '}
+              <strong class="text-[#14181F]">HYSA asegurada por la FDIC/NCUA</strong> hasta $250,000
+              supera ampliamente el promedio bancario tradicional (~0.45% APY). Si tributas en un
+              estado con impuesto estatal alto (CA, NY, NJ, IL, MA), combina la HYSA con{' '}
+              <strong class="text-[#14181F]">US Treasury Bills</strong> exentos de State &amp; Local
+              Tax.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+            <h3 class="text-sm font-bold text-[#14181F]">3. Compra de vivienda: FHA vs. Convencional</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              Evalúa siempre la mensualidad completa <strong class="text-[#14181F]">PITI + HOA + PMI</strong>,
+              no solo el capital e interés. Un préstamo FHA permite entrar desde 3.5% de enganche,
+              mientras que una hipoteca convencional con 20% de down payment elimina el seguro PMI
+              desde el primer mes y reduce el costo total a 30 años.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+            <h3 class="text-sm font-bold text-[#14181F]">4. Paycheck, impuestos IRS 2026 y 401(k)/HSA</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              Si eres empleado W-2, el primer objetivo suele ser capturar el 100% del{' '}
+              <strong class="text-[#14181F]">employer match</strong> de tu 401(k). Aportar pre-tax
+              a 401(k), Traditional IRA o HSA reduce tu ingreso gravable federal (y en el HSA vía
+              nómina también ahorra 7.65% de FICA), mientras un Roth IRA ofrece crecimiento libre de
+              impuestos al retiro.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5 sm:col-span-2">
+            <h3 class="text-sm font-bold text-[#14181F]">5. Préstamo de auto (Auto Loan APR)</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+              Antes de firmar en el concesionario, aplica la regla orientativa{' '}
+              <strong class="text-[#14181F]">20/4/10</strong> (20% de down payment, plazo máximo de
+              48 meses y pago mensual debajo del 10% de tu ingreso bruto) e incluye en el cálculo el{' '}
+              <em>Sales Tax</em> de tu estado y el valor real de tu <em>trade-in</em> para evitar
+              financiamientos de 72–84 meses con miles de dólares extra en intereses.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="tabla-calculadoras-heading" class="border-t border-[#E5E2DA] pt-8">
+        <h2 id="tabla-calculadoras-heading" class="font-display text-xl font-bold text-[#14181F]">
+          Guía rápida: cuándo usar cada calculadora de {brandName} US
+        </h2>
+        <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+          Si ya sabes qué decisión quieres evaluar hoy, puedes saltar directamente al simulador
+          correspondiente:
+        </p>
+
+        <div class="mt-4 overflow-x-auto rounded-xl border border-[#E5E2DA]">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
+              <tr>
+                <th class="px-4 py-3">Objetivo financiero</th>
+                <th class="px-4 py-3">Qué variables compara</th>
+                <th class="px-4 py-3">Herramienta recomendada</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[#E5E2DA] bg-white">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Optimizar nómina e impuestos 2026</td>
+                <td class="px-4 py-3 text-[#4B5563]">50 estados + DC, IRS 2026, FICA, 401(k), IRA y HSA</td>
+                <td class="px-4 py-3">
+                  <a href="/simulador-paycheck-impuestos-401k-usa/" class="font-semibold text-[#163A5F] hover:underline">
+                    Paycheck, Tax &amp; 401(k) 2026 →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Elegir entre HYSA, CDs y T-Bills</td>
+                <td class="px-4 py-3 text-[#4B5563]">Rendimiento neto After-Tax y Tax-Equivalent Yield</td>
+                <td class="px-4 py-3">
+                  <a href="/comparador-hysa-vs-treasury-bills-usa/" class="font-semibold text-[#163A5F] hover:underline">
+                    HYSA vs. US Treasury Bills →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Proyectar ahorro en HYSA / CDs</td>
+                <td class="px-4 py-3 text-[#4B5563]">APY compuesto mensual frente a banco tradicional (0.45%)</td>
+                <td class="px-4 py-3">
+                  <a href="/calculadora-hysa-cds/" class="font-semibold text-[#163A5F] hover:underline">
+                    Calculadora HYSA y CDs →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Salir de tarjetas de crédito APR</td>
+                <td class="px-4 py-3 text-[#4B5563]">Avalancha vs. Bola de Nieve frente a pagos mínimos</td>
+                <td class="px-4 py-3">
+                  <a href="/calculadora-deuda-tarjetas-apr/" class="font-semibold text-[#163A5F] hover:underline">
+                    Deuda de Tarjetas APR →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Calcular compra de casa</td>
+                <td class="px-4 py-3 text-[#4B5563]">Principal, Interest, Property Tax, Seguro, HOA y PMI</td>
+                <td class="px-4 py-3">
+                  <a href="/simulador-hipoteca-usa/" class="font-semibold text-[#163A5F] hover:underline">
+                    Simulador de Hipoteca USA →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Planificar retiro a largo plazo</td>
+                <td class="px-4 py-3 text-[#4B5563]">Employer match 401(k), Roth IRA e interés compuesto</td>
+                <td class="px-4 py-3">
+                  <a href="/simulador-retiro-roth-ira-401k/" class="font-semibold text-[#163A5F] hover:underline">
+                    Simulador Roth IRA y 401(k) →
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Financiar un vehículo</td>
+                <td class="px-4 py-3 text-[#4B5563]">Down payment, trade-in, Sales Tax estatal y APR</td>
+                <td class="px-4 py-3">
+                  <a href="/calculadora-prestamo-auto/" class="font-semibold text-[#163A5F] hover:underline">
+                    Calculadora de Auto Loan →
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="advertencias-practicas-heading" class="border-t border-[#E5E2DA] pt-8">
+        <h2 id="advertencias-practicas-heading" class="font-display text-xl font-bold text-[#14181F]">
+          Advertencias prácticas antes de tomar decisiones
+        </h2>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Las tasas APY de las HYSA son variables:</strong> pueden
+            subir o bajar cuando la Federal Reserve ajusta la tasa de referencia; recuerda que los
+            intereses bancarios generan el formulario <em>IRS Form 1099-INT</em> y tributan como
+            ingreso ordinario.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Tu puntaje FICO cambia las condiciones reales:</strong>{' '}
+            en hipotecas, tarjetas y Auto Loans, la diferencia entre un perfil 640 y uno 760+ puede
+            representar cientos de dólares mensuales y miles en intereses totales.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Simulación educativa, no asesoría personalizada:</strong>{' '}
+            usa estos resultados para preparar preguntas concretas y comparar ofertas oficiales, y
+            consulta a un CPA o asesor fiduciario certificado si tienes ingresos complejos o
+            múltiples estados fiscales.
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="recomendador-faq-heading" class="border-t border-[#E5E2DA] pt-8">
+        <h2 id="recomendador-faq-heading" class="font-display text-xl font-bold text-[#14181F]">
+          Preguntas frecuentes sobre el recomendador financiero
+        </h2>
+        <div class="mt-4 space-y-4">
+          {
+            faqs.map((faq) => (
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+                <h3 class="text-sm font-bold text-[#14181F] sm:text-base">{faq.question}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">{faq.answer}</p>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+    </article>
+
+    <p class="mt-8 text-xs leading-relaxed text-[#4B5563]">{regulatoryDisclaimer}</p>
   </div>
 </BaseLayout>
 
@@ -93,9 +324,17 @@ const breadcrumbSchema = {
         blocks.forEach((b) => b.classList.add('hidden'));
         return;
       }
+      const matching = Array.from(blocks).filter(
+        (b) => b.getAttribute('data-advisor-cat') === detail.category && b.querySelector('[data-affiliate-comparison]')
+      );
+      if (!matching.length) {
+        wrapper.classList.add('hidden');
+        blocks.forEach((b) => b.classList.add('hidden'));
+        return;
+      }
       wrapper.classList.remove('hidden');
       blocks.forEach((b) => {
-        if (b.getAttribute('data-advisor-cat') === detail.category) {
+        if (b.getAttribute('data-advisor-cat') === detail.category && b.querySelector('[data-affiliate-comparison]')) {
           b.classList.remove('hidden');
         } else {
           b.classList.add('hidden');

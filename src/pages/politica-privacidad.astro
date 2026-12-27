@@ -1,109 +1,196 @@
 ---
 import BaseLayout from '../components/BaseLayout.astro';
-import { brandName, contactEmail, domain, legalEntity } from '../config/site.config';
+import { brandName, contactEmail, domain } from '../config/site.config';
+
+const seoTitle = `Política de Privacidad (US & CCPA/CPRA) | ${brandName} US`;
+const seoDescription = `Cómo protege ${brandName} US (${domain}) tu privacidad, procesamiento 100% local en el navegador, derechos estatales de EE. UU. (CCPA/CPRA) y controles de anuncios de Google AdSense.`;
 ---
 
 <BaseLayout
-  title={`Política de Privacidad | ${brandName}`}
-  description={`Cómo protegemos tu privacidad y procesamos tus simulaciones 100% en tu navegador en ${brandName} (${domain}).`}
+  title={seoTitle}
+  description={seoDescription}
   canonicalPath="/politica-privacidad/"
 >
   <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6">
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-900">Política de Privacidad</h1>
-    <p class="mt-2 text-sm text-slate-500">Titular: {legalEntity}</p>
+    <header class="mb-8">
+      <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
+        <a href="/" class="transition-colors hover:text-[#163A5F]">Inicio</a>
+        <span class="mx-1.5 text-[#9CA3AF]">/</span>
+        <span class="font-medium text-[#14181F]">Política de Privacidad</span>
+      </nav>
+      <span class="inline-flex items-center rounded-full border border-[#D4E7DC] bg-[#ECF5F0] px-3 py-1 text-xs font-semibold text-[#1F6E4A]">
+        Privacidad · Estados Unidos (CCPA/CPRA)
+      </span>
+      <h1 class="font-display mt-3 text-3xl font-bold tracking-tight text-[#14181F] sm:text-4xl">
+        Política de Privacidad
+      </h1>
+      <p class="mt-2 text-sm text-[#4B5563]">
+        Publicación: <strong class="text-[#14181F]">{brandName} US</strong> ({domain}) · Última actualización: Diciembre 2026
+      </p>
+    </header>
 
-    <div class="mt-8 space-y-6 rounded-2xl border border-slate-200 bg-white p-6 text-sm leading-relaxed text-slate-700 sm:p-8">
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">
-          1. Procesamiento 100% local en tus simulaciones
+    <div class="editorial-card space-y-7 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8">
+      <section aria-labelledby="priv-local">
+        <h2 id="priv-local" class="font-display text-lg font-bold text-[#14181F]">
+          1. Simulaciones 100% locales en tu navegador (sin recopilación de datos financieros)
         </h2>
         <p class="mt-2">
-          En <strong>{brandName}</strong> ({domain}), todas las calculadoras y simuladores
-          financieros se ejecutan exclusivamente de forma local en tu navegador (client-side). Los
-          montos, salarios, tasas, deudas o plazos que introduces nunca se envían, transmiten ni
-          almacenan en servidores externos ni bases de datos propias.
+          En <strong class="text-[#14181F]">{brandName} US</strong> ({domain}), todas las
+          calculadoras financieras se ejecutan íntegramente en tu navegador (client-side). Los
+          salarios, balances de tarjetas, montos de hipoteca, aportes a 401(k)/IRA/HSA o tasas que
+          ingresas <strong class="text-[#14181F]">no se envían ni almacenan</strong> en servidores
+          propios. Tampoco solicitamos creación de cuentas, números de Seguro Social (SSN), ITIN,
+          credenciales bancarias ni números de tarjeta.
+        </p>
+        <p class="mt-2">
+          Si utilizas la función de compartir un enlace con parámetros de simulación, dichos valores
+          permanecen únicamente en la URL de tu navegador y en el enlace que decidas copiar.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">
-          2. Sin registros ni recolección de datos financieros personales
+      <section aria-labelledby="priv-contacto" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="priv-contacto" class="font-display text-lg font-bold text-[#14181F]">
+          2. Información que puedes enviarnos voluntariamente y datos técnicos
         </h2>
-        <p class="mt-2">
-          No solicitamos creación de cuentas, SSN, ITIN, números de cuenta ni datos bancarios para
-          utilizar nuestras herramientas. Los parámetros de simulación que compartes mediante URL
-          permanecen únicamente en tu barra de direcciones y en el enlace que decidas copiar.
-        </p>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Mensajes de contacto o reportes de error:</strong> si nos
+            escribes a{' '}
+            <a href={`mailto:${contactEmail}`} class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+              {contactEmail}
+            </a>, usamos tu correo y el contenido del mensaje exclusivamente para responder tu
+            consulta o verificar una corrección editorial. No vendemos ni alquilamos direcciones de
+            correo a terceros.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Alertas opcionales de tasas:</strong> si te suscribes
+            voluntariamente a un aviso de cambios de tasas, tu correo se utiliza únicamente para
+            ese fin y puedes solicitar su eliminación en cualquier momento escribiéndonos.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Registros técnicos y métricas agregadas:</strong> nuestro
+            proveedor de infraestructura y herramientas de analítica técnica pueden procesar datos
+            agregados y seudonimizados (tipo de navegador, dispositivo, páginas visitadas, país o
+            rendimiento de carga) para proteger la seguridad del sitio y mejorar la estabilidad.
+          </li>
+        </ul>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">
-          3. Tratamiento de consultas y uso técnico/analítico
+      <section aria-labelledby="priv-adsense" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="priv-adsense" class="font-display text-lg font-bold text-[#14181F]">
+          3. Publicidad de terceros, cookies y Google AdSense
         </h2>
         <p class="mt-2">
-          Si nos escribes voluntariamente a{' '}
-          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
-            {contactEmail}
-          </a>
-          , utilizaremos tu dirección de correo y el contenido de tu mensaje únicamente para atender
-          tu consulta, corregir datos o responder solicitudes de privacidad, sin vender ni ceder esa
-          información a terceros. Asimismo, el sitio puede registrar métricas técnicas y de uso
-          agregadas (como páginas visitadas, tipo de dispositivo o rendimiento de carga) con fines
-          estrictamente técnicos y analíticos para mantener la estabilidad y mejorar las
-          calculadoras.
-        </p>
-      </section>
-
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">
-          4. Publicidad y cookies de terceros (Google AdSense)
-        </h2>
-        <p class="mt-2">
-          Este sitio utiliza servicios de publicidad de proveedores externos, incluido{' '}
-          <strong>Google AdSense</strong>, para financiar el acceso gratuito a nuestras
-          herramientas. Los proveedores terceros, incluido Google, utilizan cookies de terceros para
-          mostrar anuncios basados en tus visitas previas a {domain} o a otros sitios web en
-          Internet. El uso de cookies publicitarias permite a Google y a sus socios mostrar anuncios
-          relevantes según tu actividad de navegación.
+          Para mantener el acceso gratuito a nuestras calculadoras y guías,{' '}
+          <strong class="text-[#14181F]">{domain}</strong> puede mostrar anuncios gestionados por
+          proveedores externos de publicidad, incluido <strong class="text-[#14181F]">Google AdSense</strong>.
+          Google y sus socios publicitarios utilizan cookies y tecnologías similares para mostrar
+          anuncios basados en tus visitas previas a este sitio o a otros sitios web en Internet,
+          limitar la frecuencia de anuncios y medir su rendimiento.
         </p>
         <p class="mt-2">
-          Puedes gestionar o desactivar la publicidad personalizada en cualquier momento desde{' '}
-          <a
-            href="https://myadcenter.google.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-emerald-700 underline"
-          >
-            Mi Centro de Anuncios de Google (myadcenter.google.com)
-          </a>{' '}
-          o inhabilitar cookies publicitarias de múltiples proveedores terceros participantes a
-          través de{' '}
-          <a
-            href="https://www.aboutads.info/choices/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-semibold text-emerald-700 underline"
-          >
-            Digital Advertising Alliance (aboutads.info/choices)
-          </a>
-          . Consulta más detalles sobre categorías y revocación en nuestra{' '}
-          <a href="/politica-cookies/" class="font-semibold text-emerald-700 underline">
+          Puedes gestionar tus preferencias de anuncios o desactivar la publicidad personalizada en
+          cualquier momento a través de los siguientes controles oficiales:
+        </p>
+        <ul class="mt-2.5 list-disc space-y-1.5 pl-5">
+          <li>
+            <a
+              href="https://myadcenter.google.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
+            >
+              Google Ad Settings / Mi Centro de Anuncios (myadcenter.google.com) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.aboutads.info/choices/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
+            >
+              Digital Advertising Alliance — WebChoices Opt-Out (aboutads.info/choices) ↗
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://optout.networkadvertising.org/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]"
+            >
+              Network Advertising Initiative Opt-Out (optout.networkadvertising.org) ↗
+            </a>
+          </li>
+        </ul>
+        <p class="mt-2.5">
+          También puedes revisar y restablecer tus preferencias locales en nuestra{' '}
+          <a href="/politica-cookies/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
             Política de Cookies
-          </a>
-          . Al hacer clic en un enlace externo hacia instituciones financieras, quedarás sujeto a
-          las políticas de privacidad del sitio de destino.
+          </a>.
         </p>
       </section>
 
-      <section>
-        <h2 class="text-lg font-bold text-slate-900">5. Derechos del usuario</h2>
+      <section aria-labelledby="priv-ccpa" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="priv-ccpa" class="font-display text-lg font-bold text-[#14181F]">
+          4. Derechos de privacidad estatales en Estados Unidos (CCPA / CPRA y leyes estatales)
+        </h2>
         <p class="mt-2">
-          Puedes solicitar el acceso, rectificación o eliminación de cualquier dato enviado por
-          correo electrónico escribiendo a{' '}
-          <a href={`mailto:${contactEmail}`} class="font-semibold text-emerald-700 underline">
+          Si resides en California (bajo la <strong class="text-[#14181F]">California Consumer Privacy Act / CPRA</strong>)
+          o en otro estado de Estados Unidos con legislación estatal de privacidad aplicable (como
+          Virginia, Colorado, Connecticut, Utah, Texas, Oregon o Florida), tienes derechos
+          específicos respecto a cualquier información personal que pueda recopilarse o procesarse:
+        </p>
+        <ul class="mt-3 list-disc space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Derecho a saber (Right to Know):</strong> solicitar
+            información sobre las categorías de datos personales recopilados, su finalidad y las
+            categorías de terceros con los que puedan compartirse.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Derecho a eliminar (Right to Delete):</strong> pedir la
+            eliminación de cualquier dato personal que nos hayas proporcionado voluntariamente (por
+            ejemplo, correos enviados a nuestro canal de contacto o alertas de tasas).
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Derecho a corregir (Right to Correct):</strong> solicitar
+            la rectificación de información personal inexacta que mantengamos sobre ti.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Derecho a optar por no vender ni compartir datos (Opt-Out of Sale/Sharing):</strong>{' '}
+            {brandName} US no vende datos financieros ni correos a cambio de dinero. Sin embargo, el
+            uso de cookies publicitarias de terceros para publicidad basada en intereses puede
+            considerarse “compartición” (<em>sharing</em>) bajo la CPRA. Puedes ejercer tu opt-out
+            en cualquier momento desde los enlaces de Google Ad Settings y DAA arriba indicados,
+            desde el banner de cookies o activando señales de preferencia de opt-out en tu navegador
+            (como Global Privacy Control).
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Derecho a la no discriminación:</strong> nunca negaremos
+            el acceso a nuestras calculadoras ni ofreceremos una calidad de servicio inferior por
+            ejercer tus derechos de privacidad.
+          </li>
+        </ul>
+        <p class="mt-3">
+          Para ejercer cualquiera de estos derechos directamente ante nuestra redacción, escribe a{' '}
+          <a href={`mailto:${contactEmail}`} class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
             {contactEmail}
-          </a>
-          .
+          </a>{' '}
+          con el asunto <em>“Solicitud de Privacidad US”</em>.
+        </p>
+      </section>
+
+      <section aria-labelledby="priv-menores" class="border-t border-[#E5E2DA] pt-6">
+        <h2 id="priv-menores" class="font-display text-lg font-bold text-[#14181F]">
+          5. Privacidad de menores y enlaces externos
+        </h2>
+        <p class="mt-2">
+          Este sitio está diseñado para una audiencia adulta (mayores de 18 años) interesada en
+          finanzas personales en Estados Unidos y no recopila intencionadamente datos personales de
+          menores de 13 años (COPPA). Al hacer clic en enlaces hacia organismos oficiales (IRS,
+          FDIC, TreasuryDirect, CFPB) o sitios externos, quedarás sujeto a las políticas de
+          privacidad del sitio de destino.
         </p>
       </section>
     </div>
