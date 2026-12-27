@@ -3,18 +3,41 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
-import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import { brandName, legalEntity, regulatoryDisclaimer, siteConfig } from '../../config/site.config';
 
-const title = 'Hipoteca FHA vs. Convencional en EE. UU.: Down payment, PMI y costos reales (PITI)';
+const title = 'Hipoteca FHA vs. Convencional en EE. UU.: Down payment, MIP/PMI y costo real a 30 años';
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
-  'Diferencias clave entre préstamo hipotecario FHA (3.5% down payment) y Convencional en Estados Unidos: puntaje FICO mínimo, seguro hipotecario PMI/MIP y regla del 28% DTI.';
+  'Comparativa detallada entre hipoteca FHA (3.5% down payment y MIP) y Convencional (PMI cancelable al 80% LTV) en Estados Unidos: puntaje FICO mínimo, DTI y ejemplo numérico a 30 años.';
 const canonicalPath = '/guias/hipoteca-fha-vs-convencional-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const faqs = [
+  {
+    question: '¿Puedo quitar el seguro hipotecario MIP de un préstamo FHA sin refinanciar?',
+    answer:
+      'Si aportaste menos del 10% de down payment (por ejemplo, el mínimo de 3.5%), el MIP anual de un préstamo FHA permanece activo durante los 30 años del préstamo; la única forma de eliminarlo es refinanciar a una hipoteca convencional una vez que alcances 20% de equity y un buen FICO. Solo si diste 10% o más de enganche, el MIP se cancela automáticamente a los 11 años.',
+  },
+  {
+    question: '¿Es cierto que una hipoteca convencional siempre exige 20% de enganche?',
+    answer:
+      'No. Existen programas convencionales respaldados por Fannie Mae y Freddie Mac que permiten comprar primera vivienda desde 3% o 5% de down payment. La ventaja de llegar al 20% es evitar el PMI desde el inicio, aunque con enganche menor el PMI convencional sí puede cancelarse al llegar al 80% LTV.',
+  },
+  {
+    question: '¿Qué relación deuda-ingreso (DTI) piden los bancos en EE. UU. para aprobar una hipoteca?',
+    answer:
+      'Como regla prudencial se recomienda mantener la vivienda debajo del 28% del ingreso bruto (front-end DTI) y todas las deudas combinadas debajo del 36% (back-end DTI). En la práctica, las hipotecas convencionales suelen aceptar hasta 43%–45% DTI con buen crédito, mientras que los préstamos FHA pueden aprobar perfiles hasta ~50% DTI con factores compensatorios.',
+  },
+  {
+    question: '¿Qué es el Upfront MIP del 1.75% en una hipoteca FHA?',
+    answer:
+      'Es una prima inicial obligatoria equivalente al 1.75% del monto base del préstamo (por ejemplo, $5,911 USD en un préstamo de $337,750). La mayoría de los compradores la financia sumándola al principal de la hipoteca, lo que aumenta ligeramente la cuota mensual y los intereses pagados durante el plazo.',
+  },
+];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -23,106 +46,216 @@ const articleSchema = {
   description: seoDescription,
   inLanguage: siteConfig.locale,
   author: { '@type': 'Organization', name: legalEntity },
-  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+  publisher: { '@type': 'Organization', name: `${brandName} US`, url: siteConfig.siteUrl },
   mainEntityOfPage: canonicalUrl,
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
-    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias/', siteConfig.siteUrl).toString() },
     { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
   ],
 };
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, breadcrumbSchema]}>
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}>
   <GuideReadingProgress />
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
         <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
-        <span class="font-medium text-[#14181F]">FHA vs. Convencional</span>
+        <span class="font-medium text-[#14181F]">Hipoteca FHA vs. Convencional</span>
       </nav>
-      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Hipotecas EE. UU. · Lectura de 6 min</span>
+      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Vivienda y PITI · Lectura de 8 min</span>
       <h1 class="font-display mt-3 text-2xl font-bold tracking-tight text-[#14181F] sm:text-4xl">{title}</h1>
-      <p class="mt-3 text-xs font-medium text-[#4B5563]">Lectura estimada: 6 min · Actualizado Diciembre 2026 · Redacción FocoFinanciero</p>
+      <p class="mt-3 text-xs font-medium text-[#4B5563]">Actualizado Diciembre 2026 · Redacción FocoFinanciero US</p>
     </header>
 
     <GuideKeyTakeaways
       points={[
-        'El préstamo FHA permite entrar desde 3.5% de down payment con FICO desde 580, pero exige seguro MIP.',
-        'La hipoteca convencional elimina el PMI automáticamente cuando alcanzas 20%–22% de equity en tu casa.',
-        'Además del Principal e Interés, incluye siempre Property Taxes, Homeowners Insurance y HOA en tu presupuesto.',
+        'El préstamo FHA facilita comprar con 3.5% de enganche desde 580 FICO, pero cobra 1.75% de Upfront MIP más MIP anual durante toda la vida del crédito si das menos del 10%.',
+        'La hipoteca convencional premia puntajes FICO de 700–740+, elimina el PMI al aportar 20% y permite cancelarlo legalmente al llegar al 80% LTV.',
+        'Evaluar el costo total a 30 años y tu relación DTI real evita comprometer tu presupuesto con Property Taxes, seguro y HOA.',
       ]}
     />
 
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">1. Cuándo conviene FHA y cuándo Convencional</h2>
-        <p>Si tu FICO Score está entre 580 y 660 o cuentas con poco enganche inicial, una hipoteca <strong>FHA</strong> respaldada por la Federal Housing Administration suele aprobar con mayor flexibilidad. Si superas 700–740 de FICO, una hipoteca <strong>Convencional</strong> ofrece menor costo total de seguro y te permite cancelar el PMI sin tener que refinanciar.</p>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          1. Requisitos de entrada: FICO mínimo, Down Payment y relación DTI
+        </h2>
+        <p>
+          Al comprar vivienda en Estados Unidos, la decisión más frecuente para primeros compradores
+          es comparar un préstamo respaldado por la <strong>FHA (Federal Housing Administration)</strong>{' '}
+          frente a una <strong>hipoteca convencional</strong> bajo estándares de Fannie Mae y
+          Freddie Mac. Ambos financian la compra a tasa fija de 15 o 30 años, pero se diseñaron para
+          perfiles distintos de crédito y liquidez.
+        </p>
+        <p>
+          El programa <strong>FHA</strong> acepta puntajes FICO desde <strong>580</strong> con solo{' '}
+          <strong>3.5% de down payment</strong> (o entre 500 y 579 con 10% de enganche) y ofrece
+          mayor tolerancia en la relación deuda-ingreso (<strong>DTI</strong>, pudiendo aprobar
+          perfiles más allá del 43% si existen reservas o estabilidad laboral). La{' '}
+          <strong>hipoteca convencional</strong> exige habitualmente un mínimo de{' '}
+          <strong>620 FICO</strong>, aunque sus mejores tasas y menores primas de seguro se
+          concentran a partir de <strong>720–760+ FICO</strong>; permite enganches desde 3%–5% para
+          primeros compradores y elimina cualquier seguro hipotecario desde el 20%.
+        </p>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          2. Diferencia crítica: MIP (FHA) vs. PMI (Convencional)
+        </h2>
+        <p>
+          El seguro hipotecario protege al prestamista —no a ti— en caso de impago, pero la manera en
+          que se cobra y se cancela cambia decenas de miles de dólares en el largo plazo:
+        </p>
+
         <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
           <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
               <tr>
-                <th class="px-3.5 py-2.5">Criterio</th>
-                <th class="px-3.5 py-2.5">Hipoteca FHA</th>
-                <th class="px-3.5 py-2.5">Hipoteca Convencional</th>
+                <th class="px-4 py-3">Criterio clave</th>
+                <th class="px-4 py-3">Hipoteca FHA</th>
+                <th class="px-4 py-3">Hipoteca Convencional</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#E5E2DA]">
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Down payment mínimo</td><td class="px-3.5 py-2.5">3.5% (FICO 580+)</td><td class="px-3.5 py-2.5">3%–5% (20% evita PMI)</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Seguro hipotecario</td><td class="px-3.5 py-2.5">Upfront MIP (1.75%) + Annual MIP</td><td class="px-3.5 py-2.5">PMI privado según FICO y LTV</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Cancelación del seguro</td><td class="px-3.5 py-2.5">Toda la vida del préstamo si enganche &lt; 10%</td><td class="px-3.5 py-2.5">Solicitable al 20% equity; automática al 22%</td></tr>
+            <tbody class="divide-y divide-[#E5E2DA] bg-white">
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Down payment mínimo</td>
+                <td class="px-4 py-3">3.5% (con FICO 580+)</td>
+                <td class="px-4 py-3">3%–5% (0 PMI desde 20%)</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Prima inicial de seguro</td>
+                <td class="px-4 py-3 text-[#9F1239]">Upfront MIP del 1.75% (se suele financiar)</td>
+                <td class="px-4 py-3 font-semibold text-[#1F6E4A]">$0 upfront obligatorio</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Seguro mensual</td>
+                <td class="px-4 py-3">MIP anual (~0.55% típico en 30 años)</td>
+                <td class="px-4 py-3">PMI variable según FICO y LTV (~0.4%–1.1%)</td>
+              </tr>
+              <tr class="bg-[#ECF5F0]/50">
+                <td class="px-4 py-3 font-semibold text-[#14181F]">¿Se puede cancelar el seguro?</td>
+                <td class="px-4 py-3">No si diste &lt;10% (vitalicio; solo refinanciando)</td>
+                <td class="px-4 py-3 font-semibold text-[#1F6E4A]">Sí: a pedido al 80% LTV y automático al 78% LTV</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Inspección de la propiedad</td>
+                <td class="px-4 py-3">Estándares estrictos de habitabilidad FHA</td>
+                <td class="px-4 py-3">Más flexible en propiedades que requieren mejoras</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Ejemplo numérico en USD: casa de $380,000 a 30 años (6.50%)</h2>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          3. Comparativa numérica total a 30 años: casa de $350,000 USD
+        </h2>
         <AdSlot slotId="guia-mid" />
-        <p>En una vivienda de <strong>$380,000 USD</strong> al <strong>6.50%</strong> fijo a 30 años:</p>
-        <ul class="list-disc space-y-1.5 pl-5">
-          <li><strong>Con FHA (3.5% = $13,300 de enganche):</strong> financias $366,700 más un <em>Upfront MIP</em> de <strong>$6,417</strong> (1.75%), pagas unos <strong>$2,358/mes</strong> de capital e interés más ~<strong>$168/mes</strong> de MIP mensual, además de <em>Property Taxes</em> (~$380/mes) y seguro de vivienda (~$140/mes) = ~<strong>$3,046/mes</strong> PITI.</li>
-          <li><strong>Con Convencional (5% = $19,000 de enganche, FICO 740):</strong> financias $361,000 sin cargo <em>upfront</em>, pagas ~<strong>$2,282/mes</strong> de P&amp;I más ~<strong>$155/mes</strong> de PMI (eliminable al alcanzar 20% de equity), sumando ~<strong>$2,957/mes</strong> PITI.</li>
-        </ul>
-        <p>Reserva además entre <strong>2% y 5%</strong> ($7,600 a $19,000 USD) para <em>Closing Costs</em> (tasación, originación, seguro de título y depósito de <em>escrow</em>) y procura que tu pago PITI no supere el <strong>28%</strong> de tu ingreso bruto mensual (<em>front-end DTI</em>).</p>
+        <p>
+          Analicemos la compra de una vivienda de <strong>$350,000 USD</strong> a 30 años (tasa
+          ilustrativa del 6.50% en convencional y 6.25% en FHA, sin incluir Property Tax ni
+          Homeowners Insurance, que son idénticos para la misma casa):
+        </p>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+          <ul class="list-disc space-y-2 pl-5">
+            <li>
+              <strong class="text-[#14181F]">Escenario A — FHA con 3.5% down ($12,250):</strong>{' '}
+              préstamo base $337,750 + 1.75% Upfront MIP ($5,911) = <strong>$343,661 financiados</strong>.
+              Cuota P&amp;I de ~$2,116/mes + MIP mensual inicial de ~$155/mes = <strong>~$2,271/mes</strong>.
+              Si nunca refinancias, el MIP vitalicio más el interés del Upfront MIP superan los{' '}
+              <strong>$48,000 USD</strong> adicionales en 30 años.
+            </li>
+            <li>
+              <strong class="text-[#14181F]">Escenario B — Convencional con 5% down ($17,500, FICO 740):</strong>{' '}
+              préstamo de <strong>$332,500</strong> ($0 upfront). Cuota P&amp;I de ~$2,102/mes + PMI
+              estimado de ~$160/mes = <strong>~$2,262/mes</strong> al inicio, pero al alcanzar 20% de
+              equity (~año 8–9 por amortización o antes por apreciación) el PMI cae a <strong>$0</strong>,
+              ahorrando más de <strong>$28,000 USD</strong> frente a mantener un FHA sin refinanciar.
+            </li>
+            <li>
+              <strong class="text-[#14181F]">Escenario C — Convencional con 20% down ($70,000):</strong>{' '}
+              préstamo de <strong>$280,000</strong>, <strong>$0 de PMI</strong> desde el mes 1 y
+              cuota P&amp;I de <strong>~$1,770/mes</strong>, ahorrando ~$500 mensuales de flujo de
+              caja y más de $100,000 USD en intereses y seguros frente al escenario con enganche mínimo.
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre FHA y Convencional</h2>
-        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Puedo eliminar el MIP de una hipoteca FHA más adelante?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">Si diste menos del 10% de <em>down payment</em>, el MIP permanece durante toda la vida del préstamo FHA. La vía habitual para eliminarlo es refinanciar a una hipoteca convencional una vez que alcances 20% de <em>equity</em> y un FICO competitivo.</p>
-          </details>
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Qué documento debo exigir para comparar ofertas entre lenders?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">Solicita siempre el <strong>Loan Estimate</strong> oficial de 3 páginas a al menos tres prestamistas el mismo día para comparar tasa de interés, APR real, puntos de descuento y <em>closing costs</em> en formato estandarizado por el CFPB.</p>
-          </details>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          4. Cuándo elegir cada préstamo y qué revisar en tu Loan Estimate
+        </h2>
+        <p>
+          El préstamo <strong>FHA</strong> suele ser la puerta de entrada correcta si tu FICO está
+          entre <strong>580 y 679</strong>, tu DTI es ajustado o dispones de liquidez limitada
+          (siempre planeando mejorar tu puntaje y refinanciar a convencional cuando el mercado y tu
+          equity lo justifiquen). Si ya cuentas con <strong>FICO 700+</strong> y al menos 5%–10% de
+          enganche (además del 2%–5% de <em>Closing Costs</em>), la{' '}
+          <strong>hipoteca convencional</strong> casi siempre ofrece un menor costo total porque su
+          PMI es más económico y cancelable.
+        </p>
+        <p>
+          Antes de comprometerte, solicita el documento oficial estandarizado{' '}
+          <strong>Loan Estimate (LE)</strong> a por lo menos tres prestamistas el mismo día para
+          comparar APR total, comisiones de originación (Sección A), créditos y el costo proyectado a
+          5 años exigido por el CFPB.
+        </p>
+      </section>
+
+      <section class="space-y-4 border-t border-[#E5E2DA] pt-6">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          Preguntas frecuentes sobre hipotecas FHA y convencionales
+        </h2>
+        <div class="space-y-4">
+          {
+            faqs.map((faq) => (
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+                <h3 class="text-sm font-bold text-[#14181F] sm:text-base">{faq.question}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">{faq.answer}</p>
+              </div>
+            ))
+          }
         </div>
       </section>
 
       <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
         <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
-        <p class="mt-1.5">FHA / HUD (Handbook 4000.1 sobre enganche y primas MIP), CFPB (<em>Loan Estimate</em>, <em>Closing Disclosure</em> y cancelación de PMI bajo la <em>Homeowners Protection Act</em>) y FHFA.</p>
+        <p class="mt-1.5">
+          <strong>HUD / FHA:</strong> requisitos de down payment (3.5%), Upfront MIP (1.75%) y
+          primas anuales vigentes; <strong>CFPB:</strong> guías de <em>Loan Estimate</em>, relación
+          DTI y cancelación legal de PMI bajo la <em>Homeowners Protection Act</em>.
+        </p>
       </div>
     </div>
 
     <AffiliateComparisonBlock categoria="mortgage" titulo="Opciones hipotecarias de referencia en EE. UU." />
-    <RateAlertCard defaultInterest="Hipotecas y Créditos" />
-    <GuideCalculatorCta href="/simulador-hipoteca-usa/?monto=380000&plazo=30&tasa=6.5" ctaLabel="Simular mi Hipoteca USA" description="Calcula Principal, Interés, Property Tax, Seguro, HOA y PMI en segundos." />
-    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+    <RateAlertCard defaultInterest="Hipotecas" />
+    <GuideCalculatorCta
+      href="/simulador-hipoteca-usa/"
+      ctaLabel="Simular mi Hipoteca PITI + PMI"
+      description="Calcula tu mensualidad completa sumando Property Tax, Homeowners Insurance, HOA y PMI."
+    />
+    <p class="mt-8 text-xs leading-relaxed text-[#4B5563]">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
-      <RelatedCalculators currentPath={Astro.url.pathname} />
+    <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

@@ -199,6 +199,8 @@ const faqSchema = {
         </div>
       </section>
 
+      <slot name="editorial" />
+
       <section aria-labelledby="examples-heading" class="border-t border-[#E5E2DA] pt-8">
         <h2 id="examples-heading" class="text-xl font-bold text-[#14181F]">
           Ejemplos prácticos paso a paso (en USD)
@@ -230,23 +232,17 @@ const faqSchema = {
         <h2 id="faq-heading" class="text-xl font-bold text-[#14181F]">
           Preguntas frecuentes
         </h2>
-        <div class="mt-4 divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA] bg-white">
+        <div class="mt-4 space-y-4">
           {
             faqs.map((faq) => (
-              <details class="group p-4 sm:p-5">
-                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F] sm:text-base">
-                  <span>{faq.question}</span>
-                  <span
-                    class="shrink-0 text-[#4B5563] transition-transform group-open:rotate-180"
-                    aria-hidden="true"
-                  >
-                    ▾
-                  </span>
-                </summary>
-                <p class="mt-2.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4 sm:p-5">
+                <h3 class="text-sm font-bold text-[#14181F] sm:text-base">
+                  {faq.question}
+                </h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
                   {faq.answer}
                 </p>
-              </details>
+              </div>
             ))
           }
         </div>

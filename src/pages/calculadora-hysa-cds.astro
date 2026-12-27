@@ -13,24 +13,44 @@ const examples: WorkedExample[] = [
     title: '$15,000 USD iniciales + $400/mes a 24 meses en HYSA (4.50% APY)',
     scenario: 'Comparativa frente al 0.45% APY promedio nacional reportado por la FDIC.',
     steps: [
-      'Capital aportado en 24 meses: $15,000 + ($400 × 23) = $24,200 USD.',
-      'En HYSA al 4.50% APY acumulas ~$1,760 USD en intereses compuestos (~$25,960 USD totales).',
-      'En banco tradicional al 0.45% APY ganarías apenas ~$175 USD en el mismo periodo.',
+      'Capital aportado en 24 meses: $15,000 iniciales + $9,200 en aportaciones mensuales = $24,200 USD.',
+      'En HYSA al 4.50% APY con capitalización mensual, acumulas ~$1,760 USD en intereses (~$25,960 USD totales).',
+      'En una cuenta bancaria tradicional al 0.45% APY ganarías apenas ~$175 USD en el mismo plazo.',
     ],
-    resultSummary: 'La cuenta HYSA genera más de $1,580 USD adicionales sin riesgo adicional dentro del límite FDIC.',
+    resultSummary: 'La cuenta HYSA genera más de $1,580 USD adicionales sin asumir riesgo de mercado dentro del límite FDIC.',
+  },
+  {
+    title: 'Escalera de CDs (CD Ladder) de $20,000 USD en 4 tramos de $5,000 (3, 6, 9 y 12 meses)',
+    scenario: 'Ahorrador que busca asegurar tasa fija sin bloquear todo su capital en un solo vencimiento.',
+    steps: [
+      'Divides $20,000 USD en 4 Certificados de Depósito de $5,000 cada uno a 3, 6, 9 y 12 meses (~4.30% APY promedio).',
+      'Cada 90 días vence un tramo de $5,000 + intereses: si necesitas liquidez la usas sin multa; si no, lo renuevas a 12 meses.',
+      'Al cierre del primer año generas ~$860 USD brutos manteniendo ventanas de liquidez trimestrales.',
+    ],
+    resultSummary: 'Una CD ladder equilibra rendimiento fijo garantizado frente a posibles recortes de la Fed con acceso periódico al efectivo.',
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: '¿Qué es el APY y en qué se diferencia de la tasa de interés nominal?',
+    question: '¿Cuál es la diferencia entre APY y tasa de interés nominal en una HYSA o CD?',
     answer:
-      'APY (Annual Percentage Yield) incluye el efecto del interés compuesto durante el año, reflejando el retorno anual efectivo real de tu dinero en dólares.',
+      'La tasa de interés nominal (interest rate) no contempla la capitalización dentro del año. El APY (Annual Percentage Yield) sí refleja el efecto del interés compuesto (diario o mensual) durante 12 meses, por lo que es la métrica oficial estandarizada por la regulación Truth in Savings para comparar bancos en EE. UU.',
   },
   {
-    question: '¿Están aseguradas las cuentas HYSA online en Estados Unidos?',
+    question: '¿Cómo funciona la penalización por retiro anticipado (Early Withdrawal Penalty) en un CD?',
     answer:
-      'Sí, siempre que el banco sea miembro de la FDIC (o NCUA en cooperativas de crédito), tus depósitos están asegurados hasta $250,000 USD por depositante y por institución.',
+      'Si retiras dinero de un Certificate of Deposit tradicional antes del vencimiento, el banco suele descontar entre 60 y 180 días de intereses (o más en plazos de 3 a 5 años). Existen también No-Penalty CDs que permiten retirar el saldo completo sin multa tras unos días iniciales, a cambio de un APY algo menor.',
+  },
+  {
+    question: '¿Cómo tributan ante el IRS los intereses ganados en cuentas HYSA y CDs?',
+    answer:
+      'Los intereses generados en cuentas de ahorro y CDs tributan como ingreso ordinario (Federal Income Tax y State Income Tax si tu estado cobra impuesto a la renta). Si ganas $10 USD o más en el año, tu banco emite el formulario IRS Form 1099-INT para declararlo.',
+  },
+  {
+    question: '¿Qué protege exactamente el seguro FDIC o NCUA hasta $250,000 USD?',
+    answer:
+      'La FDIC (para bancos) y la NCUA (para credit unions) aseguran tus depósitos hasta $250,000 USD por depositante, por institución asegurada y por categoría de titularidad (por ejemplo, cuenta individual y cuenta conjunta tienen coberturas separadas). Antes de abrir una cuenta online, verifica el número de certificado en BankFind (FDIC).',
   },
 ];
 ---
@@ -51,45 +71,95 @@ const faqs: FaqItem[] = [
 >
   <HysaCdsCalculator client:load />
 
-  <div class="no-print mt-6 grid gap-4 md:grid-cols-2">
-    <a
-      href="/comparador-hysa-vs-treasury-bills-usa/"
-      class="group flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 transition hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50 hover:shadow-sm"
-    >
-      <div>
-        <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
-          Nuevo Simulador Fiscal 2026
-        </span>
-        <h2 class="mt-1 text-base font-bold text-[#0B1528] group-hover:text-indigo-800">
-          ¿HYSA o US Treasury Bills después de impuestos?
-        </h2>
-        <p class="mt-1 text-xs leading-relaxed text-slate-600">
-          Los T-Bills están 100% exentos de impuestos estatales y locales. Calcula tu Tax-Equivalent Yield real según tu estado.
-        </p>
-      </div>
-      <span class="mt-3 text-xs font-bold text-indigo-700">
-        Comparar HYSA vs. T-Bills After-Tax →
-      </span>
-    </a>
+  <section slot="editorial" aria-labelledby="guia-hysa-cds-heading" class="space-y-8 border-t border-[#E5E2DA] pt-8 text-sm leading-relaxed text-[#4B5563]">
+    <div>
+      <h2 id="guia-hysa-cds-heading" class="font-display text-xl font-bold text-[#14181F]">
+        HYSA vs. Certificados de Depósito (CDs): liquidez, APY y seguridad FDIC/NCUA
+      </h2>
+      <p class="mt-2.5">
+        En Estados Unidos, mantener tu fondo de emergencia o el ahorro para una meta a corto plazo
+        en una cuenta tradicional suele costarte cientos o miles de dólares al año en rendimiento
+        perdido. Tanto las <strong class="text-[#14181F]">High-Yield Savings Accounts (HYSA)</strong>{' '}
+        como los <strong class="text-[#14181F]">Certificates of Deposit (CDs)</strong> ofrecen
+        seguridad equivalente cuando la entidad es miembro directo de la{' '}
+        <strong class="text-[#14181F]">FDIC</strong> o de la <strong class="text-[#14181F]">NCUA</strong>{' '}
+        (hasta $250,000 USD por titularidad), pero responden a necesidades distintas de liquidez y
+        estabilidad de tasa.
+      </p>
+      <p class="mt-2.5">
+        La principal diferencia operativa es que el <strong class="text-[#14181F]">APY de una HYSA es variable</strong>:
+        sube o baja en función de los movimientos de la <em>Federal Funds Rate</em> de la Reserva
+        Federal, a cambio de permitir transferencias ACH gratuitas en cualquier momento (1 a 3 días
+        hábiles). En cambio, un <strong class="text-[#14181F]">CD tradicional congela tu APY</strong>{' '}
+        durante todo el plazo pactado (3, 6, 12 o 24 meses), protegiéndote si la Fed recorta tasas,
+        pero cobrando una penalización si necesitas retirar antes del vencimiento.
+      </p>
+    </div>
 
-    <a
-      href="/simulador-paycheck-impuestos-401k-usa/"
-      class="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-sm"
-    >
-      <div>
-        <span class="text-[11px] font-bold tracking-wider text-amber-700 uppercase">
-          Paycheck & Retiro IRS 2026
-        </span>
-        <h2 class="mt-1 text-base font-bold text-[#0B1528] group-hover:text-indigo-700">
-          Calcula tu Sueldo Neto en los 50 Estados + Escudo 401(k)/HSA
-        </h2>
-        <p class="mt-1 text-xs leading-relaxed text-slate-600">
-          Descubre cuánto baja tu impuesto federal y estatal en cada paycheck al ahorrar pre-tax.
+    <div>
+      <h3 class="font-display text-lg font-bold text-[#14181F]">
+        Comparativa práctica: Cuenta tradicional vs. HYSA vs. CD tradicional vs. CD Ladder
+      </h3>
+      <div class="mt-3 overflow-x-auto rounded-xl border border-[#E5E2DA]">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
+            <tr>
+              <th class="px-4 py-3">Vehículo de ahorro</th>
+              <th class="px-4 py-3">Tipo de APY</th>
+              <th class="px-4 py-3">Liquidez</th>
+              <th class="px-4 py-3">Uso ideal en EE. UU.</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E2DA] bg-white">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">Ahorro banco tradicional</td>
+              <td class="px-4 py-3">Variable (muy bajo)</td>
+              <td class="px-4 py-3">Inmediata</td>
+              <td class="px-4 py-3">Solo saldo operativo mínimo vinculado a checking</td>
+            </tr>
+            <tr class="bg-[#ECF5F0]/50">
+              <td class="px-4 py-3 font-semibold text-[#1F6E4A]">HYSA Online (FDIC/NCUA)</td>
+              <td class="px-4 py-3">Variable competitivo</td>
+              <td class="px-4 py-3">Alta (ACH 1–3 días)</td>
+              <td class="px-4 py-3">Fondo de emergencia de 3–6 meses y liquidez flexible</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">CD a plazo fijo</td>
+              <td class="px-4 py-3">Fijo garantizado</td>
+              <td class="px-4 py-3">Restringida (penalización)</td>
+              <td class="px-4 py-3">Metas con fecha exacta (down payment, matrícula, impuestos)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#163A5F]">Escalera de CDs (CD Ladder)</td>
+              <td class="px-4 py-3">Fijo por tramo</td>
+              <td class="px-4 py-3">Escalonada cada 3–6 meses</td>
+              <td class="px-4 py-3">Ahorradores que desean fijar tasa sin perder acceso periódico</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Impuestos (Form 1099-INT) y alternativa T-Bills</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Tanto la HYSA como los CDs tributan a nivel federal y estatal. Si vives en un estado con
+          impuesto estatal alto (California, Nueva York, Nueva Jersey, Illinois o Massachusetts),
+          compara el rendimiento neto después de impuestos en nuestro{' '}
+          <a href="/comparador-hysa-vs-treasury-bills-usa/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+            comparador After-Tax de HYSA vs. US Treasury Bills
+          </a>.
         </p>
       </div>
-      <span class="mt-3 text-xs font-bold text-[#0B1528] group-hover:text-indigo-700">
-        Abrir Simulador Paycheck 2026 →
-      </span>
-    </a>
-  </div>
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Errores frecuentes al abrir una HYSA o CD</h3>
+        <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#4B5563]">
+          <li>Confundir un banco miembro FDIC con una fintech que depende de bancos socios (<em>pass-through</em>).</li>
+          <li>Dejar que un CD se renueve automáticamente (<em>auto-roll</em>) a una tasa promocional vencida mucho más baja.</li>
+          <li>Ignorar requisitos de depósito directo o saldo mínimo mensual para mantener el APY anunciado.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </CalculatorLayout>

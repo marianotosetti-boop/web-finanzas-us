@@ -3,18 +3,41 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
-import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import { brandName, legalEntity, regulatoryDisclaimer, siteConfig } from '../../config/site.config';
 
 const title = 'Cómo construir tu historial de crédito desde cero en Estados Unidos (FICO Score)';
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
-  'Guía paso a paso para construir crédito en Estados Unidos desde cero (con SSN o ITIN): factores del FICO Score, utilización debajo del 10% y tarjetas aseguradas.';
+  'Guía paso a paso para construir crédito en Estados Unidos desde cero (con SSN o ITIN): los 5 factores del FICO Score, tarjetas aseguradas vs. Credit Builder vs. usuario autorizado y hoja de ruta 0–12 meses.';
 const canonicalPath = '/guias/como-construir-credito-desde-cero-usa/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const faqs = [
+  {
+    question: '¿Cuánto tiempo tarda en generarse mi primer FICO Score oficial desde cero?',
+    answer:
+      'Para calcular un FICO Score estándar, los burós (Equifax, Experian y TransUnion) requieren al menos una cuenta reportada con 6 meses de antigüedad y actividad reciente en los últimos 6 meses. VantageScore puede aparecer antes (1 a 3 meses), pero la mayoría de los prestamistas hipotecarios y de auto utilizan FICO.',
+  },
+  {
+    question: '¿Necesito pagar intereses cada mes para que suba mi puntaje de crédito?',
+    answer:
+      'No, ese es uno de los mitos más costosos en EE. UU. Pagar el 100% del statement balance antes de la fecha límite (due date) te permite reportar actividad puntual todos los meses pagando exactamente $0 USD en intereses APR.',
+  },
+  {
+    question: '¿Puedo construir historial crediticio en Estados Unidos solo con ITIN sin tener SSN?',
+    answer:
+      'Sí. Aunque el abanico de emisores es más reducido que con SSN, varios bancos nacionales y cooperativas de crédito aceptan solicitudes de Secured Credit Cards y Credit Builder Loans con ITIN, pasaporte y comprobante de domicilio, y reportan igualmente tu historial a los tres burós principales.',
+  },
+  {
+    question: '¿Qué pasa si solicito varias tarjetas el mismo mes para subir más rápido mi crédito?',
+    answer:
+      'Cada solicitud formal genera una consulta dura (hard inquiry) que resta algunos puntos temporalmente y además reduce la antigüedad promedio de tus cuentas. Al empezar desde cero, conviene abrir una sola herramienta bien elegida, mantener 6 meses impecables y luego evaluar una segunda línea.',
+  },
+];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -23,103 +46,233 @@ const articleSchema = {
   description: seoDescription,
   inLanguage: siteConfig.locale,
   author: { '@type': 'Organization', name: legalEntity },
-  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+  publisher: { '@type': 'Organization', name: `${brandName} US`, url: siteConfig.siteUrl },
   mainEntityOfPage: canonicalUrl,
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
-    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias/', siteConfig.siteUrl).toString() },
     { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
   ],
 };
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, breadcrumbSchema]}>
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}>
   <GuideReadingProgress />
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <header class="mb-8">
       <nav aria-label="Migas de pan" class="mb-3 text-xs text-[#4B5563]">
         <a href="/" class="hover:text-[#163A5F]">Inicio</a><span class="mx-1.5">/</span>
         <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
-        <span class="font-medium text-[#14181F]">Construir crédito FICO</span>
+        <span class="font-medium text-[#14181F]">Construir crédito desde cero</span>
       </nav>
-      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Crédito en EE. UU. · Lectura de 6 min</span>
+      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Puntaje FICO · Lectura de 8 min</span>
       <h1 class="font-display mt-3 text-2xl font-bold tracking-tight text-[#14181F] sm:text-4xl">{title}</h1>
-      <p class="mt-3 text-xs font-medium text-[#4B5563]">Lectura estimada: 6 min · Actualizado Diciembre 2026 · Redacción FocoFinanciero</p>
+      <p class="mt-3 text-xs font-medium text-[#4B5563]">Actualizado Diciembre 2026 · Redacción FocoFinanciero US</p>
     </header>
 
     <GuideKeyTakeaways
       points={[
-        'El historial de pagos puntuales (35%) y la utilización de crédito (30%) explican el 65% de tu puntaje FICO.',
-        'Mantén el saldo reportado cada corte por debajo del 10% del límite y liquida el Statement Balance completo.',
-        'Las tarjetas aseguradas (Secured Credit Cards) sin cuota anual reportan a Equifax, Experian y TransUnion.',
+        'Tu FICO Score (300–850) depende en un 65% de dos hábitos que controlas al 100%: pagos puntuales (35%) y baja utilización de crédito (30%).',
+        'Mantener el saldo reportado por debajo del 30% —e idealmente debajo del 10%— antes de la fecha de corte acelera tu puntaje sin pagar un dólar de intereses.',
+        'Puedes empezar con SSN o con ITIN usando una Secured Credit Card, un Credit Builder Loan o como Authorized User en una cuenta responsable.',
       ]}
     />
 
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">1. Cómo se compone el FICO Score en Estados Unidos</h2>
-        <p>Los tres burós principales (<strong>Experian, Equifax y TransUnion</strong>) recopilan tu comportamiento financiero para que el modelo FICO evalúe cinco variables con pesos distintos:</p>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          1. Los 5 factores del puntaje FICO y cuánto pesa cada uno
+        </h2>
+        <p>
+          En Estados Unidos, tu historial de crédito de tu país de origen casi nunca se transfiere
+          automáticamente: llegas como <em>credit invisible</em>. Sin un puntaje{' '}
+          <strong>FICO Score</strong> (escala de 300 a 850), rentar un apartamento exige depósitos
+          mayores, los seguros de auto son más caros y los préstamos aplican tasas APR elevadas.
+          Entender exactamente cómo pondera FICO tu comportamiento evita errores difíciles de borrar:
+        </p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Historial de pagos (35%):</strong> el pilar más pesado.
+            Un solo atraso de 30+ días reportado a los burós puede restar entre 60 y 100 puntos y
+            permanecer en tu reporte hasta 7 años. Activa siempre <em>Autopay</em> por el{' '}
+            <em>statement balance</em> completo.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Utilización de crédito (30%):</strong> porcentaje de tu
+            límite disponible que aparece usado el día de corte (<em>statement closing date</em>).
+            Mantenerlo debajo del 30% es el estándar mínimo y debajo del 10% es la zona óptima.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Antigüedad del historial (15%):</strong> promedio de edad
+            de tus cuentas abiertas. Por eso conviene elegir tu primera tarjeta con{' '}
+            <strong>$0 Annual Fee</strong> para conservarla abierta durante años.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Mezcla de crédito / Credit Mix (10%):</strong> combinar
+            crédito revolvente (tarjetas) con crédito a plazos (préstamo de auto o{' '}
+            <em>Credit Builder Loan</em>) suma puntos con el tiempo, aunque nunca debes endeudarte
+            solo por mejorar este factor.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Crédito nuevo / Hard Inquiries (10%):</strong> abrir
+            demasiadas líneas en pocos meses señala riesgo temporal a los algoritmos de scoring.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          2. Herramientas para empezar: Secured Card vs. Credit Builder Loan vs. Usuario Autorizado
+        </h2>
+        <p>
+          Antes de contratar cualquier producto inicial, verifica que la institución reporte cada
+          mes a los tres burós nacionales: <strong>Equifax, Experian y TransUnion</strong>. Estas
+          son las tres vías legítimas más efectivas para construir crédito desde cero:
+        </p>
+
         <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
           <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
               <tr>
-                <th class="px-3.5 py-2.5">Factor FICO</th>
-                <th class="px-3.5 py-2.5">Peso</th>
-                <th class="px-3.5 py-2.5">Acción clave</th>
+                <th class="px-4 py-3">Herramienta inicial</th>
+                <th class="px-4 py-3">Requisito inicial</th>
+                <th class="px-4 py-3">Costo en intereses</th>
+                <th class="px-4 py-3">Ventaja y precaución principal</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#E5E2DA]">
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Historial de pagos</td><td class="font-mono px-3.5 py-2.5">35%</td><td class="px-3.5 py-2.5">Activar autopay y evitar cualquier atraso de 30+ días</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Utilización de crédito</td><td class="font-mono px-3.5 py-2.5">30%</td><td class="px-3.5 py-2.5">Reportar menos del 10%–30% del límite en la fecha de corte</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Antigüedad del historial</td><td class="font-mono px-3.5 py-2.5">15%</td><td class="px-3.5 py-2.5">Conservar abierta tu primera tarjeta sin anualidad</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Mezcla y nuevas consultas</td><td class="font-mono px-3.5 py-2.5">20%</td><td class="px-3.5 py-2.5">Espaciar solicitudes (<em>hard inquiries</em>) cada 6 meses</td></tr>
+            <tbody class="divide-y divide-[#E5E2DA] bg-white">
+              <tr class="bg-[#ECF5F0]/50">
+                <td class="px-4 py-3 font-semibold text-[#1F6E4A]">Secured Credit Card ($0 Fee)</td>
+                <td class="px-4 py-3">Depósito reembolsable ($200–$500)</td>
+                <td class="px-4 py-3">$0 si pagas el total mensual</td>
+                <td class="px-4 py-3">Suele graduarse a tarjeta sin depósito en 6–12 meses</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Credit Builder Loan (Credit Union)</td>
+                <td class="px-4 py-3">Ahorro bloqueado ($300–$1,000)</td>
+                <td class="px-4 py-3">Interés bajo sobre cuotas fijas</td>
+                <td class="px-4 py-3">Construye historial de pagos a plazo y ahorro forzado</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#163A5F]">Authorized User (Usuario Autorizado)</td>
+                <td class="px-4 py-3">Familiar con tarjeta antigua impecable</td>
+                <td class="px-4 py-3">$0</td>
+                <td class="px-4 py-3">Hereda antigüedad y límite; si el titular falla, también te afecta</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Estrategia práctica y ejemplo numérico en USD</h2>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          3. Regla de utilización (&lt;30% y &lt;10%) y caso numérico práctico
+        </h2>
         <AdSlot slotId="guia-mid" />
-        <p>Abre una <strong>Secured Credit Card</strong> sin cuota anual (aceptan SSN o ITIN) con un depósito de <strong>$400 USD</strong>. Si gastas $240 en el mes y dejas que corte así, reportas una utilización del <strong>60%</strong>, lo que frena tu puntaje aunque pagues a tiempo. En cambio, si solo cargas un servicio fijo de <strong>$32 USD/mes</strong> (<strong>8% de utilización</strong>) y programas autopay por el 100% del <em>statement balance</em>, pagas <strong>$0 USD</strong> en intereses y construyes un historial óptimo para graduarte a una tarjeta tradicional en 6 a 12 meses.</p>
-        <p>Evita errores frecuentes durante tu primer año: no solicites tres o cuatro tarjetas al mismo tiempo (cada <em>hard inquiry</em> resta puntos temporalmente), no retires efectivo con la tarjeta (<em>cash advance</em>, que cobra comisión inmediata e interés desde el día uno sin periodo de gracia) y verifica cada trimestre que tus datos aparezcan correctamente en los tres burós nacionales.</p>
+        <p>
+          La utilización no se calcula el día que vences tu pago (<em>due date</em>), sino el día de
+          corte (<em>statement closing date</em>), que suele ser ~21 a 25 días antes.
+        </p>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+          <p class="font-bold text-[#14181F]">Caso numérico en USD (Secured Card con límite de $500):</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>
+              Si gastas <strong>$350 USD</strong> en supermercado y esperas al corte, el banco
+              reportará una utilización del <strong>70%</strong> ($350 ÷ $500), castigando tu FICO
+              incluso si después pagas el total a tiempo.
+            </li>
+            <li>
+              Si abonas <strong>$310 USD</strong> tres días antes del <em>statement closing date</em>,
+              el estado de cuenta cerrará en <strong>$40 USD</strong> (<strong>8% de utilización</strong>).
+              Luego pagas esos $40 en autopay antes del <em>due date</em>: reportas actividad real,
+              utilización óptima (&lt;10%) y <strong>$0 USD de intereses</strong>.
+            </li>
+          </ul>
+        </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes</h2>
-        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Debo dejar un saldo pequeño sin pagar para subir mi crédito?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">No, es un mito costoso. Pagar el 100% del <em>statement balance</em> antes del <em>due date</em> construye exactamente el mismo historial positivo sin regalar un solo dólar en intereses APR.</p>
-          </details>
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Dónde puedo revisar mi reporte de crédito oficial gratis?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">A través de <strong>AnnualCreditReport.com</strong>, el único portal autorizado por ley federal para consultar semanalmente tus reportes de Equifax, Experian y TransUnion sin afectar tu puntaje.</p>
-          </details>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          4. Diferencias prácticas entre ITIN y SSN y hoja de ruta de 0 a 12 meses
+        </h2>
+        <p>
+          Con <strong>SSN (Social Security Number)</strong> puedes aplicar online a la mayoría de
+          bancos nacionales y monitorear tu reporte gratis en <em>AnnualCreditReport.com</em>. Con{' '}
+          <strong>ITIN (Individual Taxpayer Identification Number)</strong> el proceso suele
+          requerir solicitud presencial en sucursal o en cooperativas de crédito locales (<em>credit
+          unions</em>) y el historial a veces se asocia inicialmente por nombre y dirección hasta
+          que los burós consolidan el archivo; aun así, las reglas de puntaje (35% pagos, 30%
+          utilización) son exactamente las mismas.
+        </p>
+        <ul class="list-disc space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Meses 1 a 3:</strong> abre una Secured Credit Card con $0
+            anualidad (depósito $200–$500), domicilia un gasto fijo pequeño (~8% del límite) y
+            activa autopay del 100%.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Meses 4 a 6:</strong> mantén 0 atrasos y revisa tus
+            reportes oficiales en busca de errores de nombre o dirección. Al cumplir el mes 6 se
+            genera tu primer FICO Score oficial (habitualmente entre 650 y 700+ con disciplina).
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Meses 7 a 12:</strong> muchos emisores revisan tu cuenta
+            para devolver el depósito de garantía (graduación a tarjeta unsecured) y aumentar tu
+            límite, lo que reduce aún más tu utilización. En este punto ya puedes evaluar una segunda
+            tarjeta sin anualidad adaptada a tus gastos diarios.
+          </li>
+        </ul>
+      </section>
+
+      <section class="space-y-4 border-t border-[#E5E2DA] pt-6">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          Preguntas frecuentes sobre construir crédito en EE. UU.
+        </h2>
+        <div class="space-y-4">
+          {
+            faqs.map((faq) => (
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+                <h3 class="text-sm font-bold text-[#14181F] sm:text-base">{faq.question}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">{faq.answer}</p>
+              </div>
+            ))
+          }
         </div>
       </section>
 
       <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
         <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
-        <p class="mt-1.5">CFPB (guías de construcción de crédito y derechos bajo la <em>Fair Credit Reporting Act</em>), Federal Reserve y FTC / AnnualCreditReport.com.</p>
+        <p class="mt-1.5">
+          <strong>CFPB (Consumer Financial Protection Bureau):</strong> guías sobre reportes de
+          crédito, derechos bajo la <em>Fair Credit Reporting Act (FCRA)</em> y acceso gratuito en{' '}
+          <em>AnnualCreditReport.com</em>; <strong>myFICO:</strong> ponderación pública de los 5
+          factores del puntaje FICO.
+        </p>
       </div>
     </div>
 
     <AffiliateComparisonBlock categoria="credit-cards" titulo="Tarjetas Credit Builder y Cashback en EE. UU." />
     <RateAlertCard defaultInterest="Tarjetas" />
-    <GuideCalculatorCta href="/calculadora-deuda-tarjetas-apr/" ctaLabel="Simular Pago de Tarjetas APR" description="Calcula el impacto real del APR en tus tarjetas y planifica liquidar cualquier saldo sin intereses." />
-    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+    <GuideCalculatorCta
+      href="/calculadora-deuda-tarjetas-apr/"
+      ctaLabel="Simular Plan de Tarjetas APR"
+      description="Si ya tienes saldos en tarjetas, calcula cómo bajar tu utilización debajo del 10% ahorrando intereses."
+    />
+    <p class="mt-8 text-xs leading-relaxed text-[#4B5563]">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
-      <RelatedCalculators currentPath={Astro.url.pathname} />
+    <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

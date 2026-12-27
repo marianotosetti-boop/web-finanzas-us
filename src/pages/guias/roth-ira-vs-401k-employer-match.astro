@@ -3,18 +3,41 @@ import AdSlot from '../../components/AdSlot.astro';
 import AffiliateComparisonBlock from '../../components/AffiliateComparisonBlock.astro';
 import BaseLayout from '../../components/BaseLayout.astro';
 import GuideCalculatorCta from '../../components/GuideCalculatorCta.astro';
-import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import GuideKeyTakeaways from '../../components/GuideKeyTakeaways.astro';
 import GuideReadingProgress from '../../components/GuideReadingProgress.astro';
 import RateAlertCard from '../../components/RateAlertCard.astro';
+import RelatedCalculators from '../../components/RelatedCalculators.astro';
 import { brandName, legalEntity, regulatoryDisclaimer, siteConfig } from '../../config/site.config';
 
 const title = 'Roth IRA vs. 401(k): Orden estratégico para invertir para tu retiro en EE. UU.';
 const seoTitle = `${title} | ${brandName}`;
 const seoDescription =
-  'Aprende la diferencia fiscal entre 401(k) tradicional y Roth IRA en Estados Unidos, por qué capturar el 100% del employer match primero y cómo invertir en índices del S&P 500.';
+  'Guía 2026 sobre 401(k) y Roth IRA en Estados Unidos: orden de prioridad de aportes, matemática del employer match, límites MAGI del IRS, Backdoor Roth y cómo elegir Traditional vs. Roth.';
 const canonicalPath = '/guias/roth-ira-vs-401k-employer-match/';
 const canonicalUrl = new URL(canonicalPath, siteConfig.siteUrl).toString();
+
+const faqs = [
+  {
+    question: '¿El employer match de mi empresa cuenta dentro de mi límite anual de $24,500 del 401(k) en 2026?',
+    answer:
+      'No. El límite de $24,500 USD en 2026 ($32,500 para 50+ y $35,750 entre 60 y 63 años) aplica solo a tus aportaciones electivas como empleado. El aporte de tu empleador se suma dentro del tope conjunto total (Total Annual Additions), que en 2026 es de $72,000 USD sin contar catch-up.',
+  },
+  {
+    question: '¿Puedo aportar al mismo tiempo a un 401(k) laboral y a un Roth IRA en el mismo año?',
+    answer:
+      'Sí. Tener un 401(k) en tu trabajo no te impide abrir y fondear un Roth IRA individual (hasta $7,500 USD en 2026, o $8,600 si tienes 50+), siempre que tengas ingresos ganados (earned income) y tu ingreso bruto ajustado modificado (MAGI) esté por debajo de los límites de phase-out del IRS.',
+  },
+  {
+    question: '¿Qué es el Backdoor Roth IRA y qué precaución exige la Pro-Rata Rule?',
+    answer:
+      'Si tu ingreso MAGI supera los topes de contribución directa al Roth IRA ($153,000 Single o $242,000 Married Filing Jointly en 2026), el mecanismo conocido como Backdoor Roth consiste en hacer un aporte no deducible a un Traditional IRA y convertirlo a Roth IRA. Sin embargo, si ya tienes saldos pre-tax en cualquier Traditional, SEP o SIMPLE IRA, la regla Pro-Rata del IRS gravará proporcionalmente la conversión.',
+  },
+  {
+    question: '¿Qué significa el periodo de vesting en el employer match del 401(k)?',
+    answer:
+      'El dinero que tú aportas de tu salario es 100% tuyo desde el primer día. En cambio, algunas empresas aplican un calendario de vesting (por ejemplo, 3 años escalonado o cliff) sobre el employer match: si renuncias antes de completar ese tiempo, podrías perder la parte no consolidada del aporte patronal.',
+  },
+];
 
 const articleSchema = {
   '@context': 'https://schema.org',
@@ -23,21 +46,30 @@ const articleSchema = {
   description: seoDescription,
   inLanguage: siteConfig.locale,
   author: { '@type': 'Organization', name: legalEntity },
-  publisher: { '@type': 'Organization', name: brandName, url: siteConfig.siteUrl },
+  publisher: { '@type': 'Organization', name: `${brandName} US`, url: siteConfig.siteUrl },
   mainEntityOfPage: canonicalUrl,
+};
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.question,
+    acceptedAnswer: { '@type': 'Answer', text: f.answer },
+  })),
 };
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Inicio', item: siteConfig.siteUrl },
-    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias', siteConfig.siteUrl).toString() },
+    { '@type': 'ListItem', position: 2, name: 'Guías', item: new URL('/guias/', siteConfig.siteUrl).toString() },
     { '@type': 'ListItem', position: 3, name: title, item: canonicalUrl },
   ],
 };
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, breadcrumbSchema]}>
+<BaseLayout title={seoTitle} description={seoDescription} canonicalPath={canonicalPath} jsonLd={[articleSchema, faqSchema, breadcrumbSchema]}>
   <GuideReadingProgress />
   <article class="mx-auto max-w-4xl px-4 py-10 sm:px-6">
     <header class="mb-8">
@@ -46,78 +78,186 @@ const breadcrumbSchema = {
         <a href="/guias/" class="hover:text-[#163A5F]">Guías</a><span class="mx-1.5">/</span>
         <span class="font-medium text-[#14181F]">Roth IRA vs. 401(k)</span>
       </nav>
-      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Retiro e IRS · Lectura de 6 min</span>
+      <span class="inline-block rounded-full bg-[#EEF3F8] px-3 py-1 text-xs font-semibold text-[#163A5F]">Retiro e IRS 2026 · Lectura de 8 min</span>
       <h1 class="font-display mt-3 text-2xl font-bold tracking-tight text-[#14181F] sm:text-4xl">{title}</h1>
-      <p class="mt-3 text-xs font-medium text-[#4B5563]">Lectura estimada: 6 min · Actualizado Diciembre 2026 · Redacción FocoFinanciero</p>
+      <p class="mt-3 text-xs font-medium text-[#4B5563]">Actualizado Diciembre 2026 · Redacción FocoFinanciero US</p>
     </header>
 
     <GuideKeyTakeaways
       points={[
-        'Paso 1: Aporta a tu 401(k) al menos el porcentaje exacto para obtener todo el employer match (100% retorno inmediato).',
-        'Paso 2: Llena tu Roth IRA para que todo el crecimiento a largo plazo sea libre de impuestos federales al retiro.',
-        'Paso 3: Mantén comisiones bajas (Expense Ratio < 0.10%) usando fondos indexados amplios como el S&P 500.',
+        'El orden óptimo en EE. UU. empieza siempre por capturar el 100% del employer match en tu 401(k), que equivale a un retorno inmediato del 50% al 100%.',
+        'En 2026 los topes del IRS son $24,500 en 401(k) ($32,500 para 50+ / $35,750 entre 60–63) y $7,500 en IRA ($8,600 para 50+), con phase-out de Roth IRA desde $153,000 Single / $242,000 MFJ.',
+        'Elegir Traditional (pre-tax) vs. Roth (post-tax) depende de si tu tasa marginal federal + estatal hoy es mayor o menor que la que esperas al jubilarte.',
       ]}
     />
 
     <div class="editorial-card space-y-8 rounded-2xl p-6 text-sm leading-relaxed text-[#4B5563] sm:p-8 sm:text-base">
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">1. Diferencia fiscal: Pre-Tax (401k) vs. Tax-Free Growth (Roth IRA)</h2>
-        <p>Las aportaciones tradicionales al <strong>401(k)</strong> reducen tu ingreso gravable del año actual y tributan al retirar en la jubilación, mientras que en el <strong>Roth IRA</strong> aportas dólares después de impuestos y tanto el crecimiento compuesto como los retiros calificados (59.5 años y regla de 5 años) quedan libres de impuestos federales.</p>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          1. Orden de prioridad de aportes en Estados Unidos (La escalera fiscal)
+        </h2>
+        <p>
+          Cuando recibes un salario W-2 en Estados Unidos y quieres invertir para el retiro de forma
+          eficiente ante el IRS, no necesitas elegir entre 401(k) o Roth IRA: lo más inteligente es
+          combinarlos siguiendo una secuencia clara una vez que ya tienes un fondo de emergencia
+          básico y tus tarjetas APR controladas:
+        </p>
+        <ol class="list-decimal space-y-2 pl-5">
+          <li>
+            <strong class="text-[#14181F]">Paso 1 — 401(k) hasta el 100% del Employer Match:</strong>{' '}
+            si tu empresa iguala el 100% de tu aporte hasta el 4% de tu salario (o el 50% hasta el
+            6%), no aportar ese porcentaje equivale a rechazar parte de tu compensación total.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Paso 2 — HSA (si tienes plan médico HDHP elegible):</strong>{' '}
+            en 2026 permite aportar hasta $4,400 individual o $8,750 familiar con triple ventaja
+            fiscal (deducible federal, exento de 7.65% FICA por nómina y retiros libres de impuesto
+            para gastos médicos calificados).
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Paso 3 — Completar el Roth IRA ($7,500 en 2026):</strong>{' '}
+            te da control total sobre el bróker, fondos indexados de costo mínimo (0.03%–0.05%
+            Expense Ratio), retiros libres de impuestos y cero RMDs obligatorias.
+          </li>
+          <li>
+            <strong class="text-[#14181F]">Paso 4 — Volver al 401(k) hasta el tope ($24,500):</strong>{' '}
+            si todavía tienes capacidad de ahorro, incrementa tu porcentaje de nómina para maximizar
+            el escudo fiscal anual.
+          </li>
+        </ol>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          2. La matemática del Employer Match: caso numérico con salario de $80,000 USD
+        </h2>
+        <p>
+          Supongamos un empleado W-2 soltero en 2026 con salario anual de <strong>$80,000 USD</strong>{' '}
+          (tramo marginal federal del 22% tras restar la Standard Deduction de $16,100) y un plan
+          401(k) con <strong>match del 100% hasta el 4%</strong> del salario:
+        </p>
+        <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+          <ul class="list-disc space-y-1.5 pl-5">
+            <li>
+              <strong class="text-[#14181F]">Tu aporte anual (4% pre-tax):</strong> $3,200 USD
+              descontados antes de impuesto federal.
+            </li>
+            <li>
+              <strong class="text-[#14181F]">Ahorro fiscal federal inmediato (22%):</strong> $704 USD
+              menos en impuestos federales (más ahorro estatal si tu estado grava salarios), por lo
+              que tu sueldo neto anual solo se reduce en <strong>~$2,496 USD</strong>.
+            </li>
+            <li>
+              <strong class="text-[#14181F]">Employer Match recibido:</strong> tu empresa deposita
+              otros <strong>$3,200 USD</strong> adicionales en tu cuenta.
+            </li>
+            <li>
+              <strong class="text-[#14181F]">Resultado neto el Día 1:</strong> sacrificaste ~$2,496
+              de tu bolsillo y ya tienes <strong>$6,400 USD</strong> invertidos trabajando a interés
+              compuesto (un impulso inmediato superior al 150% sobre tu costo neto).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          3. Cómo elegir Traditional (pre-tax) vs. Roth (post-tax) según tu tramo fiscal
+        </h2>
+        <AdSlot slotId="guia-mid" />
+        <p>
+          La decisión matemática entre tributar hoy (Roth) o diferir el impuesto hasta la jubilación
+          (Traditional) compara tu <strong>tasa marginal combinada hoy</strong> (federal + estatal)
+          frente a la <strong>tasa efectiva esperada</strong> cuando retires el dinero:
+        </p>
+
         <div class="overflow-x-auto rounded-xl border border-[#E5E2DA]">
           <table class="w-full text-left text-xs sm:text-sm">
-            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] font-semibold text-[#14181F]">
+            <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
               <tr>
-                <th class="px-3.5 py-2.5">Característica</th>
-                <th class="px-3.5 py-2.5">401(k) Tradicional</th>
-                <th class="px-3.5 py-2.5">Roth IRA</th>
+                <th class="px-4 py-3">Escenario del trabajador en 2026</th>
+                <th class="px-4 py-3">Opción más eficiente</th>
+                <th class="px-4 py-3">Motivo fiscal clave</th>
               </tr>
             </thead>
-            <tbody class="divide-y divide-[#E5E2DA]">
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Límite IRS 2026</td><td class="font-mono px-3.5 py-2.5">$24,500 USD (empleado)</td><td class="font-mono px-3.5 py-2.5">$7,500 USD ($8,600 si 50+)</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Employer match</td><td class="px-3.5 py-2.5">Sí, según plan del empleador</td><td class="px-3.5 py-2.5">No (cuenta individual)</td></tr>
-              <tr><td class="px-3.5 py-2.5 font-semibold text-[#14181F]">Impuesto al retirar</td><td class="px-3.5 py-2.5">Ingreso ordinario + RMDs</td><td class="px-3.5 py-2.5">$0 federal calificado (sin RMDs)</td></tr>
+            <tbody class="divide-y divide-[#E5E2DA] bg-white">
+              <tr class="bg-[#ECF5F0]/50">
+                <td class="px-4 py-3 font-semibold text-[#1F6E4A]">Tramo federal 10% o 12% (inicio de carrera)</td>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Priorizar Roth (tras match 401k)</td>
+                <td class="px-4 py-3">Fijas un impuesto bajo hoy y aseguras décadas de crecimiento 0% tax</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#163A5F]">Tramo 22%–24% en estado con State Tax alto (CA/NY)</td>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Mezcla: 401(k) Traditional + Roth IRA</td>
+                <td class="px-4 py-3">Deduces hoy al 28%–33% combinado y creas diversificación fiscal</td>
+              </tr>
+              <tr>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Tramo 32%–37% o retiro planeado en estado 0% tax</td>
+                <td class="px-4 py-3 font-semibold text-[#14181F]">Maximizar 401(k) Traditional</td>
+                <td class="px-4 py-3">El ahorro tributario inmediato supera ampliamente tu tasa futura probable</td>
+              </tr>
             </tbody>
           </table>
         </div>
       </section>
 
       <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">2. Ejemplo numérico en USD: combinar Employer Match + Roth IRA</h2>
-        <AdSlot slotId="guia-mid" />
-        <p>Supón un salario anual de <strong>$75,000 USD</strong> donde tu empleador iguala dólar por dólar hasta el 4% (<em>100% match</em>). Si aportas 4% a tu 401(k) (<strong>$3,000/año</strong>), tu empresa suma otros <strong>$3,000/año</strong> de compensación adicional: $6,000 anuales trabajando desde el día uno. Si además destinas <strong>$400/mes</strong> ($4,800/año) a un Roth IRA invertido en un fondo indexado del S&amp;P 500 con comisión baja (<em>expense ratio</em> menor al 0.10%), inviertes <strong>$10,800/año</strong> ($900/mes). Al 8% anual compuesto durante 25 años, el conjunto supera los <strong>$855,000 USD</strong>, con más de $380,000 USD en tu Roth IRA disponibles libres de impuestos federales.</p>
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          4. Límites de ingreso MAGI 2026 y noción educativa del Backdoor Roth
+        </h2>
+        <p>
+          A diferencia del 401(k), el IRS restringe las aportaciones directas al Roth IRA cuando tu{' '}
+          <strong>MAGI (Modified Adjusted Gross Income)</strong> supera ciertos umbrales. Para el
+          año fiscal 2026, el rango de reducción progresiva (<em>phase-out</em>) comienza en{' '}
+          <strong>$153,000 USD</strong> para declarantes <em>Single</em> y en{' '}
+          <strong>$242,000 USD</strong> para <em>Married Filing Jointly</em>.
+        </p>
+        <p>
+          Si tus ingresos superan esos umbrales, muchos contribuyentes utilizan la estrategia legal
+          conocida como <strong>Backdoor Roth IRA</strong>: aportar hasta $7,500 USD ($8,600 si
+          tienes 50+) de forma no deducible a un Traditional IRA, reportarlo en el{' '}
+          <em>IRS Form 8606</em> y convertirlo posteriormente a Roth IRA. Antes de aplicarla,
+          verifica con un CPA que no tengas saldos pre-tax abiertos en otros Traditional, Rollover o
+          SEP IRA, ya que la <strong>Pro-Rata Rule</strong> del IRS prorratearía la conversión y
+          generaría impuestos inesperados.
+        </p>
       </section>
 
-      <section class="space-y-3">
-        <h2 class="text-xl font-bold text-[#14181F]">Preguntas frecuentes sobre Roth IRA y 401(k)</h2>
-        <div class="divide-y divide-[#E5E2DA] rounded-xl border border-[#E5E2DA]">
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Qué pasa si cambio de trabajo con saldo en mi 401(k)?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">Tus aportes propios siempre te pertenecen al 100% y el <em>employer match</em> depende del calendario de <em>vesting</em> de tu empresa. Al salir, puedes hacer un <em>direct rollover</em> hacia un Rollover IRA o al plan de tu nuevo empleador sin pagar impuestos ni la penalización del 10% por retiro anticipado.</p>
-          </details>
-          <details class="group p-4">
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-semibold text-[#14181F]">
-              <span>¿Puedo retirar mis aportes del Roth IRA antes de los 59.5 años?</span>
-              <span class="text-[#4B5563] transition-transform group-open:rotate-180" aria-hidden="true">▾</span>
-            </summary>
-            <p class="mt-2 text-sm text-[#4B5563]">Sí. Las contribuciones originales (el capital que tú depositaste) pueden retirarse en cualquier momento sin impuestos ni penalización, aunque las ganancias acumuladas deben permanecer hasta cumplir 59.5 años y la regla de los 5 años para quedar exentas.</p>
-          </details>
+      <section class="space-y-4 border-t border-[#E5E2DA] pt-6">
+        <h2 class="font-display text-xl font-bold text-[#14181F]">
+          Preguntas frecuentes sobre Roth IRA y 401(k)
+        </h2>
+        <div class="space-y-4">
+          {
+            faqs.map((faq) => (
+              <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+                <h3 class="text-sm font-bold text-[#14181F] sm:text-base">{faq.question}</h3>
+                <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">{faq.answer}</p>
+              </div>
+            ))
+          }
         </div>
       </section>
 
       <div class="rounded-xl border border-[#E5E2DA] bg-[#F8F7F4] p-4 text-xs">
         <p class="font-bold tracking-wide text-[#14181F] uppercase">Fuentes oficiales en EE. UU.</p>
-        <p class="mt-1.5">IRS (<em>Publication 590-A/590-B</em> y límites anuales de planes 401(k)/IRA), Federal Reserve y SEC (Investor.gov sobre fondos indexados y comisiones).</p>
+        <p class="mt-1.5">
+          <strong>IRS Notice 2025-67:</strong> topes de contribución 2026 para 401(k)/403(b) ($24,500
+          + catch-up $8,000 / $11,250) e IRA ($7,500 + catch-up $1,100) y umbrales MAGI de Roth IRA;{' '}
+          <strong>IRS Rev. Proc. 2025-19:</strong> límites HSA 2026 ($4,400 / $8,750).
+        </p>
       </div>
     </div>
 
     <AffiliateComparisonBlock categoria="investing" titulo="Cuentas Roth IRA y brókeres S&P 500 de referencia" />
-    <RateAlertCard defaultInterest="Ahorro e Inversión" />
-    <GuideCalculatorCta href="/simulador-retiro-roth-ira-401k/?monto=20000&tasa=8.0" ctaLabel="Simular mi Retiro Roth IRA y 401(k)" description="Proyecta cuánto patrimonio acumulas combinando tu 401(k), match laboral y Roth IRA." />
-    <p class="mt-8 text-xs leading-relaxed text-slate-500">{regulatoryDisclaimer}</p>
+    <RateAlertCard defaultInterest="Retiro e Inversiones" />
+    <GuideCalculatorCta
+      href="/simulador-retiro-roth-ira-401k/"
+      ctaLabel="Simular mi Retiro con Roth IRA y 401(k)"
+      description="Proyecta cuánto acumulas combinando tu 401(k) con employer match y tu Roth IRA."
+    />
+    <p class="mt-8 text-xs leading-relaxed text-[#4B5563]">{regulatoryDisclaimer}</p>
     <AdSlot slotId="guia-bottom" />
-      <RelatedCalculators currentPath={Astro.url.pathname} />
+    <RelatedCalculators currentPath={Astro.url.pathname} />
   </article>
 </BaseLayout>

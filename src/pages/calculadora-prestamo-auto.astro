@@ -10,27 +10,47 @@ const seoDescription =
 
 const examples: WorkedExample[] = [
   {
-    title: 'Auto de $32,000 USD con $4,000 down payment y $2,000 trade-in a 60 meses (6.2% APR)',
-    scenario: 'Incluyendo 6.5% de Sales Tax aplicado sobre la diferencia tras el trade-in.',
+    title: 'Auto nuevo de $32,000 USD con $4,000 down payment y $2,000 trade-in a 60 meses (6.2% APR)',
+    scenario: 'Estado con 6.5% de Sales Tax aplicado sobre el precio neto después de descontar el trade-in.',
     steps: [
-      'Sales tax sobre ($32,000 - $2,000): $1,950 USD.',
-      'Monto total financiado tras restar enganche y trade-in: $27,950 USD.',
-      'A 60 meses y 6.2% APR, la mensualidad queda en ~$543 USD/mes con ~$4,625 USD en intereses.',
+      'Base imponible para Sales Tax: $32,000 − $2,000 (trade-in) = $30,000 × 6.5% = $1,950 USD de impuesto.',
+      'Principal total financiado: $32,000 + $1,950 − $4,000 − $2,000 = $27,950 USD.',
+      'Amortización francesa a 60 meses y 6.2% APR: cuota fija de ~$543 USD/mes e intereses acumulados de ~$4,625 USD.',
     ],
-    resultSummary: 'Aumentar tu down payment y evitar plazos de 72–84 meses reduce miles de dólares en intereses.',
+    resultSummary: 'Costo total pagado al finalizar los 5 años: ~$38,575 USD (incluyendo enganche, trade-in e intereses).',
+  },
+  {
+    title: 'Comparativa de plazo: mismo auto de $28,000 USD financiados al 7.5% APR en 48 vs. 84 meses',
+    scenario: 'Comprador que evalúa bajar la cuota mensual alargando el financiamiento a 7 años.',
+    steps: [
+      'A 48 meses (7.5% APR): mensualidad de ~$677 USD/mes e intereses totales de ~$4,497 USD.',
+      'A 84 meses (7.5% APR): la cuota baja a ~$429 USD/mes, pero los intereses se disparan a ~$8,072 USD.',
+      'Durante los primeros 3 años del plazo de 84 meses, el auto se deprecia más rápido de lo que baja tu deuda (equidad negativa).',
+    ],
+    resultSummary: 'Alargar de 48 a 84 meses reduce $248/mes de cuota, pero cuesta ~$3,575 USD extra en intereses y eleva el riesgo de deber más de lo que vale el carro.',
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: '¿Qué regla se recomienda en EE. UU. al financiar un carro?',
+    question: '¿Qué es la regla 20/4/10 al financiar un carro en Estados Unidos?',
     answer:
-      'La regla práctica 20/4/10 sugiere dar al menos 20% de down payment, no financiar a más de 4 años (48 meses) y mantener el pago mensual total del auto debajo del 10% de tus ingresos brutos mensuales.',
+      'Es una guía prudencial que recomienda aportar al menos 20% de down payment, no extender el préstamo más allá de 4 años (48 meses) y mantener el gasto total del vehículo (cuota mensual + seguro + mantenimiento básico) por debajo del 10% de tu ingreso bruto mensual.',
   },
   {
-    question: '¿Cómo influye mi crédito (FICO) en el APR de un Auto Loan?',
+    question: '¿Cómo influye mi puntaje crediticio (FICO Auto Score) en la APR del préstamo?',
     answer:
-      'Un puntaje Prime/Super-Prime (720+) suele acceder a tasas APR varios puntos porcentuales más bajas que un perfil Subprime, lo que cambia drásticamente el pago total.',
+      'En EE. UU., los prestamistas agrupan a los solicitantes en bandas de riesgo (Super-Prime 781+, Prime 661–780, Near-Prime 601–660 y Subprime <600). Un comprador Subprime puede recibir una APR más del doble que un perfil Super-Prime, sumando varios miles de dólares al costo total del mismo vehículo.',
+  },
+  {
+    question: '¿Cómo funciona el crédito fiscal del trade-in sobre el Sales Tax?',
+    answer:
+      'En la mayoría de los estados de EE. UU. (como Texas, Florida o Illinois), el valor de tu auto usado entregado como trade-in se resta del precio del carro nuevo antes de calcular el Sales Tax. Sin embargo, algunos estados (como California) cobran el Sales Tax sobre el precio completo antes de aplicar el trade-in.',
+  },
+  {
+    question: '¿Cuándo conviene contratar seguro GAP (Guaranteed Asset Protection)?',
+    answer:
+      'El seguro GAP cubre la diferencia entre lo que paga tu aseguradora por pérdida total o robo (valor de mercado depreciado) y el saldo que todavía debes al prestamista. Suele tener sentido si das menos del 20% de enganche, financias a 60–84 meses o arrastras equidad negativa de un préstamo anterior; suele ser más económico cotizarlo con tu aseguradora de auto que en el concesionario.',
   },
 ];
 ---
@@ -50,4 +70,104 @@ const faqs: FaqItem[] = [
   faqs={faqs}
 >
   <AutoLoanCalculator client:load />
+
+  <section slot="editorial" aria-labelledby="guia-auto-loan-heading" class="space-y-8 border-t border-[#E5E2DA] pt-8 text-sm leading-relaxed text-[#4B5563]">
+    <div>
+      <h2 id="guia-auto-loan-heading" class="font-display text-xl font-bold text-[#14181F]">
+        Cómo funciona el financiamiento de autos en EE. UU.: APR, plazos y costos ocultos
+      </h2>
+      <p class="mt-2.5">
+        Al comprar un vehículo en Estados Unidos, el precio de etiqueta (<em>MSRP</em>) rara vez es
+        el monto que terminarás financiando. Antes de firmar en el concesionario, debes calcular el{' '}
+        <strong class="text-[#14181F]">Out-the-Door Price (OTD)</strong>, que suma el precio
+        negociado del vehículo, el <strong class="text-[#14181F]">Sales Tax estatal y local</strong>,
+        las tarifas de registro (<em>title &amp; registration</em>) y el <em>doc fee</em> del
+        dealer. Restar tu <strong class="text-[#14181F]">down payment</strong> y el valor neto de tu{' '}
+        <strong class="text-[#14181F]">trade-in</strong> determina el capital real sobre el cual se
+        aplicará la tasa anual equivalente (<strong class="text-[#14181F]">APR</strong>).
+      </p>
+      <p class="mt-2.5">
+        Tu perfil crediticio (especialmente el <strong class="text-[#14181F]">FICO Auto Score</strong>)
+        define la banda de riesgo en la que te ubican bancos, <em>credit unions</em> y financieras
+        de marca. Obtener una <strong class="text-[#14181F]">pre-aprobación</strong> con tu banco o
+        cooperativa de crédito antes de visitar el concesionario te da un punto de referencia real
+        para negociar y evita que te enfoquen únicamente en la cuota mensual (<em>monthly payment
+        packing</em>), una práctica frecuente donde se disfraza una APR alta alargando el préstamo a
+        72 u 84 meses.
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold text-[#14181F]">
+        Costo real por plazo: 48 vs. 60 vs. 72 y 84 meses ($28,000 financiados)
+      </h3>
+      <p class="mt-2 text-xs leading-relaxed text-[#4B5563] sm:text-sm">
+        Además de acumular más intereses, los préstamos largos suelen conllevar una APR ligeramente
+        más alta porque el vehículo pierde valor con rapidez y aumenta el riesgo para el prestamista:
+      </p>
+      <div class="mt-3 overflow-x-auto rounded-xl border border-[#E5E2DA]">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
+            <tr>
+              <th class="px-4 py-3">Plazo del préstamo</th>
+              <th class="px-4 py-3">APR ilustrativa</th>
+              <th class="px-4 py-3">Cuota mensual est.</th>
+              <th class="px-4 py-3">Intereses totales</th>
+              <th class="px-4 py-3">Riesgo de equidad negativa</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E2DA] bg-white tabular-nums">
+            <tr class="bg-[#ECF5F0]/50">
+              <td class="px-4 py-3 font-semibold text-[#1F6E4A]">48 meses (Regla 20/4/10)</td>
+              <td class="font-mono px-4 py-3">6.50%</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#14181F]">$664/mes</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#1F6E4A]">$3,874</td>
+              <td class="px-4 py-3">Bajo</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">60 meses (5 años)</td>
+              <td class="font-mono px-4 py-3">6.90%</td>
+              <td class="font-mono px-4 py-3">$553/mes</td>
+              <td class="font-mono px-4 py-3">$5,187</td>
+              <td class="px-4 py-3">Moderado</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">72 meses (6 años)</td>
+              <td class="font-mono px-4 py-3">7.50%</td>
+              <td class="font-mono px-4 py-3">$484/mes</td>
+              <td class="font-mono px-4 py-3">$6,853</td>
+              <td class="px-4 py-3">Alto (primeros 3 años)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#9F1239]">84 meses (7 años)</td>
+              <td class="font-mono px-4 py-3">8.25%</td>
+              <td class="font-mono px-4 py-3">$440/mes</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#9F1239]">$8,951</td>
+              <td class="px-4 py-3">Muy alto (requiere evaluar GAP)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Trade-in y trampa de la equidad negativa</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Si todavía debes $14,000 por tu auto actual pero el dealer solo te ofrece $10,000 de
+          trade-in, esos <strong class="text-[#14181F]">$4,000 de equidad negativa</strong> (<em>upside-down
+          loan</em>) se suman al nuevo préstamo. Terminarás pagando intereses durante años por un
+          carro que ya no tienes y arrancando el nuevo contrato por encima de su valor de mercado.
+        </p>
+      </div>
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Errores comunes en el concesionario</h3>
+        <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#4B5563]">
+          <li>Negociar solo la cuota mensual en lugar del precio total <em>Out-the-Door</em>.</li>
+          <li>Financiar garantías extendidas, paquetes de protección o seguro GAP sobrevaluado dentro del préstamo.</li>
+          <li>No verificar si tu estado descuenta el trade-in antes de cobrar el Sales Tax.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </CalculatorLayout>

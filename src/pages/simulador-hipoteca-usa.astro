@@ -11,13 +11,23 @@ const seoDescription =
 const examples: WorkedExample[] = [
   {
     title: 'Casa de $380,000 USD con 10% de down payment a 30 años (6.50% APR)',
-    scenario: 'Estimación PITI + HOA + PMI con Property Tax anual de $4,500 y seguro de $1,800.',
+    scenario: 'Estimación completa PITI + HOA + PMI con Property Tax anual de $4,500 y seguro de $1,800.',
     steps: [
-      'Down payment del 10% ($38,000 USD) -> monto financiado de $342,000 USD.',
-      'Principal & Interest: ~$2,162/mes + Property Tax ($375) + Insurance ($150) + HOA ($120).',
-      'Como el down payment es inferior al 20%, se suma ~$185/mes estimados de PMI hasta alcanzar 20% de equity.',
+      'Down payment del 10% ($38,000 USD) → monto financiado de $342,000 USD (90% LTV).',
+      'Principal & Interest a 30 años (6.50%): ~$2,162/mes + Property Tax ($375/mes) + Homeowners Insurance ($150/mes) + HOA ($120/mes).',
+      'Como el enganche es menor al 20%, se suma PMI estimado (~$185/mes) hasta alcanzar 20% de equity.',
     ],
-    resultSummary: 'Pago mensual total estimado: ~$2,992 USD/mes (ingreso bruto sugerido ~$10,685/mes bajo regla 28%).',
+    resultSummary: 'Pago mensual total estimado: ~$2,992 USD/mes (requiere ~$10,685/mes de ingreso bruto bajo la regla orientativa del 28%).',
+  },
+  {
+    title: 'Misma casa de $380,000 USD con 20% de enganche: 30 años (6.50%) vs. 15 años (5.85%)',
+    scenario: 'Préstamo de $304,000 USD (80% LTV, $0 de PMI) comparando flujo mensual frente a intereses totales.',
+    steps: [
+      'A 30 años (6.50%): Principal & Interest de ~$1,921/mes; intereses acumulados en 30 años de ~$387,735 USD.',
+      'A 15 años (5.85%): Principal & Interest sube a ~$2,544/mes (+$623/mes), pero los intereses totales bajan a ~$153,893 USD.',
+      'En ambos casos ahorras el PMI desde el mes 1 al aportar el 20% ($76,000 USD) de enganche.',
+    ],
+    resultSummary: 'Elegir 15 años exige $623 más cada mes, pero ahorra ~$233,842 USD en intereses y te libera de deuda 15 años antes.',
   },
 ];
 
@@ -25,12 +35,22 @@ const faqs: FaqItem[] = [
   {
     question: '¿Cuándo se elimina el PMI en una hipoteca convencional en EE. UU.?',
     answer:
-      'Bajo la ley federal Homeowners Protection Act, puedes solicitar cancelar el Private Mortgage Insurance (PMI) cuando tu saldo baje al 80% del valor original de la vivienda, y se cancela automáticamente al llegar al 78%.',
+      'Bajo la ley federal Homeowners Protection Act (supervisada por el CFPB), puedes solicitar por escrito cancelar el Private Mortgage Insurance (PMI) cuando tu saldo baje al 80% del valor original de la vivienda (20% de equity), y el prestamista debe cancelarlo automáticamente al llegar al 78% LTV si estás al día en tus pagos.',
   },
   {
-    question: '¿Qué incluye el término PITI en una hipoteca estadounidense?',
+    question: '¿Qué incluye exactamente el acrónimo PITI en una hipoteca estadounidense?',
     answer:
-      'Son las siglas de Principal (capital), Interest (interés), Taxes (impuesto predial) e Insurance (seguro de vivienda), que suelen cobrarse juntos en una cuenta escrow.',
+      'PITI significa Principal (capital amortizado), Interest (interés del préstamo), Taxes (Property Tax del condado/ciudad) e Insurance (Homeowners Insurance). Normalmente el prestamista recauda Taxes e Insurance cada mes en una cuenta escrow y paga las facturas anuales en tu nombre.',
+  },
+  {
+    question: '¿Cuánto dinero extra necesito para costos de cierre (Closing Costs)?',
+    answer:
+      'Además del down payment, los compradores en Estados Unidos suelen pagar entre 2% y 5% del precio de la vivienda en Closing Costs. Esto abarca origination fees, tasación (appraisal), título y seguro de título, inspección, impuestos de transferencia y los depósitos iniciales para tu cuenta escrow.',
+  },
+  {
+    question: '¿Cómo afectan los Property Taxes y la cuota de HOA a mi capacidad de compra?',
+    answer:
+      'A diferencia del Principal & Interest en una tasa fija, el Property Tax y la cuota de HOA (Homeowners Association) pueden subir cada año y nunca desaparecen aunque termines de pagar la hipoteca. Los bancos los incluyen dentro de tu relación deuda-ingreso (DTI) para definir el monto máximo que te aprueban.',
   },
 ];
 ---
@@ -50,4 +70,95 @@ const faqs: FaqItem[] = [
   faqs={faqs}
 >
   <MortgageUsCalculator client:load />
+
+  <section slot="editorial" aria-labelledby="guia-hipoteca-heading" class="space-y-8 border-t border-[#E5E2DA] pt-8 text-sm leading-relaxed text-[#4B5563]">
+    <div>
+      <h2 id="guia-hipoteca-heading" class="font-display text-xl font-bold text-[#14181F]">
+        Desglose completo de una hipoteca en EE. UU.: PITI, HOA, PMI y costos de cierre
+      </h2>
+      <p class="mt-2.5">
+        Al evaluar la compra de una vivienda en Estados Unidos, mirar únicamente la cuota de capital
+        e interés (<strong class="text-[#14181F]">Principal &amp; Interest</strong>) subestima de
+        forma importante el desembolso real. La mayoría de los compradores paga cada mes una cuota
+        integrada conocida como <strong class="text-[#14181F]">PITI</strong>, a la que deben
+        sumarse las cuotas de condominio o vecindario (<strong class="text-[#14181F]">HOA</strong>)
+        y el seguro hipotecario privado (<strong class="text-[#14181F]">PMI</strong>) cuando el
+        enganche es inferior al 20%.
+      </p>
+      <p class="mt-2.5">
+        El peso del <strong class="text-[#14181F]">Property Tax</strong> varía drásticamente entre
+        estados y condados: estados sin impuesto estatal sobre la renta como Texas suelen compensar
+        con tasas prediales más elevadas (a menudo superiores al 1.6%–2.2% anual del valor catastral),
+        mientras que estados como California limitan los incrementos anuales bajo la Proposición 13.
+        Por eso dos casas con el mismo precio de $400,000 USD pueden tener mensualidades muy
+        distintas según el código postal. Si además estás decidiendo entre préstamo gubernamental o
+        bancario, revisa nuestra guía de{' '}
+        <a href="/guias/hipoteca-fha-vs-convencional-usa/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+          Hipoteca FHA vs. Convencional en EE. UU.
+        </a>
+      </p>
+    </div>
+
+    <div>
+      <h3 class="font-display text-lg font-bold text-[#14181F]">
+        Comparativa práctica: 15 vs. 30 años y efecto de alcanzar 20% de enganche (casa de $400,000)
+      </h3>
+      <div class="mt-3 overflow-x-auto rounded-xl border border-[#E5E2DA]">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
+            <tr>
+              <th class="px-4 py-3">Escenario hipotecario</th>
+              <th class="px-4 py-3">Préstamo (LTV)</th>
+              <th class="px-4 py-3">P&amp;I mensual est.</th>
+              <th class="px-4 py-3">PMI mensual est.</th>
+              <th class="px-4 py-3">Intereses totales</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E2DA] bg-white tabular-nums">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">30 años · 5% down (6.75%)</td>
+              <td class="font-mono px-4 py-3">$380,000 (95%)</td>
+              <td class="font-mono px-4 py-3">$2,465/mes</td>
+              <td class="font-mono px-4 py-3 text-[#9F1239]">~$206/mes</td>
+              <td class="font-mono px-4 py-3">$507,264</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">30 años · 20% down (6.50%)</td>
+              <td class="font-mono px-4 py-3">$320,000 (80%)</td>
+              <td class="font-mono px-4 py-3">$2,023/mes</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#1F6E4A]">$0</td>
+              <td class="font-mono px-4 py-3">$408,142</td>
+            </tr>
+            <tr class="bg-[#ECF5F0]/50">
+              <td class="px-4 py-3 font-semibold text-[#1F6E4A]">15 años · 20% down (5.85%)</td>
+              <td class="font-mono px-4 py-3">$320,000 (80%)</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#14181F]">$2,678/mes</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#1F6E4A]">$0</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#1F6E4A]">$161,993</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Efecto de superar el 20% de enganche</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Aportar 20% o más de down payment elimina el PMI (ahorrando $150–$300/mes), reduce el
+          capital financiado y suele darte acceso a tasas APR más competitivas. Sin embargo, nunca
+          vacíes por completo tu fondo de emergencia para llegar al 20%: reserva aparte el 2%–5% de
+          <em>Closing Costs</em> y 3–6 meses de gastos familiares.
+        </p>
+      </div>
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Errores frecuentes al comparar Loan Estimates</h3>
+        <ul class="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#4B5563]">
+          <li>Comparar solo la tasa nominal sin revisar los <em>discount points</em> pagados al cierre.</li>
+          <li>Ignorar el aumento futuro del seguro de vivienda en zonas propensas a huracanes o incendios.</li>
+          <li>Comprar al límite máximo que aprueba el banco (DTI 43%–50%) en lugar de respetar la regla 28/36.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 </CalculatorLayout>

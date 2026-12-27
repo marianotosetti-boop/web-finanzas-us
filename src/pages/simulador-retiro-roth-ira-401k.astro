@@ -14,23 +14,43 @@ const examples: WorkedExample[] = [
     scenario: 'Saldo inicial de $20,000 USD y retorno promedio anual compuesto del 8.0%.',
     steps: [
       'Aportación mensual conjunta: $350 tuyos (401k) + $233 de employer match + $500 (Roth IRA) = $1,083/mes.',
-      'A lo largo de 35 años, el employer match aporta ~$98,000 USD gratis y tus aportes ~$357,000 USD.',
-      'El interés compuesto multiplica el saldo final superando los $2.5 millones de dólares nominales.',
+      'En 35 años, el employer match aporta ~$98,000 USD adicionales sin salir de tu bolsillo y tus aportes suman ~$357,000 USD.',
+      'Al 8.0% anual compuesto, el patrimonio proyectado supera los $2.5 millones nominales (~$8,300/mes brutos bajo la regla del 4%).',
     ],
-    resultSummary: 'Aseguras primero el 100% del employer match ("dinero gratis") y creces libre de impuestos en tu Roth IRA.',
+    resultSummary: 'Combinar 401(k) con employer match y Roth IRA diversifica tus impuestos futuros y aprovecha tres décadas de interés compuesto.',
+  },
+  {
+    title: 'Ahorrador de 52 años aprovechando Catch-Up 2026: $32,500 en 401(k) + $8,600 en Roth IRA',
+    scenario: 'Plan de aceleración de 13 años (de 52 a 65 años) con saldo previo de $150,000 USD al 7.5% anual.',
+    steps: [
+      'En 2026, al tener 50+ años tu límite de 401(k) sube de $24,500 a $32,500 (+$8,000 catch-up) y el de IRA de $7,500 a $8,600 (+$1,100).',
+      'Aportar $41,100/año ($3,425/mes) durante 13 años suma $534,300 de capital nuevo más los $150,000 iniciales.',
+      'Con retorno del 7.5% anual compuesto, el fondo proyectado a los 65 años alcanza ~$1.28 millones (~$4,260/mes bajo la regla del 4%).',
+    ],
+    resultSummary: 'Los límites catch-up del IRS (y el super catch-up de $11,250 entre 60 y 63 años) permiten recuperar terreno en la recta final laboral.',
   },
 ];
 
 const faqs: FaqItem[] = [
   {
-    question: '¿Qué conviene priorizar primero: el match del 401(k) o la cuenta Roth IRA?',
+    question: '¿Cuáles son los límites oficiales del IRS en 2026 para 401(k) y Roth/Traditional IRA?',
     answer:
-      'La regla general en EE. UU. es aportar primero al 401(k) lo mínimo necesario para capturar el 100% del employer match (retorno inmediato garantizado), luego llenar tu Roth IRA anual y después volver a aumentar el 401(k).',
+      'Para 2026, el límite de contribución del empleado a un 401(k)/403(b) es de $24,500 USD ($32,500 con catch-up de $8,000 si tienes 50+ años, y $35,750 con super catch-up de $11,250 entre los 60 y 63 años). En cuentas IRA (Roth y Traditional combinadas), el tope 2026 es de $7,500 USD ($8,600 para mayores de 50 años).',
   },
   {
-    question: '¿Por qué es tan valioso un Roth IRA si ya pago impuestos hoy?',
+    question: '¿Qué conviene priorizar primero: el employer match del 401(k) o el Roth IRA?',
     answer:
-      'Porque todas las ganancias generadas durante décadas y los retiros calificados a partir de los 59 años y medio son 100% libres de impuestos federales bajo las reglas del IRS.',
+      'La secuencia más eficiente suele ser: primero aportar al 401(k) el porcentaje mínimo necesario para capturar el 100% del employer match (retorno inmediato del 50% o 100%), después completar el tope anual de tu Roth IRA (si tu ingreso MAGI está dentro del rango) y luego volver a subir el 401(k).',
+  },
+  {
+    question: '¿Cómo funciona la Regla del 4% al estimar mi ingreso mensual de retiro?',
+    answer:
+      'La Regla del 4% estima que puedes retirar el 4% de tu cartera durante el primer año de jubilación (ajustando ese monto cada año por inflación) con una alta probabilidad histórica de que el fondo dure al menos 30 años. Por ejemplo, $1,000,000 USD equivalen a ~$40,000 anuales (~$3,333/mes brutos antes de impuestos en cuentas tradicionales).',
+  },
+  {
+    question: '¿Qué son las RMDs (Required Minimum Distributions) y por qué el Roth IRA las evita?',
+    answer:
+      'En cuentas tradicionales (Traditional 401(k) y Traditional IRA), el IRS te obliga a realizar retiros mínimos anuales gravables (RMDs) al llegar a la edad legal de distribución (73 años bajo SECURE 2.0, subiendo a 75 para nacidos en 1960 o después). Los Roth IRA y Roth 401(k) no tienen RMDs durante la vida del titular original, dando mayor control fiscal.',
   },
 ];
 ---
@@ -51,45 +71,92 @@ const faqs: FaqItem[] = [
 >
   <RothIra401kCalculator client:load />
 
-  <div class="no-print mt-6 grid gap-4 md:grid-cols-2">
-    <a
-      href="/simulador-paycheck-impuestos-401k-usa/"
-      class="group flex flex-col justify-between rounded-2xl border border-indigo-200 bg-indigo-50/60 p-5 transition hover:-translate-y-0.5 hover:border-indigo-500 hover:bg-indigo-50 hover:shadow-sm"
-    >
-      <div>
-        <span class="text-[11px] font-bold tracking-wider text-indigo-700 uppercase">
-          Impacto en tu Nómina Hoy
-        </span>
-        <h2 class="mt-1 text-base font-bold text-[#0B1528] group-hover:text-indigo-800">
-          ¿Cuánto baja realmente tu paycheck al subir tu % de 401(k) y HSA?
-        </h2>
-        <p class="mt-1 text-xs leading-relaxed text-slate-600">
-          Comprueba cuántos dólares te subsidia el ahorro de impuestos federales y estatales en cada quincena (2026).
-        </p>
-      </div>
-      <span class="mt-3 text-xs font-bold text-indigo-700">
-        Calcular Impacto en Paycheck 2026 →
-      </span>
-    </a>
+  <section slot="editorial" aria-labelledby="guia-retiro-heading" class="space-y-8 border-t border-[#E5E2DA] pt-8 text-sm leading-relaxed text-[#4B5563]">
+    <div>
+      <h2 id="guia-retiro-heading" class="font-display text-xl font-bold text-[#14181F]">
+        Cómo combinar 401(k) y Roth IRA en 2026: topes IRS, impuestos y fase de retiro
+      </h2>
+      <p class="mt-2.5">
+        Planificar el retiro en Estados Unidos no consiste solo en ahorrar dinero, sino en{' '}
+        <strong class="text-[#14181F]">ubicar cada dólar en la cuenta fiscal correcta</strong>. El
+        plan <strong class="text-[#14181F]">401(k) tradicional</strong> reduce tu ingreso gravable
+        hoy (aportes <em>pre-tax</em>), permitiéndote pagar menos impuestos federales y estatales
+        durante tus años de mayores ingresos, pero los retiros futuros tributarán como ingreso
+        ordinario. En contraste, el <strong class="text-[#14181F]">Roth IRA</strong> se financia con
+        dinero después de impuestos (<em>post-tax</em>), pero todo su crecimiento y los retiros
+        calificados a partir de los 59 años y medio (cumpliendo la regla de 5 años) son{' '}
+        <strong class="text-[#14181F]">100% libres de impuestos federales</strong>.
+      </p>
+      <p class="mt-2.5">
+        Tener ambos bolsillos al llegar a la jubilación te permite controlar en qué tramo del IRS
+        caes cada año: puedes retirar de tu 401(k) tradicional hasta cubrir tu deducción estándar y
+        los tramos bajos (10%–12%), y complementar cualquier gasto adicional desde tu Roth IRA sin
+        disparar impuestos ni primas de Medicare.
+      </p>
+    </div>
 
-    <a
-      href="/comparador-hysa-vs-treasury-bills-usa/"
-      class="group flex flex-col justify-between rounded-2xl border border-[#E2E8F0] bg-white p-5 transition hover:-translate-y-0.5 hover:border-indigo-400 hover:shadow-sm"
-    >
-      <div>
-        <span class="text-[11px] font-bold tracking-wider text-emerald-700 uppercase">
-          Efectivo y Renta Fija Corta
-        </span>
-        <h2 class="mt-1 text-base font-bold text-[#0B1528] group-hover:text-indigo-700">
-          HYSA vs. US Treasury Bills: Rendimiento Neto After-Tax
-        </h2>
-        <p class="mt-1 text-xs leading-relaxed text-slate-600">
-          Compara el retorno neto después de impuestos federales y estatales para tu liquidez fuera de cuentas de retiro.
+    <div>
+      <h3 class="font-display text-lg font-bold text-[#14181F]">
+        Límites de contribución IRS 2026 y reglas clave (401(k) vs. Roth IRA)
+      </h3>
+      <div class="mt-3 overflow-x-auto rounded-xl border border-[#E5E2DA]">
+        <table class="w-full text-left text-xs sm:text-sm">
+          <thead class="border-b border-[#E5E2DA] bg-[#F1EFEA] text-[11px] font-semibold tracking-wide text-[#14181F] uppercase">
+            <tr>
+              <th class="px-4 py-3">Característica (Año fiscal 2026)</th>
+              <th class="px-4 py-3">401(k) / 403(b) Tradicional</th>
+              <th class="px-4 py-3">Roth IRA</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[#E5E2DA] bg-white tabular-nums">
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">Límite anual (&lt;50 años)</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#163A5F]">$24,500 USD</td>
+              <td class="font-mono px-4 py-3 font-semibold text-[#1F6E4A]">$7,500 USD</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">Límite Catch-Up (50+ años)</td>
+              <td class="font-mono px-4 py-3">$32,500 (+$8,000) · 60–63: $35,750</td>
+              <td class="font-mono px-4 py-3">$8,600 (+$1,100)</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">Límite de ingreso (MAGI)</td>
+              <td class="px-4 py-3">Sin límite de ingreso para aportar</td>
+              <td class="px-4 py-3">Phase-out desde $153,000 Single / $242,000 MFJ</td>
+            </tr>
+            <tr>
+              <td class="px-4 py-3 font-semibold text-[#14181F]">RMDs obligatorias en vida</td>
+              <td class="px-4 py-3">Sí (a partir de 73/75 años)</td>
+              <td class="px-4 py-3 font-semibold text-[#1F6E4A]">No tiene RMDs para el titular</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">No dejes el dinero en efectivo dentro del IRA</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Un error muy común al abrir un Roth IRA es transferir dinero a la cuenta y olvidar
+          invertirlo en un fondo indexado o <em>Target Date Fund</em>. La cuenta IRA es solo el
+          envoltorio fiscal: si el efectivo queda en el <em>settlement fund</em> sin invertir, no
+          lograrás el rendimiento compuesto proyectado.
         </p>
       </div>
-      <span class="mt-3 text-xs font-bold text-[#0B1528] group-hover:text-indigo-700">
-        Comparar HYSA vs. T-Bills →
-      </span>
-    </a>
-  </div>
+      <div class="rounded-xl border border-[#E5E2DA] bg-[#F1EFEA] p-4.5">
+        <h3 class="text-sm font-bold text-[#14181F]">Profundiza tu estrategia fiscal de retiro</h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-[#4B5563]">
+          Revisa el orden paso a paso en nuestra guía{' '}
+          <a href="/guias/roth-ira-vs-401k-employer-match/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+            Roth IRA vs. 401(k) y Employer Match
+          </a>{' '}
+          o mide el impacto inmediato en tu cheque quincenal con el{' '}
+          <a href="/simulador-paycheck-impuestos-401k-usa/" class="font-semibold text-[#163A5F] underline hover:text-[#0F2944]">
+            simulador de Paycheck e impuestos 2026
+          </a>.
+        </p>
+      </div>
+    </div>
+  </section>
 </CalculatorLayout>
